@@ -44,6 +44,13 @@ def register():
         default='UNIVERSAL',
     )
     
+    # Register scene property for ZIP export option
+    bpy.types.Scene.unity_export_as_zip = bpy.props.BoolProperty(
+        name="Export as ZIP",
+        description="Export the entire output as a ZIP file",
+        default=False,
+    )
+    
     operators.register()
     ui.register()
     print("✓ Blender to Unity Shader Converter addon registered")
@@ -53,8 +60,9 @@ def unregister():
     operators.unregister()
     ui.unregister()
     
-    # Remove scene property
+    # Remove scene properties
     del bpy.types.Scene.unity_shader_type
+    del bpy.types.Scene.unity_export_as_zip
     
     print("✓ Blender to Unity Shader Converter addon unregistered")
 

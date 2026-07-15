@@ -9,6 +9,11 @@ import re
 from pathlib import Path
 from . import parser, converter, exporter, utils, fbx_helper
 
+# Standard library imports for zip and temp
+import shutil
+import zipfile
+import uuid
+
 # Load node mappings from JSON at addon startup.
 try:
     NODE_MAPPING = utils.load_node_mappings()
@@ -271,6 +276,8 @@ class SHADER_OT_convert_to_unity(bpy.types.Operator):
     def execute(self, context):
         # Get shader type from scene property
         shader_type = getattr(context.scene, 'unity_shader_type', 'UNIVERSAL')
+        # Get ZIP export option from scene property
+        export_as_zip = getattr(context.scene, 'unity_export_as_zip', False)
         
         if not NODE_MAPPING:
             self.report({'ERROR'}, "node_mappings.json failed to load. Check the console.")
@@ -299,15 +306,40 @@ class SHADER_OT_convert_to_unity(bpy.types.Operator):
                     print(f"Failed to convert {mat.name}: {e}")
                     import traceback; traceback.print_exc()
                     failed += 1
+                    # Show error in UI for first failed material to avoid spamming
+                    if failed == 1:
+                        self.report({'ERROR'}, f"Failed to convert material '{mat.name}': {str(e)}")
 
             if all_analysis:
                 exp.export_conversion_readme(_merge_analysis(all_analysis))
 
-            self.report(
-                {'INFO'},
-                f"Converted {converted} material(s) to {self.filepath}"
-                + (f" ({failed} failed)" if failed else ""),
-            )
+            # Create ZIP file if requested
+            if export_as_zip:
+                zip_path = self.filepath + ".zip"
+                try:
+                    with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
+                        for root, dirs, files in os.walk(self.filepath):
+                            for file in files:
+                                file_path = os.path.join(root, file)
+                                arcname = os.path.relpath(file_path, self.filepath)
+                                zipf.write(file_path, arcname)
+                    msg = f"Converted {converted} material(s) to {self.filepath} (ZIP created: {zip_path})"
+                    self.report({'INFO'}, msg)
+                    print(f"\n{msg}\n")
+                    # Clean up the exported directory after zipping
+                    shutil.rmtree(self.filepath)
+                except Exception as e:
+                    self.report({'WARNING'}, f"Conversion completed but ZIP creation failed: {e}")
+                    print(f"\nConverted {converted} material(s) to {self.filepath}\n")
+                    print(f"ZIP creation error: {e}")
+            else:
+                self.report(
+                    {'INFO'},
+                    f"Converted {converted} material(s) to {self.filepath}"
+                    + (f" ({failed} failed)" if failed else ""),
+                )
+                print(f"\nConverted {converted} material(s) to {self.filepath}\n")
+            
             return {'FINISHED'}
 
         except Exception as e:
@@ -347,13 +379,39 @@ class SHADER_OT_export_collections_fbx(bpy.types.Operator):
             self.report({'ERROR'}, "Please save the Blender file first or pick a directory.")
             return {'CANCELLED'}
 
+        # Get ZIP export option from scene property
+        export_as_zip = getattr(context.scene, 'unity_export_as_zip', False)
+        
         collections = list(bpy.context.scene.collection.children)
         if not collections:
             self.report({'WARNING'}, "No top-level collections found.")
             return {'CANCELLED'}
 
         count = sum(1 for col in collections if _export_collection_as_fbx(col, export_dir))
-        self.report({'INFO'}, f"Exported {count} collection(s) as FBX.")
+        
+        # Create ZIP file if requested
+        if export_as_zip:
+            zip_path = export_dir + ".zip"
+            try:
+                with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
+                    for root, dirs, files in os.walk(export_dir):
+                        for file in files:
+                            file_path = os.path.join(root, file)
+                            arcname = os.path.relpath(file_path, export_dir)
+                            zipf.write(file_path, arcname)
+                msg = f"Exported {count} collection(s) as FBX (ZIP created: {zip_path})"
+                self.report({'INFO'}, msg)
+                print(f"\n{msg}\n")
+                # Clean up the exported directory after zipping
+                shutil.rmtree(export_dir)
+            except Exception as e:
+                self.report({'WARNING'}, f"Export completed but ZIP creation failed: {e}")
+                print(f"\nExported {count} collection(s) as FBX.\n")
+                print(f"ZIP creation error: {e}")
+        else:
+            self.report({'INFO'}, f"Exported {count} collection(s) as FBX.")
+            print(f"\nExported {count} collection(s) as FBX.\n")
+        
         return {'FINISHED'}
 
     def invoke(self, context, event):
@@ -454,8 +512,30 @@ class SHADER_OT_convert_and_export_all(bpy.types.Operator):
             msg = "Exported to {}: {}".format(
                 default_path, ", ".join(parts) if parts else "nothing exported"
             )
-            self.report({'INFO'} if parts else {'WARNING'}, msg)
-            print(f"\n{msg}\n")
+            
+            # Create ZIP file if requested
+            if export_as_zip:
+                zip_path = default_path + ".zip"
+                try:
+                    with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
+                        for root, dirs, files in os.walk(default_path):
+                            for file in files:
+                                file_path = os.path.join(root, file)
+                                arcname = os.path.relpath(file_path, default_path)
+                                zipf.write(file_path, arcname)
+                    msg += f" (ZIP created: {zip_path})"
+                    self.report({'INFO'}, msg)
+                    print(f"\n{msg}\n")
+                    # Clean up the exported directory after zipping
+                    shutil.rmtree(default_path)
+                except Exception as e:
+                    self.report({'WARNING'}, f"Export completed but ZIP creation failed: {e}")
+                    print(f"\n{msg}\n")
+                    print(f"ZIP creation error: {e}")
+            else:
+                self.report({'INFO'} if parts else {'WARNING'}, msg)
+                print(f"\n{msg}\n")
+            
             return {'FINISHED'}
 
         except Exception as e:

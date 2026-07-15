@@ -233,6 +233,12 @@ class SHADER_PT_unity_export(bpy.types.Panel):
         col.operator("shader.export_collections_fbx",
                      text="Export Models Only (FBX)",
                      icon='MESH_DATA')
+        
+        # Export format options
+        layout.separator()
+        box = layout.box()
+        box.label(text="Export Format", icon='FILE_ARCHIVE')
+        box.prop(scene, "unity_export_as_zip", text="Export as ZIP")
 
 
 # ── Properties panel (Material context) ──────────────────────────────────────

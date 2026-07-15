@@ -120,7 +120,9 @@ class BlenderShaderParser:
             node_data['properties']['clamp'] = node.clamp
             node_data['properties']['interpolation_type'] = node.interpolation_type
         elif node_type == 'ShaderNodeValToRGB':
-            node_data['properties']['color_ramp'] = node.color_ramp.name if node.color_ramp else None
+            # Store color ramp information - the color_ramp attribute is a ColorRamp object
+            # which doesn't have a 'name' attribute, but we can store that it exists
+            node_data['properties']['color_ramp'] = True if node.color_ramp else False
             node_data['properties']['clamp'] = node.clamp
         elif node_type == 'ShaderNodeRGBToBW':
             pass  # No special properties
