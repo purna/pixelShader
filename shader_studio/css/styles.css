@@ -702,3 +702,7 @@ button { font: inherit; color: inherit; }
 .menu button:hover { background: var(--accent-soft); }
 .menu button svg { width: 13px; height: 13px; color: var(--text-dim); flex: 0 0 auto; }
 .menu .menu-sep { height: 1px; background: var(--line); margin: 4px 6px; }
+
+/* palette item while being dragged onto the canvas */
+.palette-item.palette-dragging { opacity: 0.45; outline: 1px dashed var(--accent-bright); }
+#node-viewport.dnd-hover { outline: 1px dashed var(--accent-soft); outline-offset: -2px; }

@@ -351,6 +351,12 @@
           <span class="pi-name">${def.title}</span>
           <span class="pi-cat">${cat.label}</span>`;
         item.addEventListener('click', () => this.addNodeFromPalette(type));
+        item.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', type);
+          e.dataTransfer.effectAllowed = 'copy';
+          item.classList.add('palette-dragging');
+        });
+        item.addEventListener('dragend', () => item.classList.remove('palette-dragging'));
         group.appendChild(item);
       });
 

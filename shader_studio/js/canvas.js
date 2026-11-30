@@ -27,6 +27,22 @@
       });
 
       viewport.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      /* drag a palette item onto the canvas to place a node precisely */
+      viewport.addEventListener('dragover', (e) => {
+        if (!e.dataTransfer) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'copy';
+      });
+      viewport.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const type = e.dataTransfer && e.dataTransfer.getData('text/plain');
+        const schema = window.State.schema();
+        if (!type || !schema.nodes[type]) return;
+        const w = this.toWorld(e.clientX, e.clientY);
+        const node = window.State.addNode(type, w.x - 95, w.y - 15);
+        window.NodeEvents.select([node.id]);
+      });
     },
 
     apply() {
