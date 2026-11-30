@@ -412,8 +412,11 @@ def _build_slots_for_node(node_data: Dict, node_mapping: Dict) -> List[Dict]:
         slots = [
             _make_slot(0, 'In',       '0', None),
             _float_slot(1, 'Strength', strength),
-            _out_slot(2,  'Out'),
+            _float_slot(2, 'Distance', inp('Distance') or 1.0),
+            _out_slot(3,  'Out'),
         ]
+        if props.get('invert'):
+            slots.append(_make_slot(4, 'Invert', '0', 1.0))
 
     # ── Mix RGB / Lerp ───────────────────────────────────────────────
     elif ntype == 'ShaderNodeMixRGB':
@@ -563,12 +566,23 @@ def _build_slots_for_node(node_data: Dict, node_mapping: Dict) -> List[Dict]:
     # ── Noise Texture ────────────────────────────────────────────────
     elif ntype == 'ShaderNodeTexNoise':
         scale = inp('Scale') or 5.0
+        detail = inp('Detail') or 0.0
+        rough = inp('Roughness') or 0.0
+        lacun = inp('Lacunarity') or 2.0
+        distort = inp('Distortion') or 0.0
         slots = [
             _make_slot(0, 'UV',    '0', None),
             _float_slot(1, 'Scale', scale),
-            _out_slot(2,  'Out'),
-            _out_slot(3,  'Color'),
+            _float_slot(2, 'Detail', detail),
+            _float_slot(3, 'Roughness', rough),
+            _float_slot(4, 'Lacunarity', lacun),
+            _float_slot(5, 'Distortion', distort),
+            _out_slot(6,  'Out'),
+            _out_slot(7,  'Color'),
         ]
+        if props.get('noise_type') and str(props['noise_type']) != 'FBM':
+            # non-default generator — record it so the Unity side can match it
+            slots.append(_make_slot(8, 'NoiseType', '0', {'x': 0.0, '_string': str(props['noise_type'])}))
 
     # ── Voronoi Texture ──────────────────────────────────────────────
     elif ntype == 'ShaderNodeTexVoronoi':
@@ -618,10 +632,26 @@ def _build_slots_for_node(node_data: Dict, node_mapping: Dict) -> List[Dict]:
         ]
 
     # ── Color Ramp ───────────────────────────────────────────────────
-    elif ntype == 'ShaderNodeColorRamp':
+    elif ntype in ('ShaderNodeColorRamp', 'ShaderNodeValToRGB'):
+        # serialize every Blender stop into the gradient slot so the Unity
+        # side (Sample Gradient) can recreate the ramp without data loss
+        stops = props.get('ramp_stops') or []
+        interp = props.get('interpolation', 'LINEAR')
+        gradient = {
+            'keyCount': len(stops),
+            'keys': [
+                {
+                    'time': stop['position'],
+                    'color': [stop['color'][0], stop['color'][1], stop['color'][2], stop.get('alpha', 1.0)],
+                    'mode': 0 if interp == 'CONSTANT' else (2 if interp == 'EASE' else 1),
+                }
+                for stop in stops
+            ],
+        }
         slots = [
             _float_slot(0, 'Time', inp('Fac') or 0.5),
-            _out_slot(1,  'Out'),
+            _make_slot(1, 'Gradient', '0', {'_gradient': gradient} if stops else None),
+            _out_slot(2,  'Out'),
         ]
 
     # ── Transparent BSDF ─────────────────────────────────────────────

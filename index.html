@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blender ⇄ Unity Shader Converter</title>
+<meta name="theme-color" content="#6366f1">
+<meta name="description" content="Convert shader graphs between Blender and Unity — visual node editor, live WebGL preview, GLSL and ShaderLab export.">
+<link rel="icon" href="assets/icons/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <style>
   :root {
     --bg: #0d0e11;
@@ -24,6 +30,45 @@
   h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; text-align: center; }
   h1 .arrow { color: var(--accent); }
   .sub { color: var(--muted); margin: 12px 0 40px; text-align: center; max-width: 560px; line-height: 1.6; }
+
+  .hero { position: relative; width: 100%; max-width: 980px; margin: 0 0 48px; }
+  .hero::before {
+    content: '';
+    position: absolute; inset: -40px -60px;
+    background: radial-gradient(60% 55% at 50% 40%, rgba(99, 102, 241, 0.16), transparent 70%);
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  .hero-frame {
+    position: relative;
+    border: 1px solid #34374a;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(99, 102, 241, 0.12);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .hero-frame:hover { transform: translateY(-3px); box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(99, 102, 241, 0.25); }
+  .hero-frame img { display: block; width: 100%; height: auto; }
+  .hero-frame .bar {
+    display: flex; align-items: center; gap: 7px;
+    padding: 9px 14px;
+    background: #1a1c24;
+    border-bottom: 1px solid #2b2e3c;
+  }
+  .hero-frame .bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3d4d; }
+  .hero-frame .bar i:nth-child(1) { background: #ff5f57; }
+  .hero-frame .bar i:nth-child(2) { background: #febc2e; }
+  .hero-frame .bar i:nth-child(3) { background: #28c840; }
+  .hero-frame .bar span {
+    margin-left: 10px; font-size: 11px; color: var(--muted);
+    background: #101218; border: 1px solid #2b2e3c; border-radius: 6px;
+    padding: 3px 10px; font-family: ui-monospace, Menlo, monospace;
+  }
+  .hero-caption {
+    display: flex; justify-content: center; gap: 22px; flex-wrap: wrap;
+    margin-top: 14px; font-size: 12px; color: var(--muted);
+  }
+  .hero-caption b { color: var(--text); font-weight: 600; }
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 320px)); gap: 20px; width: 100%; max-width: 820px; }
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; gap: 10px; transition: border-color .15s, transform .15s; }
   .card:hover { border-color: var(--accent); transform: translateY(-2px); }
@@ -50,11 +95,23 @@
   <h1>Blender <span class="arrow">⇄</span> Unity Shader Converter</h1>
   <p class="sub">Convert shader graphs between Blender and Unity. Edit nodes visually in Shader Studio, or run the Blender addon to export your material node trees directly.</p>
 
+  <div class="hero">
+    <div class="hero-frame">
+      <div class="bar"><i></i><i></i><i></i><span>localhost:8877 — Shader Studio</span></div>
+      <img src="docs/shader-studio.png" alt="Shader Studio — node editor building a deformed-metal shader, with live WebGL preview and generated GLSL" loading="lazy">
+    </div>
+    <div class="hero-caption">
+      <span><b>Visual node editor</b> — Blender & Unity palettes</span>
+      <span><b>Live WebGL preview</b> — sphere / cube / torus / plane</span>
+      <span><b>GLSL + ShaderLab</b> generated as you build</span>
+    </div>
+  </div>
+
   <div class="cards">
     <div class="card">
       <div class="icon">🎛️</div>
       <h2>Shader Studio</h2>
-      <p>Web-based node editor with Blender and Unity palettes, live WebGL preview, one-click cross-engine conversion, and GLSL / ShaderLab export. Six built-in learning examples plus a 225-material reference library.</p>
+      <p>Web-based node editor with Blender and Unity palettes, live WebGL preview, one-click cross-engine conversion, and GLSL / ShaderLab export. Six built-in learning examples, user variables, and a 225-material reference library.</p>
       <a class="btn" href="shader_studio/">Open Shader Studio →</a>
     </div>
     <div class="card">
@@ -83,5 +140,10 @@
   </div>
 
   <footer>Pushes to <code>main</code> redeploy this site automatically via GitHub Actions.</footer>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
 </body>
 </html>

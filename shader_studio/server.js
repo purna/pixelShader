@@ -8,7 +8,8 @@ const types = {
   '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png',
   '.md': 'text/plain', '.frag': 'text/plain', '.shader': 'text/plain',
-  '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif'
+  '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif',
+  '.webmanifest': 'application/manifest+json', '.ico': 'image/x-icon'
 };
 
 http.createServer((req, res) => {

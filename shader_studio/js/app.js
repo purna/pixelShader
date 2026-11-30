@@ -525,13 +525,62 @@
         e.preventDefault();
         const id = el.dataset.id;
         if (!window.State.selection.has(id)) window.NodeEvents.select([id]);
-        this.showMenu({ getBoundingClientRect: () => ({ left: e.clientX, top: e.clientY, right: e.clientX, bottom: e.clientY }) }, [
+        const items = [
           { label: 'Duplicate', kbd: 'Ctrl D', action: () => window.NodeEvents.duplicateSelection() },
           { label: 'Disconnect', action: () => window.State.disconnectNode(id) },
           null,
           { label: 'Delete', kbd: 'Del', danger: true, action: () => window.NodeEvents.deleteSelection() }
-        ]);
+        ];
+        if (this.variableCandidate(id)) {
+          items.splice(2, 0, { label: 'Replace with Variable', action: () => this.replaceWithVariable(id) });
+        }
+        this.showMenu({ getBoundingClientRect: () => ({ left: e.clientX, top: e.clientY, right: e.clientX, bottom: e.clientY }) }, items);
       });
+    },
+
+    /* constant-producer nodes whose value can become a Variable */
+    variableCandidate(id) {
+      const st = window.State;
+      const n = st.node(id);
+      if (!n) return null;
+      const t = n.type;
+      const V = st.graph.variables || [];
+      const nameFor = (base) => {
+        let name = base, i = 2;
+        while (V.some((v) => v.name === name)) name = `${base} ${i++}`;
+        return name;
+      };
+      if (t === 'ShaderNodeRGB' || t === 'RGB') return { varType: 'color', value: n.props.Color || '#818cf8', name: nameFor('Color') };
+      if (t === 'ShaderNodeValue' || t === 'Value') return { varType: 'float', value: n.props.Value ?? 0.5, name: nameFor('Float') };
+      if (t === 'Color') return { varType: 'color', value: n.props.Default || '#818cf8', name: nameFor('Color') };
+      if (t === 'Float') return { varType: 'float', value: n.props.Default ?? 0.5, name: nameFor('Float') };
+      if (t === 'Slider') return { varType: 'float', value: n.props.Value ?? 0.5, name: nameFor('Float') };
+      return null;
+    },
+
+    /* swap a constant node for a Variable node: same value becomes the
+       variable's initial value, all outgoing wires are re-pointed */
+    replaceWithVariable(id) {
+      const st = window.State;
+      const cand = this.variableCandidate(id);
+      if (!cand) return;
+      const node = st.node(id);
+      const varType = cand.varType === 'color' ? 'color' : 'float';
+      const varId = st.addVariable(varType, cand.name, cand.value);
+      const varNodeType = st.graph.meta.mode === 'blender' ? 'ShaderNodeVariable' : 'Variable';
+      const vn = st.addNode(varNodeType, node.x, node.y);
+      st.setProp(vn.id, 'variable', varId);
+
+      /* re-point outgoing links: old node's output port → the Variable node's Value output */
+      st.graph.links.forEach((l) => {
+        if (l.from.node === id) { l.from.node = vn.id; l.from.port = 'Value'; }
+      });
+      st.removeNodes([id]);
+      st.selection = new Set([vn.id]);
+      st.emit('selection:changed');
+      st.emit('graph:changed');
+      window.Factory.render(vn);
+      this.toast(`Replaced ${node.props.__title || ''} with variable "${cand.name}"`, 'ok');
     },
 
     /* ---------- keyboard ---------- */

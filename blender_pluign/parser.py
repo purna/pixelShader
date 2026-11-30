@@ -46,6 +46,7 @@ class BlenderShaderParser:
         node_data = {
             'name': node.name,
             'blender_type': node_type,
+            'location': [float(node.location.x), float(node.location.y)],
             'inputs': {},
             'outputs': {},
             'properties': {}
@@ -81,6 +82,9 @@ class BlenderShaderParser:
                 node_data['properties']['image_path'] = node.image.filepath
                 node_data['properties']['projection'] = node.projection
                 node_data['properties']['extension'] = node.extension
+                node_data['properties']['source'] = getattr(node.image, 'source', None)
+                if hasattr(node, 'interpolation'):
+                    node_data['properties']['interpolation'] = node.interpolation
                 # Store image colorspace for reference
                 if hasattr(node.image, 'colorspace_settings'):
                     node_data['properties']['colorspace'] = node.image.colorspace_settings.name
@@ -90,10 +94,11 @@ class BlenderShaderParser:
             node_data['properties']['rotation'] = list(node.inputs['Rotation'].default_value)
             node_data['properties']['scale'] = list(node.inputs['Scale'].default_value)
         elif node_type == 'ShaderNodeTexCoord':
-            node_data['properties']['from_dupli'] = node.from_dupli
+            # Blender 5 removed `from_dupli` — fall back to `from_instancer`
+            node_data['properties']['from_dupli'] = getattr(node, 'from_dupli', getattr(node, 'from_instancer', False))
         elif node_type == 'ShaderNodeUVMap':
             node_data['properties']['uv_map'] = node.uv_map
-            node_data['properties']['from_instancer'] = node.from_instancer
+            node_data['properties']['from_instancer'] = getattr(node, 'from_instancer', False)
         elif node_type == 'ShaderNodeBsdfPrincipled':
             # Store all BSDF inputs as properties for decomposition
             for input_name in ['Base Color', 'Metallic', 'Roughness', 'Normal', 
@@ -120,10 +125,30 @@ class BlenderShaderParser:
             node_data['properties']['clamp'] = node.clamp
             node_data['properties']['interpolation_type'] = node.interpolation_type
         elif node_type == 'ShaderNodeValToRGB':
-            # Store color ramp information - the color_ramp attribute is a ColorRamp object
-            # which doesn't have a 'name' attribute, but we can store that it exists
-            node_data['properties']['color_ramp'] = True if node.color_ramp else False
-            node_data['properties']['clamp'] = node.clamp
+            # Export the full ramp so it can be recreated downstream (previously
+            # only a boolean "color_ramp exists" flag was stored, losing every
+            # stop — ramps therefore never survived conversion)
+            ramp = node.color_ramp
+            node_data['properties']['color_ramp'] = bool(ramp)
+            # `clamp` was removed from ValToRGB in Blender 5
+            node_data['properties']['clamp'] = getattr(node, 'clamp', True)
+            if ramp:
+                node_data['properties']['interpolation'] = ramp.interpolation
+                node_data['properties']['ramp_stops'] = [
+                    {
+                        'position': round(float(el.position), 4),
+                        'color': [round(float(c), 5) for c in el.color[:3]],
+                        'alpha': round(float(el.color[3]), 5),
+                    }
+                    for el in ramp.elements
+                ]
+        elif node_type == 'ShaderNodeTexNoise':
+            # Keep the full noise configuration (previously only Scale survived)
+            node_data['properties']['noise_type'] = getattr(node, 'noise_type', None)
+            node_data['properties']['noise_dimensions'] = getattr(node, 'noise_dimensions', None)
+            node_data['properties']['normalize'] = bool(getattr(node, 'normalize', False))
+        elif node_type == 'ShaderNodeBump':
+            node_data['properties']['invert'] = bool(getattr(node, 'invert', False))
         elif node_type == 'ShaderNodeRGBToBW':
             pass  # No special properties
         elif node_type == 'ShaderNodeHueSaturation':

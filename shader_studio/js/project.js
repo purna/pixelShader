@@ -25,6 +25,10 @@
             window.App.toast(`Opened "${data.graph.meta.name}"`, 'ok');
           } else if (data.format === 'pixel-shader-studio/unity-graph') {
             this.importUnityGraph(data);
+          } else if (Array.isArray(data.nodes) && Array.isArray(data.connections) &&
+                     data.nodes[0] && data.nodes[0].blender_type) {
+            /* Blender addon export (BlenderShaderParser output) */
+            this.importBlenderGraph(data);
           } else if (data.graph) {
             window.State.loadGraph(data.graph);
             window.App.toast('Project loaded (unversioned format)', 'ok');
@@ -36,6 +40,83 @@
         }
       };
       reader.readAsText(file);
+    },
+
+    /* ---------- Blender addon JSON (parser output) ---------- */
+    importBlenderGraph(data) {
+      const st = window.State;
+      const schema = st.schemas.blender.nodes;
+      const nodes = [], links = [];
+      const idByName = new Map();
+      const skipped = new Set();
+
+      (data.nodes || []).forEach((n) => {
+        const type = schema[n.blender_type] ? n.blender_type : null;
+        if (!type) { skipped.add(n.blender_type); return; }
+        const id = 'n_' + (n.name || '').replace(/[^\w]/g, '_') + '_' + Math.random().toString(36).slice(2, 6);
+        idByName.set(n.name, id);
+
+        const props = {};
+        const inputs = n.inputs || {};
+        const def = (name) => (inputs[name] || {}).default;
+
+        if (type === 'ShaderNodeMath') props.operation = (n.properties || {}).operation || 'ADD';
+        if (type === 'ShaderNodeMixRGB') {
+          props.blend_type = (n.properties || {}).blend_mode || 'MIX';
+          const f = def('Fac'); if (typeof f === 'number') props.Fac = f;
+          const c1 = def('Color1'); if (Array.isArray(c1)) props.Color1 = rgbToHex(c1);
+          const c2 = def('Color2'); if (Array.isArray(c2)) props.Color2 = rgbToHex(c2);
+        }
+        if (type === 'ShaderNodeValToRGB') {
+          const stops = (n.properties || {}).ramp_stops || [];
+          props.interpolation = (n.properties || {}).interpolation || 'LINEAR';
+          if (stops.length) {
+            props.Color1 = rgbToHex(stops[0].color.concat(stops[0].alpha !== undefined ? [stops[0].alpha] : []));
+            props.Color2 = rgbToHex(stops[stops.length - 1].color.concat(stops[stops.length - 1].alpha !== undefined ? [stops[stops.length - 1].alpha] : []));
+          }
+        }
+        if (type === 'ShaderNodeTexNoise') {
+          ['Scale', 'Detail', 'Roughness', 'Distortion'].forEach((k) => {
+            const v = def(k); if (typeof v === 'number') props[k] = v;
+          });
+        }
+        if (type === 'ShaderNodeBump') {
+          const s = def('Strength'); if (typeof s === 'number') props.Strength = s;
+        }
+        if (type === 'ShaderNodeBsdfPrincipled') {
+          ['Roughness', 'Metallic', 'Emission Strength', 'Alpha'].forEach((k) => {
+            const v = def(k); if (typeof v === 'number') props[k] = v;
+          });
+          const e = def('Emission'); if (Array.isArray(e)) props.Emission = rgbToHex(e);
+        }
+        if (type === 'ShaderNodeEmission') {
+          const c = def('Color'); if (Array.isArray(c)) props.Color = rgbToHex(c);
+          const s = def('Strength'); if (typeof s === 'number') props.Strength = s;
+        }
+
+        nodes.push({
+          id, type,
+          x: Array.isArray(n.location) ? n.location[0] * 1.35 : 0,
+          y: -Array.isArray(n.location) ? n.location[1] * 1.35 : 0,
+          props
+        });
+      });
+
+      (data.connections || []).forEach((c) => {
+        const from = idByName.get(c.from_node), to = idByName.get(c.to_node);
+        if (!from || !to) return;
+        links.push({ id: st.nextId('l'),
+          from: { node: from, port: c.from_socket },
+          to: { node: to, port: c.to_socket } });
+      });
+
+      if (!nodes.some((n) => n.type === st.schemas.blender.outputType)) {
+        nodes.push({ id: st.nextId(), type: st.schemas.blender.outputType, x: 200, y: 40, props: {} });
+      }
+      st.loadGraph({ meta: { mode: 'blender', name: data.name || 'Imported .blend', version: 1 }, nodes, links });
+      const skipMsg = skipped.size ? ` — skipped ${[...skipped].join(', ')}` : '';
+      window.App.toast(`Imported "${data.name}" (${nodes.length} nodes)${skipMsg}`, skipped.size ? 'error' : 'ok');
+      setTimeout(() => window.Canvas.fitView(), 60);
     },
 
     /* ---------- Unity Shader Graph flavored JSON ---------- */
@@ -161,6 +242,12 @@
       input.click();
     }
   };
+
+  function rgbToHex(v) {
+    const arr = Array.isArray(v) ? v : [0, 0, 0];
+    const c = (x) => ('0' + Math.round(Math.min(1, Math.max(0, parseFloat(x) || 0)) * 255).toString(16)).slice(-2);
+    return '#' + c(arr[0]) + c(arr[1]) + c(arr[2]);
+  }
 
   function slug(s) {
     return String(s || 'shader').toLowerCase().replace(/[^\w]+/g, '-').replace(/^-+|-+$/g, '') || 'shader';

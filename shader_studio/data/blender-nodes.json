@@ -115,6 +115,10 @@
      {
       "name": "Emission Strength",
       "type": "float"
+     },
+     {
+      "name": "Normal",
+      "type": "vector"
      }
     ],
     "out": [
@@ -150,11 +154,19 @@
      "min": 0,
      "max": 10,
      "default": 1.0
+    },
+    "Normal": {
+     "kind": "vector3",
+     "default": [
+      0.0,
+      0.0,
+      0.0
+     ]
     }
    },
    "emit": {
     "kind": "expr",
-    "glsl": "(({Base Color} * spx_principled(normalize(vNormalW), {Roughness}, {Metallic})) + ({Emission} * {Emission Strength}))"
+    "glsl": "(({Base Color} * spx_principled(length({Normal}) > 0.001 ? normalize({Normal}) : normalize(vNormalW), {Roughness}, {Metallic})) + ({Emission} * {Emission Strength}))"
    }
   },
   "ShaderNodeBsdfDiffuse": {
