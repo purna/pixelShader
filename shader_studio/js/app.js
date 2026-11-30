@@ -401,11 +401,20 @@
     },
 
     /* ---------- header ---------- */
-    wireHeader() {
-      document.getElementById('mode-blender').addEventListener('click', () => this.switchMode('blender'));
-      document.getElementById('mode-unity').addEventListener('click', () => this.switchMode('unity'));
+    /* Null-safe click wiring: a stale cached index.html can miss newer buttons
+       and would otherwise crash the whole boot. */
+    on(id, fn) {
+      const el = document.getElementById(id);
+      if (!el) { console.warn('wireHeader: missing #' + id + ' — is index.html stale? Hard-refresh the page.'); return null; }
+      el.addEventListener('click', fn);
+      return el;
+    },
 
-      document.getElementById('btn-new').addEventListener('click', () => {
+    wireHeader() {
+      this.on('mode-blender', () => this.switchMode('blender'));
+      this.on('mode-unity', () => this.switchMode('unity'));
+
+      this.on('btn-new', () => {
         const st = window.State;
         const outType = st.schema().outputType;
         st.loadGraph({
@@ -415,26 +424,24 @@
         });
       });
 
-      document.getElementById('btn-save').addEventListener('click', () => window.Project.save());
-      document.getElementById('btn-open').addEventListener('click', () =>
-        window.Project.pickFile('.json', (f) => window.Project.open(f)));
-      document.getElementById('btn-examples').addEventListener('click', () => this.showExamplesModal());
-      document.getElementById('btn-library').addEventListener('click', () => this.showLibraryModal());
-      document.getElementById('btn-import').addEventListener('click', () =>
-        window.Project.pickFile('.json', (f) => window.Project.open(f)));
-      document.getElementById('btn-convert').addEventListener('click', () => this.convert());
-      document.getElementById('btn-copy-code').addEventListener('click', () => {
+      this.on('btn-save', () => window.Project.save());
+      this.on('btn-open', () => window.Project.pickFile('.json', (f) => window.Project.open(f)));
+      this.on('btn-examples', () => this.showExamplesModal());
+      this.on('btn-materials', () => this.showMaterialsModal());
+      this.on('btn-library', () => this.showLibraryModal());
+      this.on('btn-import', () => window.Project.pickFile('.json', (f) => window.Project.open(f)));
+      this.on('btn-convert', () => this.convert());
+      this.on('btn-copy-code', () => {
         navigator.clipboard.writeText(document.getElementById('code-pre').textContent)
           .then(() => this.toast('Code copied', 'ok'));
       });
 
       const codeDrawer = document.getElementById('code-drawer');
-      document.getElementById('btn-code').addEventListener('click', () =>
-        codeDrawer.classList.toggle('open'));
-      codeDrawer.classList.add('open');
+      this.on('btn-code', () => codeDrawer.classList.toggle('open'));
+      if (codeDrawer) codeDrawer.classList.add('open');
 
       /* export menu */
-      document.getElementById('btn-export').addEventListener('click', (e) => {
+      this.on('btn-export', (e) => {
         e.stopPropagation();
         this.showMenu(e.currentTarget, [
           { label: 'Project JSON (.json)', action: () => window.Project.save() },
@@ -545,10 +552,11 @@
     /* ---------- menus & modals ---------- */
     showMenu(anchor, items) {
       this.closeMenu();
+      const r = anchor.getBoundingClientRect();
       const menu = document.createElement('div');
       menu.className = 'menu';
-      menu.style.left = (anchor.getBoundingClientRect().right + 4) + 'px';
-      menu.style.top = (anchor.getBoundingClientRect().bottom + 4) + 'px';
+      menu.style.left = (r.right + 4) + 'px';
+      menu.style.top = (r.bottom + 4) + 'px';
       items.forEach((item) => {
         if (!item) {
           const sep = document.createElement('div');
@@ -563,6 +571,14 @@
         menu.appendChild(b);
       });
       document.body.appendChild(menu);
+      /* clamp inside the viewport — edge-anchored buttons (e.g. the + in the
+         variables panel) would otherwise open the menu off-screen */
+      const mw = menu.offsetWidth, mh = menu.offsetHeight;
+      let left = r.right + 4, top = r.bottom + 4;
+      if (left + mw > window.innerWidth - 8) left = Math.max(8, r.left - mw - 4);
+      if (top + mh > window.innerHeight - 8) top = Math.max(8, window.innerHeight - mh - 8);
+      menu.style.left = left + 'px';
+      menu.style.top = top + 'px';
       this._menu = menu;
       setTimeout(() => {
         const closer = (ev) => {
@@ -700,6 +716,101 @@
       foot.appendChild(ok);
       this.openModal('Rename shader', wrap, foot);
       setTimeout(() => { const i = wrap.querySelector('#lib-rename'); if (i) { i.focus(); i.select(); } }, 40);
+    },
+
+    /* ---------- material library browser ---------- */
+    async showMaterialsModal() {
+      const items = await window.Materials.load();
+      const wrap = document.createElement('div');
+      wrap.className = 'mat-browser';
+
+      if (!items.length) {
+        wrap.innerHTML = '<p class="mat-empty">Material library index not found (data/material-library.json).</p>';
+        this.openModal('Material Library', wrap);
+        return;
+      }
+
+      const cats = ['All', ...window.Materials.categories()];
+      let activeCat = 'All';
+      let query = '';
+
+      const toolbar = document.createElement('div');
+      toolbar.className = 'mat-toolbar';
+      toolbar.innerHTML = `
+        <input class="mat-search" type="search" placeholder="Search 225 materials…">
+        <div class="mat-chips">${cats.map((c) => `<button class="mat-chip${c === 'All' ? ' active' : ''}" data-cat="${c}">${c}</button>`).join('')}</div>`;
+      wrap.appendChild(toolbar);
+
+      const grid = document.createElement('div');
+      grid.className = 'mat-grid';
+      wrap.appendChild(grid);
+      const count = document.createElement('p');
+      count.className = 'mat-count';
+      wrap.appendChild(count);
+
+      const render = () => {
+        const q = query.toLowerCase();
+        const shown = items.filter((m) =>
+          (activeCat === 'All' || m.category === activeCat) &&
+          (!q || m.name.toLowerCase().includes(q) || m.category.toLowerCase().includes(q)));
+        count.textContent = `${shown.length} of ${items.length} materials`;
+        grid.innerHTML = '';
+        shown.forEach((m) => {
+          const card = document.createElement('button');
+          card.className = 'mat-card';
+          card.innerHTML = `
+            <div class="mat-thumb"><img src="${m.image}" alt="${m.name}" loading="lazy"></div>
+            <div class="mat-meta"><h4>${m.name}</h4><span>${m.category}</span></div>`;
+          card.addEventListener('click', () => this.showMaterialDetail(m));
+          grid.appendChild(card);
+        });
+      };
+
+      toolbar.querySelector('.mat-search').addEventListener('input', (e) => {
+        query = e.target.value.trim();
+        render();
+      });
+      toolbar.querySelector('.mat-chips').addEventListener('click', (e) => {
+        const chip = e.target.closest('.mat-chip');
+        if (!chip) return;
+        activeCat = chip.dataset.cat;
+        toolbar.querySelectorAll('.mat-chip').forEach((c) => c.classList.toggle('active', c === chip));
+        render();
+      });
+
+      render();
+      this.openModal('Material Library', wrap);
+      /* widen the modal for the image grid */
+      if (this._modal) this._modal.querySelector('.modal').classList.add('modal-wide');
+    },
+
+    showMaterialDetail(m) {
+      const wrap = document.createElement('div');
+      wrap.className = 'mat-detail';
+      wrap.innerHTML = `
+        <img class="mat-detail-img" src="${m.image}" alt="${m.name}">
+        <div class="mat-detail-info">
+          <h4>${m.name}</h4>
+          <span class="mat-detail-cat">${m.category}</span>
+          <p>Reference render from the <a href="https://github.com/Infinitode/Material-Library" target="_blank" rel="noopener">Material Library</a>.
+          <a href="${m.blend}" target="_blank" rel="noopener">Open the .blend file →</a></p>
+        </div>`;
+      const foot = document.createElement('div');
+      const show = document.createElement('button');
+      show.className = 'btn btn-primary';
+      show.textContent = 'Show in Live Preview';
+      show.addEventListener('click', () => {
+        window.Preview.showImage(m.image, m.name);
+        this.closeModal();
+        this.toast(`Comparing "${m.name}" in the Live Preview — ✕ Back to shader to return`, 'ok');
+      });
+      const back = document.createElement('button');
+      back.className = 'btn btn-ghost';
+      back.textContent = '← Back to library';
+      back.addEventListener('click', () => this.showMaterialsModal());
+      foot.appendChild(back);
+      foot.appendChild(show);
+      this.openModal(m.name, wrap, foot);
     },
 
     showExamplesModal() {

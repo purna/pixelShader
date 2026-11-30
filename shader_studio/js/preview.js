@@ -188,6 +188,33 @@
       };
     },
 
+    /* ---------- material image overlay ----------
+       Library materials are reference renders (no node graph), so the picked
+       material can be shown directly in the Live Preview panel to compare
+       against the live shader render, until dismissed. */
+    showImage(url, name) {
+      const wrap = document.getElementById('preview-canvas-wrap');
+      if (!wrap) return;
+      this.clearImage();
+      const img = document.createElement('img');
+      img.className = 'preview-img';
+      img.src = url;
+      img.alt = name || '';
+      wrap.appendChild(img);
+      const chip = document.createElement('button');
+      chip.className = 'preview-img-clear';
+      chip.title = 'Return to the live shader render';
+      chip.textContent = '✕ Back to shader';
+      chip.addEventListener('click', () => this.clearImage());
+      wrap.appendChild(chip);
+    },
+
+    clearImage() {
+      const wrap = document.getElementById('preview-canvas-wrap');
+      if (!wrap) return;
+      wrap.querySelectorAll('.preview-img, .preview-img-clear').forEach((el) => el.remove());
+    },
+
     /* ---------- thumbnails ---------- */
     snapshot(maxW) {
       if (!this.gl || !this.mesh) return null;

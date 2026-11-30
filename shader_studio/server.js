@@ -7,7 +7,8 @@ const root = __dirname;
 const types = {
   '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png',
-  '.md': 'text/plain', '.frag': 'text/plain', '.shader': 'text/plain'
+  '.md': 'text/plain', '.frag': 'text/plain', '.shader': 'text/plain',
+  '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif'
 };
 
 http.createServer((req, res) => {
