@@ -165,3 +165,85 @@
 
 .example-card h4 { font-size: 13px; margin: 3px 0 4px; }
 .example-card p { font-size: 11px; color: var(--text-dim); line-height: 1.5; }
+
+/* ---------- Variables panel ---------- */
+.right-section.variables {
+  flex: 0 0 auto;
+  max-height: 32%;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.right-section.variables h2 button {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--text-dim);
+  border-radius: 6px;
+  width: 20px;
+  height: 20px;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.right-section.variables h2 button:hover { border-color: var(--accent); color: var(--text); }
+
+#variables-list { display: flex; flex-direction: column; gap: 6px; }
+.vars-empty { font-size: 11px; color: var(--text-faint); line-height: 1.5; }
+
+.var-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto 1fr 20px;
+  align-items: center;
+  gap: 6px;
+}
+.var-row .var-name-input {
+  width: 100%;
+  min-width: 0;
+  background: rgba(13, 14, 17, 0.8);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 11px;
+  padding: 4px 7px;
+}
+.var-row select, .var-row .var-value input, .var-row .var-value select {
+  font-size: 10.5px;
+  background: rgba(13, 14, 17, 0.8);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 3px 5px;
+}
+.var-row .var-value { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.var-row .var-value input[type="number"] { width: 52px; }
+.var-row .var-value input[type="color"] { width: 34px; height: 22px; padding: 1px; }
+.var-row .var-del {
+  background: transparent; border: 1px solid var(--line);
+  color: var(--text-faint); border-radius: 6px;
+  width: 20px; height: 20px; line-height: 1; cursor: pointer;
+  font-size: 12px;
+}
+.var-row .var-del:hover { border-color: var(--destructive, #ef4444); color: var(--text); }
+
+/* ---------- Variable node chip ---------- */
+.var-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 3px 10px 5px;
+  padding: 4px 8px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 6px;
+  font-size: 10.5px;
+  min-width: 0;
+}
+.var-chip .var-none { color: var(--text-faint); font-style: italic; }
+.var-chip .var-name { font-weight: 650; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.var-chip .var-eq { color: var(--text-faint); }
+.var-chip .var-val { color: var(--text-dim); font-family: ui-monospace, Menlo, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.var-chip .var-swatch { width: 10px; height: 10px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.25); flex: 0 0 auto; display: inline-block; }
+
+.insp-var-select { width: 100%; font-size: 11px; padding: 4px 6px; background: rgba(13,14,17,.8); border: 1px solid var(--line); border-radius: 6px; color: var(--text); }
+.insp-var-new { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.insp-var-new .btn { font-size: 10px; padding: 3px 8px; }

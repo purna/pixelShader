@@ -47,6 +47,21 @@
 - **Shortcuts** — `Delete` remove · `Ctrl/Cmd+D` duplicate · `F` fit view ·
   `Ctrl/Cmd+S` save · `Ctrl/Cmd+O` open · `Ctrl/Cmd+Z / Shift+Z` undo/redo.
 
+## Variables
+
+Create reusable values in the **Variables** panel (right side): float, int,
+bool, color, vector 2 and vector 3. Each variable has a name, a type and a
+live-editable value.
+
+To use one in a shader, add the **Variable** node (Input category), then pick
+the variable in the inspector — or use the `+ Float / + Int / + Bool / + Color
+/ + Vector 3` buttons there to create-and-assign in one click. The node shows
+a chip with the variable's name and current value.
+
+Variable nodes wire into any input of the matching type; editing the variable
+in the panel immediately updates the preview and generated code. Variables are
+saved with the project and survive Blender ⇄ Unity conversion.
+
 ## Live preview
 
 The preview panel renders the evaluated shader on a sphere (default), cube,

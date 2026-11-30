@@ -1,530 +1,1332 @@
 {
-  "schemaVersion": "1.0",
-  "engine": "unity",
-  "socketTypes": {
-    "float":    { "color": "#a8a8b0", "label": "Float" },
-    "int":      { "color": "#6b8f5a", "label": "Integer" },
-    "bool":     { "color": "#c05555", "label": "Boolean" },
-    "vector2":  { "color": "#5ec2c2", "label": "Vector 2" },
-    "vector3":  { "color": "#59b4c9", "label": "Vector 3" },
-    "color":    { "color": "#e0c74f", "label": "Color" },
-    "texture":  { "color": "#d97fb0", "label": "Texture 2D" },
-    "dynamic":  { "color": "#9b8bd0", "label": "Dynamic Vector" }
+ "schemaVersion": "1.0",
+ "engine": "unity",
+ "socketTypes": {
+  "float": {
+   "color": "#a8a8b0",
+   "label": "Float"
   },
-  "categories": {
-    "input":     { "color": "#8b5cf6", "label": "Input" },
-    "output":    { "color": "#ef4444", "label": "Output" },
-    "artistic":  { "color": "#d97706", "label": "Artistic" },
-    "math":      { "color": "#3b82f6", "label": "Math" },
-    "procedural":{ "color": "#ec4899", "label": "Procedural" },
-    "utility":   { "color": "#64748b", "label": "Utility" },
-    "uv":        { "color": "#0ea5e9", "label": "UV" }
+  "int": {
+   "color": "#6b8f5a",
+   "label": "Integer"
   },
-  "outputType": "FragmentOutput",
-  "nodes": {
-    "FragmentOutput": {
-      "title": "Fragment (Unlit Master)",
-      "category": "output",
-      "description": "Fragment stage master stack output",
-      "sockets": {
-        "in":  [ { "name": "Base Color", "type": "color" },
-                 { "name": "Emission",   "type": "color" },
-                 { "name": "Alpha",      "type": "float" } ],
-        "out": []
-      },
-      "widgets": {
-        "Base Color": { "kind": "color",  "default": "#c8ccd4" },
-        "Emission":   { "kind": "color",  "default": "#000000" },
-        "Alpha":      { "kind": "slider", "min": 0, "max": 1, "default": 1.0 }
-      },
-      "emit": { "kind": "output", "surface": "Surface" }
-    },
-
-    "UV": {
-      "title": "UV",
-      "category": "uv",
-      "description": "Mesh UV channel",
-      "sockets": { "in": [], "out": [ { "name": "UV", "type": "vector2" } ] },
-      "props": {
-        "channel": { "type": "enum", "label": "Channel",
-          "options": ["UV0", "UV1"], "default": "UV0" }
-      },
-      "emit": { "kind": "expr", "glsl": "vUv" }
-    },
-
-    "NormalVector": {
-      "title": "Normal Vector",
-      "category": "input",
-      "description": "Surface normal vector",
-      "sockets": { "in": [], "out": [ { "name": "Out", "type": "vector3" } ] },
-      "props": {
-        "space": { "type": "enum", "label": "Space",
-          "options": ["World", "Object"], "default": "World" }
-      },
-      "emit": { "kind": "expr", "glsl": "normalize(vNormalW)" }
-    },
-
-    "Position": {
-      "title": "Position",
-      "category": "input",
-      "description": "Vertex or fragment position",
-      "sockets": { "in": [], "out": [ { "name": "Out", "type": "vector3" } ] },
-      "emit": { "kind": "expr", "glsl": "vPosW" }
-    },
-
-    "Time": {
-      "title": "Time",
-      "category": "input",
-      "description": "Shader graph time node",
-      "sockets": {
-        "in":  [],
-        "out": [ { "name": "Time",        "type": "float" },
-                 { "name": "Sine Time",   "type": "float" },
-                 { "name": "Cosine Time", "type": "float" } ]
-      },
-      "emit": {
-        "kind": "switch",
-        "by": "socket",
-        "cases": {
-          "Time":        { "kind": "expr", "glsl": "uTime" },
-          "Sine Time":   { "kind": "expr", "glsl": "sin(uTime)" },
-          "Cosine Time": { "kind": "expr", "glsl": "cos(uTime)" }
-        }
-      }
-    },
-
-    "Color": {
-      "title": "Color",
-      "category": "input",
-      "description": "Constant color (exposed as a property when exposed=true)",
-      "sockets": { "in": [], "out": [ { "name": "Out", "type": "color" } ] },
-      "props": {
-        "exposed": { "type": "bool", "label": "Exposed", "default": false }
-      },
-      "widgets": { "Default": { "kind": "color", "default": "#818cf8" } },
-      "emit": { "kind": "expr", "glsl": "{Default}" },
-      "preview": "color"
-    },
-
-    "Float": {
-      "title": "Float",
-      "category": "input",
-      "description": "Constant float (exposed as a property when exposed=true)",
-      "sockets": { "in": [], "out": [ { "name": "Out", "type": "float" } ] },
-      "props": {
-        "exposed": { "type": "bool", "label": "Exposed", "default": false }
-      },
-      "widgets": { "Default": { "kind": "number", "min": -100, "max": 100, "default": 0.5 } },
-      "emit": { "kind": "expr", "glsl": "{Default}" }
-    },
-
-    "Slider": {
-      "title": "Slider",
-      "category": "input",
-      "description": "Float property presented as a slider",
-      "sockets": { "in": [], "out": [ { "name": "Out", "type": "float" } ] },
-      "widgets": {
-        "Value": { "kind": "slider", "min": 0, "max": 1, "default": 0.5 },
-        "Min":   { "kind": "number", "min": -100, "max": 100, "default": 0.0 },
-        "Max":   { "kind": "number", "min": -100, "max": 100, "default": 1.0 }
-      },
-      "emit": { "kind": "expr", "glsl": "({Min} + ({Value}) * ({Max} - {Min}))" }
-    },
-
-    "Vector2": {
-      "title": "Vector 2",
-      "category": "input",
-      "description": "Constant 2D vector",
-      "sockets": { "in": [], "out": [ { "name": "Out", "type": "vector2" } ] },
-      "widgets": { "X": { "kind": "number", "min": -100, "max": 100, "default": 1.0 },
-                   "Y": { "kind": "number", "min": -100, "max": 100, "default": 1.0 } },
-      "emit": { "kind": "expr", "glsl": "vec2({X}, {Y})" }
-    },
-
-    "Vector3": {
-      "title": "Vector 3",
-      "category": "input",
-      "description": "Constant 3D vector",
-      "sockets": { "in": [], "out": [ { "name": "Out", "type": "vector3" } ] },
-      "widgets": { "X": { "kind": "number", "min": -100, "max": 100, "default": 0.0 },
-                   "Y": { "kind": "number", "min": -100, "max": 100, "default": 0.0 },
-                   "Z": { "kind": "number", "min": -100, "max": 100, "default": 0.0 } },
-      "emit": { "kind": "expr", "glsl": "vec3({X}, {Y}, {Z})" }
-    },
-
-    "SampleTexture2D": {
-      "title": "Sample Texture 2D",
-      "category": "uv",
-      "description": "Samples a texture (procedural stand-in in the preview)",
-      "sockets": {
-        "in":  [ { "name": "UV", "type": "vector2" } ],
-        "out": [ { "name": "RGBA", "type": "color" },
-                 { "name": "R", "type": "float" },
-                 { "name": "G", "type": "float" },
-                 { "name": "B", "type": "float" },
-                 { "name": "A", "type": "float" } ]
-      },
-      "props": {
-        "source": { "type": "enum", "label": "Pattern",
-          "options": ["CHECKER", "NOISE", "STRIPES", "DOTS"], "default": "CHECKER" }
-      },
-      "widgets": { "UV": { "kind": "vector2", "default": [0, 0] } },
-      "emit": {
-        "kind": "switch",
-        "by": "socket",
-        "cases": {
-          "RGBA": { "kind": "expr", "glsl": "spx_checker({UV})",
-            "source.CHECKER": "spx_checker(vec3({UV}, 0.0))",
-            "source.NOISE":   "vec3(spx_noise(vec3({UV}, 0.0), 3.0, 0.5))",
-            "source.STRIPES": "spx_stripes(vec3({UV}, 0.0))",
-            "source.DOTS":    "spx_dots(vec3({UV}, 0.0))" },
-          "R": { "kind": "expr", "glsl": "spx_checker(vec3({UV}, 0.0)).r",
-            "source.CHECKER": "spx_checker(vec3({UV}, 0.0)).r",
-            "source.NOISE":   "spx_noise(vec3({UV}, 0.0), 3.0, 0.5)",
-            "source.STRIPES": "spx_stripes(vec3({UV}, 0.0)).r",
-            "source.DOTS":    "spx_dots(vec3({UV}, 0.0)).r" },
-          "G": { "kind": "expr", "glsl": "spx_checker(vec3({UV}, 0.0)).g",
-            "source.CHECKER": "spx_checker(vec3({UV}, 0.0)).g",
-            "source.NOISE":   "spx_noise(vec3({UV}, 0.0), 3.0, 0.5)",
-            "source.STRIPES": "spx_stripes(vec3({UV}, 0.0)).g",
-            "source.DOTS":    "spx_dots(vec3({UV}, 0.0)).g" },
-          "B": { "kind": "expr", "glsl": "spx_checker(vec3({UV}, 0.0)).b",
-            "source.CHECKER": "spx_checker(vec3({UV}, 0.0)).b",
-            "source.NOISE":   "spx_noise(vec3({UV}, 0.0), 3.0, 0.5)",
-            "source.STRIPES": "spx_stripes(vec3({UV}, 0.0)).b",
-            "source.DOTS":    "spx_dots(vec3({UV}, 0.0)).b" },
-          "A": { "kind": "expr", "glsl": "1.0" }
-        }
-      }
-    },
-
-    "TilingAndOffset": {
-      "title": "Tiling And Offset",
-      "category": "uv",
-      "description": "Tiles and offsets UV coordinates",
-      "sockets": {
-        "in":  [ { "name": "UV",     "type": "vector2" },
-                 { "name": "Tiling", "type": "vector2" },
-                 { "name": "Offset", "type": "vector2" } ],
-        "out": [ { "name": "Out", "type": "vector2" } ]
-      },
-      "widgets": {
-        "UV":     { "kind": "vector2", "default": [0, 0] },
-        "Tiling": { "kind": "vector2", "default": [1, 1] },
-        "Offset": { "kind": "vector2", "default": [0, 0] }
-      },
-      "emit": { "kind": "expr", "glsl": "(({UV}) * ({Tiling}) + ({Offset}))" }
-    },
-
-    "GradientNoise": {
-      "title": "Gradient Noise",
-      "category": "procedural",
-      "description": "Perlin-style gradient noise",
-      "sockets": {
-        "in":  [ { "name": "UV",    "type": "vector2" },
-                 { "name": "Scale", "type": "float" } ],
-        "out": [ { "name": "Out", "type": "float" } ]
-      },
-      "widgets": {
-        "UV":    { "kind": "vector2", "default": [0, 0] },
-        "Scale": { "kind": "slider",  "min": 0.1, "max": 24, "default": 5.0 }
-      },
-      "emit": { "kind": "expr", "glsl": "spx_noise(vec3({UV}, 0.0) * {Scale}, 2.0, 0.5)" }
-    },
-
-    "Voronoi": {
-      "title": "Voronoi",
-      "category": "procedural",
-      "description": "Cellular Voronoi pattern",
-      "sockets": {
-        "in":  [ { "name": "UV",    "type": "vector2" },
-                 { "name": "Scale", "type": "float" } ],
-        "out": [ { "name": "Out", "type": "float" } ]
-      },
-      "widgets": {
-        "UV":    { "kind": "vector2", "default": [0, 0] },
-        "Scale": { "kind": "slider",  "min": 0.1, "max": 24, "default": 5.0 }
-      },
-      "emit": { "kind": "expr", "glsl": "spx_voronoi(vec3({UV}, 0.0) * {Scale}).x" }
-    },
-
-    "Multiply": {
-      "title": "Multiply",
-      "category": "math",
-      "description": "Multiplies two values",
-      "sockets": {
-        "in":  [ { "name": "A", "type": "dynamic" },
-                 { "name": "B", "type": "dynamic" } ],
-        "out": [ { "name": "Out", "type": "dynamic" } ]
-      },
-      "widgets": {
-        "A": { "kind": "number", "min": -100, "max": 100, "default": 1.0 },
-        "B": { "kind": "number", "min": -100, "max": 100, "default": 1.0 }
-      },
-      "emit": { "kind": "expr", "glsl": "(({A}) * ({B}))" }
-    },
-
-    "Add": {
-      "title": "Add",
-      "category": "math",
-      "description": "Adds two values",
-      "sockets": {
-        "in":  [ { "name": "A", "type": "dynamic" },
-                 { "name": "B", "type": "dynamic" } ],
-        "out": [ { "name": "Out", "type": "dynamic" } ]
-      },
-      "widgets": {
-        "A": { "kind": "number", "min": -100, "max": 100, "default": 0.0 },
-        "B": { "kind": "number", "min": -100, "max": 100, "default": 0.0 }
-      },
-      "emit": { "kind": "expr", "glsl": "(({A}) + ({B}))" }
-    },
-
-    "Subtract": {
-      "title": "Subtract",
-      "category": "math",
-      "description": "Subtracts B from A",
-      "sockets": {
-        "in":  [ { "name": "A", "type": "dynamic" },
-                 { "name": "B", "type": "dynamic" } ],
-        "out": [ { "name": "Out", "type": "dynamic" } ]
-      },
-      "emit": { "kind": "expr", "glsl": "(({A}) - ({B}))" }
-    },
-
-    "Divide": {
-      "title": "Divide",
-      "category": "math",
-      "description": "Divides A by B",
-      "sockets": {
-        "in":  [ { "name": "A", "type": "dynamic" },
-                 { "name": "B", "type": "dynamic" } ],
-        "out": [ { "name": "Out", "type": "dynamic" } ]
-      },
-      "emit": { "kind": "expr", "glsl": "(({A}) / max({B}, 0.0001))" }
-    },
-
-    "Power": {
-      "title": "Power",
-      "category": "math",
-      "description": "Raises A to the power of B",
-      "sockets": {
-        "in":  [ { "name": "A", "type": "dynamic" },
-                 { "name": "B", "type": "dynamic" } ],
-        "out": [ { "name": "Out", "type": "dynamic" } ]
-      },
-      "emit": { "kind": "expr", "glsl": "pow(max(({A}), 0.0), ({B}))" }
-    },
-
-    "OneMinus": {
-      "title": "One Minus",
-      "category": "math",
-      "description": "Returns 1 - In",
-      "sockets": {
-        "in":  [ { "name": "In", "type": "dynamic" } ],
-        "out": [ { "name": "Out", "type": "dynamic" } ]
-      },
-      "emit": { "kind": "expr", "glsl": "(1.0 - ({In}))" }
-    },
-
-    "Saturate": {
-      "title": "Saturate",
-      "category": "math",
-      "description": "Clamps input between 0 and 1",
-      "sockets": {
-        "in":  [ { "name": "In", "type": "dynamic" } ],
-        "out": [ { "name": "Out", "type": "dynamic" } ]
-      },
-      "emit": { "kind": "expr", "glsl": "clamp(({In}), 0.0, 1.0)" }
-    },
-
-    "Absolute": {
-      "title": "Absolute",
-      "category": "math",
-      "description": "Absolute value",
-      "sockets": {
-        "in":  [ { "name": "In", "type": "dynamic" } ],
-        "out": [ { "name": "Out", "type": "dynamic" } ]
-      },
-      "emit": { "kind": "expr", "glsl": "abs({In})" }
-    },
-
-    "Fraction": {
-      "title": "Fraction",
-      "category": "math",
-      "description": "Fractional part of the input",
-      "sockets": {
-        "in":  [ { "name": "In", "type": "dynamic" } ],
-        "out": [ { "name": "Out", "type": "dynamic" } ]
-      },
-      "emit": { "kind": "expr", "glsl": "fract({In})" }
-    },
-
-    "Floor": {
-      "title": "Floor",
-      "category": "math",
-      "description": "Largest integer <= input",
-      "sockets": {
-        "in":  [ { "name": "In", "type": "dynamic" } ],
-        "out": [ { "name": "Out", "type": "dynamic" } ]
-      },
-      "emit": { "kind": "expr", "glsl": "floor({In})" }
-    },
-
-    "Lerp": {
-      "title": "Lerp",
-      "category": "math",
-      "description": "Linearly interpolates between A and B by T",
-      "sockets": {
-        "in":  [ { "name": "A", "type": "dynamic" },
-                 { "name": "B", "type": "dynamic" },
-                 { "name": "T", "type": "float" } ],
-        "out": [ { "name": "Out", "type": "dynamic" } ]
-      },
-      "widgets": {
-        "A": { "kind": "number", "min": -100, "max": 100, "default": 0.0 },
-        "B": { "kind": "number", "min": -100, "max": 100, "default": 1.0 },
-        "T": { "kind": "slider", "min": 0, "max": 1, "default": 0.5 }
-      },
-      "emit": { "kind": "expr", "glsl": "mix(({A}), ({B}), clamp({T}, 0.0, 1.0))" }
-    },
-
-    "Smoothstep": {
-      "title": "Smoothstep",
-      "category": "math",
-      "description": "Smooth interpolation between two edges",
-      "sockets": {
-        "in":  [ { "name": "Edge1", "type": "dynamic" },
-                 { "name": "Edge2", "type": "dynamic" },
-                 { "name": "In",    "type": "dynamic" } ],
-        "out": [ { "name": "Out", "type": "dynamic" } ]
-      },
-      "emit": { "kind": "expr", "glsl": "smoothstep(({Edge1}), ({Edge2}), ({In}))" }
-    },
-
-    "Step": {
-      "title": "Step",
-      "category": "math",
-      "description": "Returns 0 or 1 depending on edge",
-      "sockets": {
-        "in":  [ { "name": "Edge", "type": "dynamic" },
-                 { "name": "In",   "type": "dynamic" } ],
-        "out": [ { "name": "Out", "type": "dynamic" } ]
-      },
-      "emit": { "kind": "expr", "glsl": "step(({Edge}), ({In}))" }
-    },
-
-    "Remap": {
-      "title": "Remap",
-      "category": "math",
-      "description": "Remaps input from one range to another",
-      "sockets": {
-        "in":  [ { "name": "In",      "type": "dynamic" },
-                 { "name": "In Min",  "type": "float" },
-                 { "name": "In Max",  "type": "float" },
-                 { "name": "Out Min", "type": "float" },
-                 { "name": "Out Max", "type": "float" } ],
-        "out": [ { "name": "Out", "type": "dynamic" } ]
-      },
-      "widgets": {
-        "In Min":  { "kind": "number", "min": -100, "max": 100, "default": 0.0 },
-        "In Max":  { "kind": "number", "min": -100, "max": 100, "default": 1.0 },
-        "Out Min": { "kind": "number", "min": -100, "max": 100, "default": 0.0 },
-        "Out Max": { "kind": "number", "min": -100, "max": 100, "default": 1.0 }
-      },
-      "emit": { "kind": "expr", "glsl": "spx_remap(({In}), {In Min}, {In Max}, {Out Min}, {Out Max})" }
-    },
-
-    "Split": {
-      "title": "Split",
-      "category": "utility",
-      "description": "Splits a vector into R, G, B and A channels",
-      "sockets": {
-        "in":  [ { "name": "In", "type": "dynamic" } ],
-        "out": [ { "name": "R", "type": "float" },
-                 { "name": "G", "type": "float" },
-                 { "name": "B", "type": "float" },
-                 { "name": "A", "type": "float" } ]
-      },
-      "emit": {
-        "kind": "switch",
-        "by": "socket",
-        "cases": {
-          "R": { "kind": "expr", "glsl": "spx_ch(({In}), 0)" },
-          "G": { "kind": "expr", "glsl": "spx_ch(({In}), 1)" },
-          "B": { "kind": "expr", "glsl": "spx_ch(({In}), 2)" },
-          "A": { "kind": "expr", "glsl": "spx_ch(({In}), 3)" }
-        }
-      }
-    },
-
-    "Combine": {
-      "title": "Combine",
-      "category": "utility",
-      "description": "Combines R, G, B and A into a vector",
-      "sockets": {
-        "in":  [ { "name": "R", "type": "float" },
-                 { "name": "G", "type": "float" },
-                 { "name": "B", "type": "float" },
-                 { "name": "A", "type": "float" } ],
-        "out": [ { "name": "Out", "type": "dynamic" } ]
-      },
-      "emit": { "kind": "expr", "glsl": "vec4({R}, {G}, {B}, {A})" }
-    },
-
-    "Normalize": {
-      "title": "Normalize",
-      "category": "math",
-      "description": "Returns the normalized vector",
-      "sockets": {
-        "in":  [ { "name": "In", "type": "vector3" } ],
-        "out": [ { "name": "Out", "type": "vector3" } ]
-      },
-      "emit": { "kind": "expr", "glsl": "normalize(({In}))" }
-    },
-
-    "DotProduct": {
-      "title": "Dot Product",
-      "category": "math",
-      "description": "Dot product of two vectors",
-      "sockets": {
-        "in":  [ { "name": "A", "type": "vector3" },
-                 { "name": "B", "type": "vector3" } ],
-        "out": [ { "name": "Out", "type": "float" } ]
-      },
-      "emit": { "kind": "expr", "glsl": "dot(({A}), ({B}))" }
-    },
-
-    "FresnelEffect": {
-      "title": "Fresnel Effect",
-      "category": "artistic",
-      "description": "Reflectance increases at grazing angles",
-      "sockets": {
-        "in":  [ { "name": "Normal", "type": "vector3" },
-                 { "name": "Power",  "type": "float" } ],
-        "out": [ { "name": "Out", "type": "float" } ]
-      },
-      "widgets": {
-        "Normal": { "kind": "vector3", "default": [0, 0, 0] },
-        "Power":  { "kind": "slider",  "min": 0.1, "max": 12, "default": 3.0 }
-      },
-      "emit": { "kind": "expr", "glsl": "pow(1.0 - clamp(dot(normalize(vNormalW), normalize(vec3(0.0, 0.6, 0.8))), 0.0, 1.0), {Power})" }
-    },
-
-    "SampleGradient": {
-      "title": "Sample Gradient",
-      "category": "artistic",
-      "description": "Samples a color gradient at a time value",
-      "sockets": {
-        "in":  [ { "name": "Time", "type": "float" } ],
-        "out": [ { "name": "Out", "type": "color" } ]
-      },
-      "widgets": {
-        "ColorA": { "kind": "color", "default": "#0b0d12" },
-        "ColorB": { "kind": "color", "default": "#818cf8" }
-      },
-      "emit": { "kind": "expr", "glsl": "spx_ramp(clamp({Time}, 0.0, 1.0), {ColorA}, {ColorB}, 1.0)" },
-      "preview": "color"
-    }
+  "bool": {
+   "color": "#c05555",
+   "label": "Boolean"
+  },
+  "vector2": {
+   "color": "#5ec2c2",
+   "label": "Vector 2"
+  },
+  "vector3": {
+   "color": "#59b4c9",
+   "label": "Vector 3"
+  },
+  "color": {
+   "color": "#e0c74f",
+   "label": "Color"
+  },
+  "texture": {
+   "color": "#d97fb0",
+   "label": "Texture 2D"
+  },
+  "dynamic": {
+   "color": "#9b8bd0",
+   "label": "Dynamic Vector"
   }
+ },
+ "categories": {
+  "input": {
+   "color": "#8b5cf6",
+   "label": "Input"
+  },
+  "output": {
+   "color": "#ef4444",
+   "label": "Output"
+  },
+  "artistic": {
+   "color": "#d97706",
+   "label": "Artistic"
+  },
+  "math": {
+   "color": "#3b82f6",
+   "label": "Math"
+  },
+  "procedural": {
+   "color": "#ec4899",
+   "label": "Procedural"
+  },
+  "utility": {
+   "color": "#64748b",
+   "label": "Utility"
+  },
+  "uv": {
+   "color": "#0ea5e9",
+   "label": "UV"
+  }
+ },
+ "outputType": "FragmentOutput",
+ "nodes": {
+  "FragmentOutput": {
+   "title": "Fragment (Unlit Master)",
+   "category": "output",
+   "description": "Fragment stage master stack output",
+   "sockets": {
+    "in": [
+     {
+      "name": "Base Color",
+      "type": "color"
+     },
+     {
+      "name": "Emission",
+      "type": "color"
+     },
+     {
+      "name": "Alpha",
+      "type": "float"
+     }
+    ],
+    "out": []
+   },
+   "widgets": {
+    "Base Color": {
+     "kind": "color",
+     "default": "#c8ccd4"
+    },
+    "Emission": {
+     "kind": "color",
+     "default": "#000000"
+    },
+    "Alpha": {
+     "kind": "slider",
+     "min": 0,
+     "max": 1,
+     "default": 1.0
+    }
+   },
+   "emit": {
+    "kind": "output",
+    "surface": "Surface"
+   }
+  },
+  "UV": {
+   "title": "UV",
+   "category": "uv",
+   "description": "Mesh UV channel",
+   "sockets": {
+    "in": [],
+    "out": [
+     {
+      "name": "UV",
+      "type": "vector2"
+     }
+    ]
+   },
+   "props": {
+    "channel": {
+     "type": "enum",
+     "label": "Channel",
+     "options": [
+      "UV0",
+      "UV1"
+     ],
+     "default": "UV0"
+    }
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "vUv"
+   }
+  },
+  "NormalVector": {
+   "title": "Normal Vector",
+   "category": "input",
+   "description": "Surface normal vector",
+   "sockets": {
+    "in": [],
+    "out": [
+     {
+      "name": "Out",
+      "type": "vector3"
+     }
+    ]
+   },
+   "props": {
+    "space": {
+     "type": "enum",
+     "label": "Space",
+     "options": [
+      "World",
+      "Object"
+     ],
+     "default": "World"
+    }
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "normalize(vNormalW)"
+   }
+  },
+  "Position": {
+   "title": "Position",
+   "category": "input",
+   "description": "Vertex or fragment position",
+   "sockets": {
+    "in": [],
+    "out": [
+     {
+      "name": "Out",
+      "type": "vector3"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "vPosW"
+   }
+  },
+  "Time": {
+   "title": "Time",
+   "category": "input",
+   "description": "Shader graph time node",
+   "sockets": {
+    "in": [],
+    "out": [
+     {
+      "name": "Time",
+      "type": "float"
+     },
+     {
+      "name": "Sine Time",
+      "type": "float"
+     },
+     {
+      "name": "Cosine Time",
+      "type": "float"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "switch",
+    "by": "socket",
+    "cases": {
+     "Time": {
+      "kind": "expr",
+      "glsl": "uTime"
+     },
+     "Sine Time": {
+      "kind": "expr",
+      "glsl": "sin(uTime)"
+     },
+     "Cosine Time": {
+      "kind": "expr",
+      "glsl": "cos(uTime)"
+     }
+    }
+   }
+  },
+  "Color": {
+   "title": "Color",
+   "category": "input",
+   "description": "Constant color (exposed as a property when exposed=true)",
+   "sockets": {
+    "in": [],
+    "out": [
+     {
+      "name": "Out",
+      "type": "color"
+     }
+    ]
+   },
+   "props": {
+    "exposed": {
+     "type": "bool",
+     "label": "Exposed",
+     "default": false
+    }
+   },
+   "widgets": {
+    "Default": {
+     "kind": "color",
+     "default": "#818cf8"
+    }
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "{Default}"
+   },
+   "preview": "color"
+  },
+  "Float": {
+   "title": "Float",
+   "category": "input",
+   "description": "Constant float (exposed as a property when exposed=true)",
+   "sockets": {
+    "in": [],
+    "out": [
+     {
+      "name": "Out",
+      "type": "float"
+     }
+    ]
+   },
+   "props": {
+    "exposed": {
+     "type": "bool",
+     "label": "Exposed",
+     "default": false
+    }
+   },
+   "widgets": {
+    "Default": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 0.5
+    }
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "{Default}"
+   }
+  },
+  "Slider": {
+   "title": "Slider",
+   "category": "input",
+   "description": "Float property presented as a slider",
+   "sockets": {
+    "in": [],
+    "out": [
+     {
+      "name": "Out",
+      "type": "float"
+     }
+    ]
+   },
+   "widgets": {
+    "Value": {
+     "kind": "slider",
+     "min": 0,
+     "max": 1,
+     "default": 0.5
+    },
+    "Min": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 0.0
+    },
+    "Max": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 1.0
+    }
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "({Min} + ({Value}) * ({Max} - {Min}))"
+   }
+  },
+  "Vector2": {
+   "title": "Vector 2",
+   "category": "input",
+   "description": "Constant 2D vector",
+   "sockets": {
+    "in": [],
+    "out": [
+     {
+      "name": "Out",
+      "type": "vector2"
+     }
+    ]
+   },
+   "widgets": {
+    "X": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 1.0
+    },
+    "Y": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 1.0
+    }
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "vec2({X}, {Y})"
+   }
+  },
+  "Vector3": {
+   "title": "Vector 3",
+   "category": "input",
+   "description": "Constant 3D vector",
+   "sockets": {
+    "in": [],
+    "out": [
+     {
+      "name": "Out",
+      "type": "vector3"
+     }
+    ]
+   },
+   "widgets": {
+    "X": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 0.0
+    },
+    "Y": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 0.0
+    },
+    "Z": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 0.0
+    }
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "vec3({X}, {Y}, {Z})"
+   }
+  },
+  "SampleTexture2D": {
+   "title": "Sample Texture 2D",
+   "category": "uv",
+   "description": "Samples a texture (procedural stand-in in the preview)",
+   "sockets": {
+    "in": [
+     {
+      "name": "UV",
+      "type": "vector2"
+     }
+    ],
+    "out": [
+     {
+      "name": "RGBA",
+      "type": "color"
+     },
+     {
+      "name": "R",
+      "type": "float"
+     },
+     {
+      "name": "G",
+      "type": "float"
+     },
+     {
+      "name": "B",
+      "type": "float"
+     },
+     {
+      "name": "A",
+      "type": "float"
+     }
+    ]
+   },
+   "props": {
+    "source": {
+     "type": "enum",
+     "label": "Pattern",
+     "options": [
+      "CHECKER",
+      "NOISE",
+      "STRIPES",
+      "DOTS"
+     ],
+     "default": "CHECKER"
+    }
+   },
+   "widgets": {
+    "UV": {
+     "kind": "vector2",
+     "default": [
+      0,
+      0
+     ]
+    }
+   },
+   "emit": {
+    "kind": "switch",
+    "by": "socket",
+    "cases": {
+     "RGBA": {
+      "kind": "expr",
+      "glsl": "spx_checker({UV})",
+      "source.CHECKER": "spx_checker(vec3({UV}, 0.0))",
+      "source.NOISE": "vec3(spx_noise(vec3({UV}, 0.0), 3.0, 0.5))",
+      "source.STRIPES": "spx_stripes(vec3({UV}, 0.0))",
+      "source.DOTS": "spx_dots(vec3({UV}, 0.0))"
+     },
+     "R": {
+      "kind": "expr",
+      "glsl": "spx_checker(vec3({UV}, 0.0)).r",
+      "source.CHECKER": "spx_checker(vec3({UV}, 0.0)).r",
+      "source.NOISE": "spx_noise(vec3({UV}, 0.0), 3.0, 0.5)",
+      "source.STRIPES": "spx_stripes(vec3({UV}, 0.0)).r",
+      "source.DOTS": "spx_dots(vec3({UV}, 0.0)).r"
+     },
+     "G": {
+      "kind": "expr",
+      "glsl": "spx_checker(vec3({UV}, 0.0)).g",
+      "source.CHECKER": "spx_checker(vec3({UV}, 0.0)).g",
+      "source.NOISE": "spx_noise(vec3({UV}, 0.0), 3.0, 0.5)",
+      "source.STRIPES": "spx_stripes(vec3({UV}, 0.0)).g",
+      "source.DOTS": "spx_dots(vec3({UV}, 0.0)).g"
+     },
+     "B": {
+      "kind": "expr",
+      "glsl": "spx_checker(vec3({UV}, 0.0)).b",
+      "source.CHECKER": "spx_checker(vec3({UV}, 0.0)).b",
+      "source.NOISE": "spx_noise(vec3({UV}, 0.0), 3.0, 0.5)",
+      "source.STRIPES": "spx_stripes(vec3({UV}, 0.0)).b",
+      "source.DOTS": "spx_dots(vec3({UV}, 0.0)).b"
+     },
+     "A": {
+      "kind": "expr",
+      "glsl": "1.0"
+     }
+    }
+   }
+  },
+  "TilingAndOffset": {
+   "title": "Tiling And Offset",
+   "category": "uv",
+   "description": "Tiles and offsets UV coordinates",
+   "sockets": {
+    "in": [
+     {
+      "name": "UV",
+      "type": "vector2"
+     },
+     {
+      "name": "Tiling",
+      "type": "vector2"
+     },
+     {
+      "name": "Offset",
+      "type": "vector2"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "vector2"
+     }
+    ]
+   },
+   "widgets": {
+    "UV": {
+     "kind": "vector2",
+     "default": [
+      0,
+      0
+     ]
+    },
+    "Tiling": {
+     "kind": "vector2",
+     "default": [
+      1,
+      1
+     ]
+    },
+    "Offset": {
+     "kind": "vector2",
+     "default": [
+      0,
+      0
+     ]
+    }
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "(({UV}) * ({Tiling}) + ({Offset}))"
+   }
+  },
+  "GradientNoise": {
+   "title": "Gradient Noise",
+   "category": "procedural",
+   "description": "Perlin-style gradient noise",
+   "sockets": {
+    "in": [
+     {
+      "name": "UV",
+      "type": "vector2"
+     },
+     {
+      "name": "Scale",
+      "type": "float"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "float"
+     }
+    ]
+   },
+   "widgets": {
+    "UV": {
+     "kind": "vector2",
+     "default": [
+      0,
+      0
+     ]
+    },
+    "Scale": {
+     "kind": "slider",
+     "min": 0.1,
+     "max": 24,
+     "default": 5.0
+    }
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "spx_noise(vec3({UV}, 0.0) * {Scale}, 2.0, 0.5)"
+   }
+  },
+  "Voronoi": {
+   "title": "Voronoi",
+   "category": "procedural",
+   "description": "Cellular Voronoi pattern",
+   "sockets": {
+    "in": [
+     {
+      "name": "UV",
+      "type": "vector2"
+     },
+     {
+      "name": "Scale",
+      "type": "float"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "float"
+     }
+    ]
+   },
+   "widgets": {
+    "UV": {
+     "kind": "vector2",
+     "default": [
+      0,
+      0
+     ]
+    },
+    "Scale": {
+     "kind": "slider",
+     "min": 0.1,
+     "max": 24,
+     "default": 5.0
+    }
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "spx_voronoi(vec3({UV}, 0.0) * {Scale}).x"
+   }
+  },
+  "Multiply": {
+   "title": "Multiply",
+   "category": "math",
+   "description": "Multiplies two values",
+   "sockets": {
+    "in": [
+     {
+      "name": "A",
+      "type": "dynamic"
+     },
+     {
+      "name": "B",
+      "type": "dynamic"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
+    ]
+   },
+   "widgets": {
+    "A": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 1.0
+    },
+    "B": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 1.0
+    }
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "(({A}) * ({B}))"
+   }
+  },
+  "Add": {
+   "title": "Add",
+   "category": "math",
+   "description": "Adds two values",
+   "sockets": {
+    "in": [
+     {
+      "name": "A",
+      "type": "dynamic"
+     },
+     {
+      "name": "B",
+      "type": "dynamic"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
+    ]
+   },
+   "widgets": {
+    "A": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 0.0
+    },
+    "B": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 0.0
+    }
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "(({A}) + ({B}))"
+   }
+  },
+  "Subtract": {
+   "title": "Subtract",
+   "category": "math",
+   "description": "Subtracts B from A",
+   "sockets": {
+    "in": [
+     {
+      "name": "A",
+      "type": "dynamic"
+     },
+     {
+      "name": "B",
+      "type": "dynamic"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "(({A}) - ({B}))"
+   }
+  },
+  "Divide": {
+   "title": "Divide",
+   "category": "math",
+   "description": "Divides A by B",
+   "sockets": {
+    "in": [
+     {
+      "name": "A",
+      "type": "dynamic"
+     },
+     {
+      "name": "B",
+      "type": "dynamic"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "(({A}) / max({B}, 0.0001))"
+   }
+  },
+  "Power": {
+   "title": "Power",
+   "category": "math",
+   "description": "Raises A to the power of B",
+   "sockets": {
+    "in": [
+     {
+      "name": "A",
+      "type": "dynamic"
+     },
+     {
+      "name": "B",
+      "type": "dynamic"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "pow(max(({A}), 0.0), ({B}))"
+   }
+  },
+  "OneMinus": {
+   "title": "One Minus",
+   "category": "math",
+   "description": "Returns 1 - In",
+   "sockets": {
+    "in": [
+     {
+      "name": "In",
+      "type": "dynamic"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "(1.0 - ({In}))"
+   }
+  },
+  "Saturate": {
+   "title": "Saturate",
+   "category": "math",
+   "description": "Clamps input between 0 and 1",
+   "sockets": {
+    "in": [
+     {
+      "name": "In",
+      "type": "dynamic"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "clamp(({In}), 0.0, 1.0)"
+   }
+  },
+  "Absolute": {
+   "title": "Absolute",
+   "category": "math",
+   "description": "Absolute value",
+   "sockets": {
+    "in": [
+     {
+      "name": "In",
+      "type": "dynamic"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "abs({In})"
+   }
+  },
+  "Fraction": {
+   "title": "Fraction",
+   "category": "math",
+   "description": "Fractional part of the input",
+   "sockets": {
+    "in": [
+     {
+      "name": "In",
+      "type": "dynamic"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "fract({In})"
+   }
+  },
+  "Floor": {
+   "title": "Floor",
+   "category": "math",
+   "description": "Largest integer <= input",
+   "sockets": {
+    "in": [
+     {
+      "name": "In",
+      "type": "dynamic"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "floor({In})"
+   }
+  },
+  "Lerp": {
+   "title": "Lerp",
+   "category": "math",
+   "description": "Linearly interpolates between A and B by T",
+   "sockets": {
+    "in": [
+     {
+      "name": "A",
+      "type": "dynamic"
+     },
+     {
+      "name": "B",
+      "type": "dynamic"
+     },
+     {
+      "name": "T",
+      "type": "float"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
+    ]
+   },
+   "widgets": {
+    "A": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 0.0
+    },
+    "B": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 1.0
+    },
+    "T": {
+     "kind": "slider",
+     "min": 0,
+     "max": 1,
+     "default": 0.5
+    }
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "mix(({A}), ({B}), clamp({T}, 0.0, 1.0))"
+   }
+  },
+  "Smoothstep": {
+   "title": "Smoothstep",
+   "category": "math",
+   "description": "Smooth interpolation between two edges",
+   "sockets": {
+    "in": [
+     {
+      "name": "Edge1",
+      "type": "dynamic"
+     },
+     {
+      "name": "Edge2",
+      "type": "dynamic"
+     },
+     {
+      "name": "In",
+      "type": "dynamic"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "smoothstep(({Edge1}), ({Edge2}), ({In}))"
+   }
+  },
+  "Step": {
+   "title": "Step",
+   "category": "math",
+   "description": "Returns 0 or 1 depending on edge",
+   "sockets": {
+    "in": [
+     {
+      "name": "Edge",
+      "type": "dynamic"
+     },
+     {
+      "name": "In",
+      "type": "dynamic"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "step(({Edge}), ({In}))"
+   }
+  },
+  "Remap": {
+   "title": "Remap",
+   "category": "math",
+   "description": "Remaps input from one range to another",
+   "sockets": {
+    "in": [
+     {
+      "name": "In",
+      "type": "dynamic"
+     },
+     {
+      "name": "In Min",
+      "type": "float"
+     },
+     {
+      "name": "In Max",
+      "type": "float"
+     },
+     {
+      "name": "Out Min",
+      "type": "float"
+     },
+     {
+      "name": "Out Max",
+      "type": "float"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
+    ]
+   },
+   "widgets": {
+    "In Min": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 0.0
+    },
+    "In Max": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 1.0
+    },
+    "Out Min": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 0.0
+    },
+    "Out Max": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 1.0
+    }
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "spx_remap(({In}), {In Min}, {In Max}, {Out Min}, {Out Max})"
+   }
+  },
+  "Split": {
+   "title": "Split",
+   "category": "utility",
+   "description": "Splits a vector into R, G, B and A channels",
+   "sockets": {
+    "in": [
+     {
+      "name": "In",
+      "type": "dynamic"
+     }
+    ],
+    "out": [
+     {
+      "name": "R",
+      "type": "float"
+     },
+     {
+      "name": "G",
+      "type": "float"
+     },
+     {
+      "name": "B",
+      "type": "float"
+     },
+     {
+      "name": "A",
+      "type": "float"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "switch",
+    "by": "socket",
+    "cases": {
+     "R": {
+      "kind": "expr",
+      "glsl": "spx_ch(({In}), 0)"
+     },
+     "G": {
+      "kind": "expr",
+      "glsl": "spx_ch(({In}), 1)"
+     },
+     "B": {
+      "kind": "expr",
+      "glsl": "spx_ch(({In}), 2)"
+     },
+     "A": {
+      "kind": "expr",
+      "glsl": "spx_ch(({In}), 3)"
+     }
+    }
+   }
+  },
+  "Combine": {
+   "title": "Combine",
+   "category": "utility",
+   "description": "Combines R, G, B and A into a vector",
+   "sockets": {
+    "in": [
+     {
+      "name": "R",
+      "type": "float"
+     },
+     {
+      "name": "G",
+      "type": "float"
+     },
+     {
+      "name": "B",
+      "type": "float"
+     },
+     {
+      "name": "A",
+      "type": "float"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "vec4({R}, {G}, {B}, {A})"
+   }
+  },
+  "Normalize": {
+   "title": "Normalize",
+   "category": "math",
+   "description": "Returns the normalized vector",
+   "sockets": {
+    "in": [
+     {
+      "name": "In",
+      "type": "vector3"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "vector3"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "normalize(({In}))"
+   }
+  },
+  "DotProduct": {
+   "title": "Dot Product",
+   "category": "math",
+   "description": "Dot product of two vectors",
+   "sockets": {
+    "in": [
+     {
+      "name": "A",
+      "type": "vector3"
+     },
+     {
+      "name": "B",
+      "type": "vector3"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "float"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "dot(({A}), ({B}))"
+   }
+  },
+  "FresnelEffect": {
+   "title": "Fresnel Effect",
+   "category": "artistic",
+   "description": "Reflectance increases at grazing angles",
+   "sockets": {
+    "in": [
+     {
+      "name": "Normal",
+      "type": "vector3"
+     },
+     {
+      "name": "Power",
+      "type": "float"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "float"
+     }
+    ]
+   },
+   "widgets": {
+    "Normal": {
+     "kind": "vector3",
+     "default": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Power": {
+     "kind": "slider",
+     "min": 0.1,
+     "max": 12,
+     "default": 3.0
+    }
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "pow(1.0 - clamp(dot(normalize(vNormalW), normalize(vec3(0.0, 0.6, 0.8))), 0.0, 1.0), {Power})"
+   }
+  },
+  "SampleGradient": {
+   "title": "Sample Gradient",
+   "category": "artistic",
+   "description": "Samples a color gradient at a time value",
+   "sockets": {
+    "in": [
+     {
+      "name": "Time",
+      "type": "float"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "color"
+     }
+    ]
+   },
+   "widgets": {
+    "ColorA": {
+     "kind": "color",
+     "default": "#0b0d12"
+    },
+    "ColorB": {
+     "kind": "color",
+     "default": "#818cf8"
+    }
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "spx_ramp(clamp({Time}, 0.0, 1.0), {ColorA}, {ColorB}, 1.0)"
+   },
+   "preview": "color"
+  },
+  "Variable": {
+   "title": "Variable",
+   "category": "input",
+   "desc": "Reference to a user-defined variable (color, float, int, bool, vector) created in the Variables panel",
+   "sockets": {
+    "in": [],
+    "out": [
+     {
+      "name": "Value",
+      "type": "dynamic"
+     }
+    ]
+   },
+   "widgets": {},
+   "props": {
+    "variable": {
+     "type": "text",
+     "label": "Variable",
+     "default": ""
+    }
+   },
+   "emit": {
+    "kind": "value",
+    "glsl": "{variable}"
+   }
+  }
+ }
 }

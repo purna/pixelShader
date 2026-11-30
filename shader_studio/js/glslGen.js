@@ -160,6 +160,10 @@ void main(){
     vector2: 'vec2', shader: 'vec3'
   };
 
+  /* variable panel types → glsl type + literal kind */
+  const VAR_GL_TYPE = { float: 'float', int: 'float', bool: 'float', color: 'vec3', vector2: 'vec2', vector3: 'vec3' };
+  const VAR_KIND = { float: 'number', int: 'number', bool: 'number', color: 'color', vector2: 'vector2', vector3: 'vector3' };
+
   let memo = new Map();
   let visiting = new Set();
   let codeLines = [];
@@ -237,6 +241,19 @@ void main() {
 
         const outSocket = (schema.sockets.out || []).find((s) => s.name === portName);
         if (!outSocket) return this.remember(key, { code: 'vec3(0.0)', type: 'vec3' });
+
+        /* user-defined variable reference — value lives in graph.variables */
+        if (node.type === 'ShaderNodeVariable' || node.type === 'Variable') {
+          const v = st.variable(node.props.variable);
+          if (!v) {
+            warnings.push('Variable node has no variable assigned — output zeroed.');
+            return this.remember(key, { code: 'vec3(0.0)', type: 'vec3' });
+          }
+          const glt = VAR_GL_TYPE[v.type] || 'float';
+          const code = this.literal(v.value, VAR_KIND[v.type] || 'number');
+          codeLines.push({ id: node.id, title: 'Var: ' + v.name, type: node.type, line: code });
+          return this.remember(key, { code, type: glt });
+        }
 
         const rule = this.pickRule(schema, node, portName);
         const result = this.evalRule(node, schema, rule, outSocket);

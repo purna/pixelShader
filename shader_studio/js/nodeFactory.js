@@ -61,6 +61,14 @@
           if (widget) { widget.classList.add('inline-widget'); row.appendChild(widget); }
           body.appendChild(row);
         });
+
+        /* user variable chip — shows name and current value */
+        if (node.type === 'ShaderNodeVariable' || node.type === 'Variable') {
+          const chip = document.createElement('div');
+          chip.className = 'var-chip';
+          body.appendChild(chip);
+          this.paintVarChip(chip, node);
+        }
       } else {
         const row = document.createElement('div');
         row.className = 'socket-row';
@@ -75,6 +83,34 @@
       this.refreshWidgets(node.id);
       window.ConnectionManager.updateNodeWires(node.id);
       return el;
+    },
+
+    paintVarChip(chip, node) {
+      const v = window.State.variable(node.props.variable);
+      if (!v) {
+        chip.innerHTML = '<span class="var-none">no variable assigned</span>';
+        return;
+      }
+      let val;
+      if (v.type === 'color') {
+        val = `<span class="var-swatch" style="background:${esc(v.value)}"></span><span>${esc(v.value)}</span>`;
+      } else if (Array.isArray(v.value)) {
+        val = esc('(' + v.value.join(', ') + ')');
+      } else if (typeof v.value === 'boolean') {
+        val = v.value ? 'true' : 'false';
+      } else {
+        val = esc(String(v.value));
+      }
+      chip.innerHTML = `<span class="var-name">${esc(v.name)}</span><span class="var-eq">=</span><span class="var-val">${val}</span>`;
+    },
+
+    refreshVariableNodes() {
+      this.world.querySelectorAll('.gnode[data-type="ShaderNodeVariable"], .gnode[data-type="Variable"]').forEach((el) => {
+        const node = window.State.node(el.dataset.id);
+        if (!node) return;
+        const chip = el.querySelector('.var-chip');
+        if (chip) this.paintVarChip(chip, node);
+      });
     },
 
     socketRow(node, socket, dir) {
@@ -168,6 +204,8 @@
       if (title && schema) title.textContent = node.props.__title || schema.title;
       this.position(el, node);
       this.refreshWidgets(node.id);
+      const chip = el.querySelector('.var-chip');
+      if (chip) this.paintVarChip(chip, node);
     },
 
     position(el, node) {

@@ -55,6 +55,38 @@
         frag.appendChild(desc);
       }
 
+      /* Variable node — picker instead of generic widgets */
+      if (node.type === 'ShaderNodeVariable' || node.type === 'Variable') {
+        const group = document.createElement('div');
+        group.className = 'insp-group';
+        group.innerHTML = '<h4>Assigned variable</h4>';
+        const vars = st.variables();
+        const sel = document.createElement('select');
+        sel.className = 'insp-var-select';
+        sel.innerHTML = `<option value="">— none —</option>` +
+          vars.map((v) => `<option value="${esc(v.id)}" ${node.props.variable === v.id ? 'selected' : ''}>${esc(v.name)} (${v.type})</option>`).join('');
+        sel.addEventListener('change', () => {
+          st.setProp(node.id, 'variable', sel.value);
+          window.Factory.update(node);
+        });
+        group.appendChild(sel);
+        const row = document.createElement('div');
+        row.className = 'insp-var-new';
+        [['float', 'Float'], ['int', 'Int'], ['bool', 'Bool'], ['color', 'Color'], ['vector3', 'Vector 3']].forEach(([type, label]) => {
+          const b = document.createElement('button');
+          b.className = 'btn btn-ghost';
+          b.textContent = '+ ' + label;
+          b.addEventListener('click', () => {
+            const id = st.addVariable(type);
+            st.setProp(node.id, 'variable', id);
+            window.Factory.update(node);
+          });
+          row.appendChild(b);
+        });
+        group.appendChild(row);
+        frag.appendChild(group);
+      }
+
       /* schema-level property dropdowns */
       if (schema && Object.keys(schema.props || {}).length) {
         const group = document.createElement('div');

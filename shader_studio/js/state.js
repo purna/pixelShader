@@ -175,12 +175,58 @@
 
     loadGraph(graph) {
       this.graph = graph;
+      if (!Array.isArray(this.graph.variables)) this.graph.variables = [];
       this.selection.clear();
       this.selectedLink = null;
       this._undo.length = 0; this._redo.length = 0;
       this.emit('graph:reloaded');
+      this.emit('variables:changed');
       this.emit('graph:changed');
     },
+
+    /* ---------- variables ---------- */
+    variables() { return this.graph.variables || (this.graph.variables = []); },
+
+    addVariable(type, name, value) {
+      const vars = this.variables();
+      const v = {
+        id: 'v' + Math.random().toString(36).slice(2, 8),
+        name: name || (type.charAt(0).toUpperCase() + type.slice(1) + ' ' + (vars.length + 1)),
+        type, value: value === undefined ? defaultFor(type) : value
+      };
+      vars.push(v);
+      this.emit('variables:changed');
+      this.emit('graph:changed');
+      return v.id;
+    },
+
+    updateVariable(id, patch, opts) {
+      const v = this.variables().find((x) => x.id === id);
+      if (!v) return;
+      const structural = patch.name !== undefined || patch.type !== undefined;
+      Object.assign(v, patch);
+      /* value-only edits recompile but skip the full list rebuild */
+      if (!structural) this.emit('graph:changed');
+      else { this.emit('variables:changed'); this.emit('graph:changed'); }
+      if (opts && opts.silent) return;
+    },
+
+    removeVariable(id) {
+      const vars = this.variables();
+      const i = vars.findIndex((x) => x.id === id);
+      if (i < 0) return;
+      vars.splice(i, 1);
+      /* detach any Variable nodes referencing it */
+      this.graph.nodes.forEach((n) => {
+        if ((n.type === 'ShaderNodeVariable' || n.type === 'Variable') && n.props.variable === id) {
+          n.props.variable = '';
+        }
+      });
+      this.emit('variables:changed');
+      this.emit('graph:changed');
+    },
+
+    variable(id) { return this.variables().find((x) => x.id === id); },
 
     setSelection(ids) {
       this.selection = new Set(ids);
@@ -189,6 +235,17 @@
   };
 
   /* ---------- helpers ---------- */
+  function defaultFor(type) {
+    switch (type) {
+      case 'color': return '#818cf8';
+      case 'bool': return false;
+      case 'int': return 1;
+      case 'vector2': return [0, 0];
+      case 'vector3': return [0, 0, 0];
+      default: return 0.5;
+    }
+  }
+
   function defaultProps(schema) {
     const props = {};
     Object.entries(schema.widgets || {}).forEach(([name, w]) => {

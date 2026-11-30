@@ -30,6 +30,8 @@
       this.wireCanvas();
       this.wireKeyboard();
       this.buildRail();
+      document.getElementById('btn-add-var').addEventListener('click', () => window.State.addVariable('float'));
+      this.renderVariables();
 
       /* initial graph */
       if (!window.Project.restore()) {
@@ -42,6 +44,81 @@
 
       st.emit('graph:changed');
       setTimeout(() => window.Canvas.fitView(), 60);
+    },
+
+    /* ---------- variables panel ---------- */
+    VAR_TYPES: [
+      ['float', 'Float'], ['int', 'Int'], ['bool', 'Bool'],
+      ['color', 'Color'], ['vector2', 'Vector 2'], ['vector3', 'Vector 3']
+    ],
+
+    renderVariables() {
+      const st = window.State;
+      const list = document.getElementById('variables-list');
+      if (!list) return;
+      list.innerHTML = '';
+      const vars = st.variables();
+      if (!vars.length) {
+        list.innerHTML = '<p class="vars-empty">No variables yet — use + or the Variable node\'s inspector to create one.</p>';
+        return;
+      }
+      vars.forEach((v) => {
+        const row = document.createElement('div');
+        row.className = 'var-row';
+        row.dataset.id = v.id;
+
+        const name = document.createElement('input');
+        name.className = 'var-name-input';
+        name.value = v.name;
+        name.title = 'Variable name';
+        name.addEventListener('change', () => st.updateVariable(v.id, { name: name.value }));
+        row.appendChild(name);
+
+        const type = document.createElement('select');
+        type.title = 'Type';
+        type.innerHTML = this.VAR_TYPES.map(([t, l]) => `<option value="${t}" ${v.type === t ? 'selected' : ''}>${l}</option>`).join('');
+        type.addEventListener('change', () => st.updateVariable(v.id, { type: type.value }));
+        row.appendChild(type);
+
+        row.appendChild(this.varValueWidget(v));
+
+        const del = document.createElement('button');
+        del.className = 'var-del';
+        del.textContent = '×';
+        del.title = 'Delete variable';
+        del.addEventListener('click', () => st.removeVariable(v.id));
+        row.appendChild(del);
+
+        list.appendChild(row);
+      });
+    },
+
+    varValueWidget(v) {
+      const holder = document.createElement('span');
+      holder.className = 'var-value';
+      const commit = (val) => window.State.updateVariable(v.id, { value: val });
+      const num = (x) => (typeof x === 'number' && isFinite(x)) ? x : 0;
+
+      if (v.type === 'color') {
+        holder.innerHTML = `<input type="color" value="${v.value || '#818cf8'}">`;
+        holder.querySelector('input').addEventListener('change', (e) => commit(e.target.value));
+      } else if (v.type === 'bool') {
+        holder.innerHTML = `<input type="checkbox" ${v.value ? 'checked' : ''}>`;
+        holder.querySelector('input').addEventListener('change', (e) => commit(e.target.checked));
+      } else if (v.type === 'vector2' || v.type === 'vector3') {
+        const dims = v.type === 'vector2' ? 2 : 3;
+        holder.innerHTML = Array.from({ length: dims }, (_, i) =>
+          `<input type="number" step="0.01" value="${num((v.value || [])[i])}">`).join('');
+        holder.querySelectorAll('input').forEach((inp, i) => inp.addEventListener('change', () => {
+          const val = [...(v.value || [0, 0, 0])];
+          val[i] = parseFloat(inp.value);
+          commit(val);
+        }));
+      } else {
+        holder.innerHTML = `<input type="number" step="0.01" value="${num(v.value)}">`;
+        holder.querySelector('input').addEventListener('change', (e) => commit(parseFloat(e.target.value)));
+      }
+      return holder;
     },
 
     /* ---------- schema validation ---------- */
@@ -141,6 +218,10 @@
         this.buildRail();
         window.Factory.rebuildAll();
       });
+      st.on('variables:changed', () => {
+        this.renderVariables();
+        window.Inspector.render();
+      });
 
       st.on('graph:changed', scheduleCompile);
       document.addEventListener('canvas:transform', () => {
@@ -151,6 +232,7 @@
     recompile() {
       const st = window.State;
       const result = window.GlslGen.compile();
+      window.Factory.refreshVariableNodes();
 
       /* preview */
       let ok = false;
@@ -376,7 +458,9 @@
       document.getElementById('zoom-out').addEventListener('click', () => window.Canvas.zoomBy(1 / 1.2));
       document.getElementById('zoom-fit').addEventListener('click', () => window.Canvas.fitView());
       viewport.addEventListener('mousedown', (e) => {
-        /* pan started; clear selection if plain click without drag */
+        /* click-to-clear only on empty canvas — a plain click on a node must
+           keep its selection (node mousedown handler owns that case) */
+        if (e.target !== viewport && e.target.id !== 'wire-layer' && e.target.id !== 'canvas-grid') return;
         if (e.button === 0 && !e.shiftKey) {
           const up = (ev) => {
             window.removeEventListener('mouseup', up);

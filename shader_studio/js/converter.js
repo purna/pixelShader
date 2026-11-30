@@ -18,6 +18,7 @@
 
       const out = {
         meta: { mode: targetMode, name: graph.meta.name, version: 1 },
+        variables: JSON.parse(JSON.stringify(graph.variables || [])),
         nodes: [], links: []
       };
       const rows = [];
