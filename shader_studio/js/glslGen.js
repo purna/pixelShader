@@ -66,7 +66,7 @@ float spx_wave(vec3 p, float dist, float detail){
   return sin(p.x * 6.2831853) * 0.5 + 0.5;
 }
 
-float spx_gradient(vec3 p){ return clamp(p.x * 0.5 + 0.5, 0.0, 1.0); }
+float spx_gradient(vec3 p){ /* Blender gradient runs over x in [0,1] for UV/generated coords */ return clamp(p.x, 0.0, 1.0); }
 
 vec3 spx_map(vec3 v, vec3 loc, vec3 rot, vec3 sc){
   v = (v - loc) * sc;
@@ -332,11 +332,14 @@ void main() {
           }
           return this.coerce(ev.code, ev.type, target);
         }
-        // widget value?
+        // widget value? — fall back to the widget's schema default first so a
+        // missing vector prop still emits vec3(...), never a bare scalar
+        const wid = (schema.widgets || {})[name];
         if (node.props[name] !== undefined) {
-          const w = (schema.widgets || {})[name];
-          const t = w ? w.kind : 'number';
-          return this.literal(node.props[name], t);
+          return this.literal(node.props[name], wid ? wid.kind : 'number');
+        }
+        if (wid && wid.kind !== undefined && wid.default !== undefined) {
+          return this.literal(wid.default, wid.kind);
         }
         // property value?
         const p = (schema.props || {})[name];

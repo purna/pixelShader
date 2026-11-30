@@ -615,18 +615,22 @@
             if (n) origins.set(sid, { x: n.x, y: n.y });
           });
           let moved = false;
+          let last = start;
           const move = (ev) => {
             const w = window.Canvas.toWorld(ev.clientX, ev.clientY);
-            const deltas = {};
-            origins.forEach((o, sid) => {
-              deltas[sid] = { dx: Math.round(w.x - start.x), dy: Math.round(w.y - start.y) };
-            });
+            /* incremental delta — moveNodes accumulates, so the per-event
+               displacement (not the total from drag start) must be sent */
+            const dx = w.x - last.x, dy = w.y - last.y;
+            last = w;
             if (!moved && (Math.abs(w.x - start.x) > 2 || Math.abs(w.y - start.y) > 2)) {
               moved = true;
               st.checkpoint();
               el.classList.add('dragging');
             }
-            if (moved) st.moveNodes(deltas);
+            if (!moved) return;
+            const deltas = {};
+            origins.forEach((o, sid) => { deltas[sid] = { dx, dy }; });
+            st.moveNodes(deltas);
           };
           const up = () => {
             window.removeEventListener('mousemove', move);

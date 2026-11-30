@@ -46,6 +46,21 @@
       if (schema) {
         (schema.sockets.in || []).forEach((s) => body.appendChild(this.socketRow(node, s, 'in')));
         (schema.sockets.out || []).forEach((s) => body.appendChild(this.socketRow(node, s, 'out')));
+        /* widgets whose key has no input socket (e.g. Color node's "Default")
+           get their own body row so the value stays editable on the node */
+        const inNames = new Set((schema.sockets.in || []).map((s) => s.name));
+        Object.entries(schema.widgets || {}).forEach(([key, w]) => {
+          if (inNames.has(key)) return;
+          const row = document.createElement('div');
+          row.className = 'socket-row prop-widget-row';
+          const label = document.createElement('span');
+          label.className = 's-name';
+          label.textContent = key;
+          row.appendChild(label);
+          const widget = this.widgetFor(node, { name: key, type: w.kind === 'color' ? 'Color' : 'Value' });
+          if (widget) { widget.classList.add('inline-widget'); row.appendChild(widget); }
+          body.appendChild(row);
+        });
       } else {
         const row = document.createElement('div');
         row.className = 'socket-row';

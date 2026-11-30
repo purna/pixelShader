@@ -101,7 +101,8 @@
 .inline-widget { display: flex; align-items: center; gap: 6px; flex: 1 1 auto; min-width: 0; }
 
 .inline-widget input[type="range"] {
-  flex: 1 1 auto;
+  flex: 1 1 0;            /* basis 0 so it shrinks inside narrow nodes */
+  min-width: 0;
   height: 4px;
   appearance: none;
   border-radius: 3px;
@@ -120,7 +121,8 @@
 }
 
 .inline-widget input[type="number"], .inline-widget input[type="text"] {
-  width: 100%;
+  flex: 1 1 0;
+  width: 0;               /* shrink to fit; fixed width comes from context */
   min-width: 0;
   border: 1px solid var(--line-strong);
   border-radius: 4px;
@@ -130,6 +132,16 @@
   padding: 2px 5px;
   outline: none;
 }
+
+/* slider row: range flexes, number box is a fixed compact width */
+.inline-widget input[type="range"] + input[type="number"] {
+  flex: 0 0 46px;
+  width: 46px;
+}
+
+/* vec rows: equal split of remaining width */
+.inline-widget .vec-row { display: flex; gap: 4px; width: 100%; min-width: 0; }
+.inline-widget .vec-row input { flex: 1 1 0; width: 0; min-width: 0; }
 
 .inline-widget input:focus { border-color: var(--accent); }
 
@@ -142,9 +154,6 @@
   padding: 1px;
   cursor: pointer;
 }
-
-.inline-widget .vec-row { display: flex; gap: 4px; width: 100%; }
-.inline-widget .vec-row input { flex: 1 1 auto; }
 
 .inline-widget select {
   width: 100%;
