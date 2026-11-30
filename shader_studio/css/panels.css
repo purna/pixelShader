@@ -319,3 +319,15 @@
   background: rgba(13, 14, 17, 0.85); color: var(--text-dim); cursor: pointer;
 }
 .preview-img-clear:hover { color: var(--text); border-color: var(--accent); }
+
+/* variables: drag grip to place a wired Variable node on the canvas */
+.var-grip {
+  flex: 0 0 auto;
+  color: var(--text-faint);
+  font-size: 11px;
+  cursor: grab;
+  user-select: none;
+  padding: 0 2px;
+}
+.var-grip:hover { color: var(--accent-bright); }
+.var-grip:active { cursor: grabbing; }

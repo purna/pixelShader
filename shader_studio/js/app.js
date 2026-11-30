@@ -78,6 +78,18 @@
         row.className = 'var-row';
         row.dataset.id = v.id;
 
+        /* drag grip — drop on the canvas to place a wired Variable node */
+        const grip = document.createElement('span');
+        grip.className = 'var-grip';
+        grip.textContent = '⠿';
+        grip.title = 'Drag onto the canvas to add this variable as a node';
+        grip.draggable = true;
+        grip.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', 'var:' + v.id);
+          e.dataTransfer.effectAllowed = 'copy';
+        });
+        row.appendChild(grip);
+
         const name = document.createElement('input');
         name.className = 'var-name-input';
         name.value = v.name;

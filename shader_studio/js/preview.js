@@ -16,6 +16,9 @@
       if (!gl) { this.error = 'WebGL not available'; return; }
       this.gl = gl;
       gl.enable(gl.DEPTH_TEST);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      this.buildBackground();
       this.buildMesh('sphere');
 
       const ro = new ResizeObserver(() => this.resize());
@@ -51,6 +54,32 @@
       }
       this.lastOk = ok;
       return ok;
+    },
+
+    /* checkerboard backdrop so fragment alpha (transparency) is visible */
+    buildBackground() {
+      const gl = this.gl;
+      const vs = 'attribute vec2 aP; varying vec2 vUv; void main(){ vUv = aP * 0.5 + 0.5; gl_Position = vec4(aP, 0.9999, 1.0); }';
+      const fs = 'precision mediump float; varying vec2 vUv; uniform vec3 uA; uniform vec3 uB;'
+        + 'void main(){ vec2 c = floor(vUv * 14.0); float m = mod(c.x + c.y, 2.0);'
+        + 'gl_FragColor = vec4(mix(uA, uB, m), 1.0); }';
+      try {
+        const p = gl.createProgram();
+        gl.attachShader(p, this.buildShader(gl.VERTEX_SHADER, vs));
+        gl.attachShader(p, this.buildShader(gl.FRAGMENT_SHADER, fs));
+        gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+        this.bgProg = p;
+        this.bgLoc = gl.getAttribLocation(p, 'aP');
+        this.bgA = gl.getUniformLocation(p, 'uA');
+        this.bgB = gl.getUniformLocation(p, 'uB');
+      } catch (e) { console.error('background shader:', e.message); this.bgProg = null; return; }
+      this.bgVbo = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.bgVbo);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, 1, 1, -1, 1]), gl.STATIC_DRAW);
+      this.bgIbo = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.bgIbo);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array([0, 1, 2, 0, 2, 3]), gl.STATIC_DRAW);
     },
 
     buildShader(type, src) {
@@ -247,6 +276,18 @@
 
       const w = this.canvas.width, h = this.canvas.height;
       this.mvp = mat4Mul(mat4Persp(38, w / h, 0.1, 50), mat4View(0, 0.35, 5.2), mat4RotY(this.rotY));
+
+      /* checkerboard backdrop (behind everything) */
+      if (this.bgProg) {
+        gl.useProgram(this.bgProg);
+        gl.uniform3f(this.bgA, 0.129, 0.137, 0.153);
+        gl.uniform3f(this.bgB, 0.078, 0.082, 0.094);
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.bgVbo);
+        gl.enableVertexAttribArray(this.bgLoc);
+        gl.vertexAttribPointer(this.bgLoc, 2, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.bgIbo);
+        gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
+      }
 
       gl.useProgram(this.program);
       const uMVP = gl.getUniformLocation(this.program, 'uMVP');

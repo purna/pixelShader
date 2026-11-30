@@ -35,6 +35,16 @@
         .slice(compiled.shader.indexOf('void main'))
         .replace(/gl_FragColor/g, 'o');
 
+      /* transparent output when the Alpha socket is actually driven:
+         linked input, or a default below 1 */
+      const outNode = st.graph.nodes.find((n) => n.type === st.schema().outputType);
+      const alphaLink = outNode && st.linkTo(outNode.id, 'Alpha');
+      const alphaDefault = outNode ? parseFloat(outNode.props.Alpha) : 1;
+      const transparent = !!alphaLink || (isFinite(alphaDefault) && alphaDefault < 1);
+      const passSetup = transparent
+        ? '            Blend SrcAlpha OneMinusSrcAlpha\n            ZWrite Off'
+        : '            // opaque';
+
       const shader = `Shader "Custom/${sanitize(st.graph.meta.name)}"
 {
     Properties
@@ -43,9 +53,10 @@ ${props}
     }
     SubShader
     {
-        Tags { "RenderType"="Opaque" "Queue"="Geometry" }
+        Tags { "RenderType"="${transparent ? 'Transparent' : 'Opaque'}" "Queue"="${transparent ? 'Transparent' : 'Geometry'}" }
         Pass
         {
+${passSetup}
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag

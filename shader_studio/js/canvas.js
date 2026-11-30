@@ -36,11 +36,26 @@
       });
       viewport.addEventListener('drop', (e) => {
         e.preventDefault();
-        const type = e.dataTransfer && e.dataTransfer.getData('text/plain');
+        const data = e.dataTransfer && e.dataTransfer.getData('text/plain');
+        if (!data) return;
+
+        /* a variable dragged from the Variables panel */
+        if (data.startsWith('var:')) {
+          const v = window.State.variables().find((x) => x.id === data.slice(4));
+          if (!v) return;
+          const type = window.State.graph.meta.mode === 'blender' ? 'ShaderNodeVariable' : 'Variable';
+          const w = this.toWorld(e.clientX, e.clientY);
+          const node = window.State.addNode(type, w.x - 95, w.y - 15);
+          window.State.setProp(node.id, 'variable', v.id);
+          window.NodeEvents.select([node.id]);
+          if (window.App) window.App.toast(`Added ${v.name} node`, 'ok');
+          return;
+        }
+
         const schema = window.State.schema();
-        if (!type || !schema.nodes[type]) return;
+        if (!schema.nodes[data]) return;
         const w = this.toWorld(e.clientX, e.clientY);
-        const node = window.State.addNode(type, w.x - 95, w.y - 15);
+        const node = window.State.addNode(data, w.x - 95, w.y - 15);
         window.NodeEvents.select([node.id]);
       });
     },

@@ -188,12 +188,17 @@ void main(){
           const s = this.evalInput(outNode, 'Surface');
           body = { expr: s ? s.code : 'vec3(0.32, 0.34, 0.4) * spx_diffuse(normalize(vNormalW))', alpha: '1.0' };
         } else {
+          /* unconnected sockets fall back to the master node's INPUT DEFAULTS
+             (Base Color / Emission / Alpha widgets) so they have a visible effect */
           const bc = this.evalInput(outNode, 'Base Color');
           const em = this.evalInput(outNode, 'Emission');
           const al = this.evalInput(outNode, 'Alpha');
-          const base = bc ? this.coerce(bc.code, bc.type, 'vec3') : 'vec3(0.32, 0.34, 0.4)';
-          const emis = em ? this.coerce(em.code, em.type, 'vec3') : 'vec3(0.0)';
-          const alpha = al ? this.coerce(al.code, al.type, 'float') : '1.0';
+          const base = bc ? this.coerce(bc.code, bc.type, 'vec3')
+            : this.literal(outNode.props['Base Color'] ?? '#c8ccd4', 'color');
+          const emis = em ? this.coerce(em.code, em.type, 'vec3')
+            : this.literal(outNode.props['Emission'] ?? '#000000', 'color');
+          const alpha = al ? this.coerce(al.code, al.type, 'float')
+            : fmtNum(parseFloat(outNode.props.Alpha ?? 1));
           body = { expr: `(${base} * spx_diffuse(normalize(vNormalW)) + ${emis})`, alpha };
         }
       } catch (err) {
