@@ -66,7 +66,7 @@
 
 .socket-row.out { flex-direction: row-reverse; text-align: right; }
 
-.socket-row .s-name { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.socket-row .s-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .socket-row.out .s-name { text-align: right; }
 
 .socket {
@@ -141,7 +141,24 @@
 
 /* vec rows: equal split of remaining width */
 .inline-widget .vec-row { display: flex; gap: 4px; width: 100%; min-width: 0; }
-.inline-widget .vec-row input { flex: 1 1 0; width: 0; min-width: 0; }
+.inline-widget .vec-row input {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 26px;          /* numbers must stay readable */
+  padding: 2px 3px;
+  font-size: 10px;
+}
+
+/* node widgets are compact — no spinner buttons eating width */
+.inline-widget input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.inline-widget input[type="number"]::-webkit-outer-spin-button,
+.inline-widget input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
 
 .inline-widget input:focus { border-color: var(--accent); }
 

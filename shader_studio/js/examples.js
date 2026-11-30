@@ -113,7 +113,7 @@
 
   const Out = (x, y) => N('ShaderNodeOutputMaterial', x, y);
 
-  const matExamples = [ /* eslint-disable spaced-comment */
+  const matExamples = [
     /* Wood — stretched noise grain + two-tone ramp (real: scale [7.5,0.2,1]) */
     mk('BL · Wood', 'blender', () => [
       N('ShaderNodeTexCoord', -760, 20),
@@ -573,6 +573,169 @@
       L(n[0], 'Color', n[4], 'Base Color'),
       L(n[3], 'Color', n[4], 'Roughness'),
       L(n[4], 'BSDF', n[5], 'Surface')
+    ]),
+
+    /* ---- node-tour examples: one or two nodes each, straight from the palette ---- */
+
+    /* Image Texture node in CHECKER mode — the classic grid */
+    mk('BL · Checker Board', 'blender', () => [
+      N('ShaderNodeTexCoord', -700, 20),
+      N('ShaderNodeTexImage', -500, 20, { source: 'CHECKER' }),
+      N('ShaderNodeHueSaturation', -280, 20, { Hue: 0.5, Saturation: 0.9, Value: 1.0 }),
+      N('ShaderNodeBsdfPrincipled', -60, 20, { Roughness: 0.6, Metallic: 0.0 }),
+      Out(280, 20)
+    ], (n) => [
+      L(n[0], 'UV', n[1], 'Vector'),
+      L(n[1], 'Color', n[2], 'Color'),
+      L(n[2], 'Color', n[3], 'Base Color'),
+      L(n[3], 'BSDF', n[4], 'Surface')
+    ]),
+
+    /* Voronoi cells as glossy crystal plates + bump relief */
+    mk('BL · Crystal Cells', 'blender', () => [
+      N('ShaderNodeTexCoord', -820, 20),
+      N('ShaderNodeTexVoronoi', -620, 20, { Scale: 6.0 }),
+      N('ShaderNodeValToRGB', -420, 20, { Color1: '#1c2f5e', Color2: '#7fe3ff', interpolation: 'LINEAR' }),
+      N('ShaderNodeBump', -220, 20, { Strength: 0.7, Distance: 0.5 }),
+      N('ShaderNodeFresnel', -220, 220, { IOR: 1.8 }),
+      N('ShaderNodeMixRGB', -20, 120, { blend_type: 'SCREEN' }),
+      N('ShaderNodeBsdfPrincipled', 180, 40, { Roughness: 0.12, Metallic: 0.6 }),
+      Out(400, 40)
+    ], (n) => [
+      L(n[0], 'Generated', n[1], 'Vector'),
+      L(n[1], 'Color', n[2], 'Fac'),
+      L(n[2], 'Color', n[3], 'Height'),
+      L(n[1], 'Distance', n[5], 'Color1'),
+      L(n[3], 'Normal', n[4], 'Normal'),
+      L(n[4], 'Fac', n[5], 'Color2'),
+      L(n[5], 'Color', n[6], 'Base Color'),
+      L(n[3], 'Normal', n[6], 'Emission'),
+      L(n[6], 'BSDF', n[7], 'Surface')
+    ]),
+
+    /* SeparateXYZ / CombineXYZ — channels as scalars */
+    mk('BL · Channel Split', 'blender', () => [
+      N('ShaderNodeTexCoord', -820, 20),
+      N('ShaderNodeSeparateXYZ', -620, 20),
+      N('ShaderNodeMath', -420, -60, { operation: 'MULTIPLY', Value: 1.0, Value_001: 0.5 }),
+      N('ShaderNodeCombineXYZ', -220, 20),
+      N('ShaderNodeTexGradient', -20, 20),
+      N('ShaderNodeValToRGB', 180, 20, { Color1: '#ff5d47', Color2: '#38e8ff', interpolation: 'LINEAR' }),
+      N('ShaderNodeBsdfPrincipled', 380, 20, { Roughness: 0.3, Metallic: 0.1 }),
+      Out(580, 20)
+    ], (n) => [
+      L(n[0], 'Generated', n[1], 'Vector'),
+      L(n[1], 'X', n[2], 'Value'),
+      L(n[2], 'Value', n[3], 'X'),
+      L(n[1], 'Z', n[3], 'Z'),
+      L(n[3], 'Vector', n[4], 'Vector'),
+      L(n[4], 'Fac', n[5], 'Fac'),
+      L(n[5], 'Color', n[6], 'Base Color'),
+      L(n[6], 'BSDF', n[7], 'Surface')
+    ]),
+
+    /* Bright/Contrast post-processing on a noise base */
+    mk('BL · Bright Contrast', 'blender', () => [
+      N('ShaderNodeTexCoord', -820, 20),
+      N('ShaderNodeTexNoise', -620, 20, { Scale: 7.0, Detail: 5.0, Roughness: 0.5 }),
+      N('ShaderNodeValToRGB', -420, 20, { Color1: '#20242e', Color2: '#cfd6e4', interpolation: 'LINEAR' }),
+      N('ShaderNodeBrightContrast', -200, 20, { Bright: 0.05, Contrast: 0.6 }),
+      N('ShaderNodeBsdfPrincipled', 20, 20, { Roughness: 0.5, Metallic: 0.0 }),
+      Out(400, 20)
+    ], (n) => [
+      L(n[0], 'Generated', n[1], 'Vector'),
+      L(n[1], 'Fac', n[2], 'Fac'),
+      L(n[2], 'Color', n[3], 'Color'),
+      L(n[3], 'Color', n[4], 'Base Color'),
+      L(n[4], 'BSDF', n[5], 'Surface')
+    ]),
+
+    /* Map Range — remap a wave into a controllable band */
+    mk('BL · Remap Bands', 'blender', () => [
+      N('ShaderNodeTexCoord', -820, 20),
+      N('ShaderNodeTexWave', -620, 20, { Scale: 3.0, Distortion: 0.4, Detail: 2.0, bands_direction: 'Z' }),
+      N('ShaderNodeMapRange', -400, 20, { 'From Min': 0.0, 'From Max': 1.0, 'To Min': 0.35, 'To Max': 0.75 }),
+      N('ShaderNodeValToRGB', -180, 20, { Color1: '#301048', Color2: '#ffb84d', interpolation: 'LINEAR' }),
+      N('ShaderNodeEmission', 40, 20, { Strength: 1.6 }),
+      Out(400, 20)
+    ], (n) => [
+      L(n[0], 'Generated', n[1], 'Vector'),
+      L(n[1], 'Fac', n[2], 'Value'),
+      L(n[2], 'Result', n[3], 'Fac'),
+      L(n[3], 'Color', n[4], 'Color'),
+      L(n[4], 'Emission', n[5], 'Surface')
+    ]),
+
+    /* Gamma node — pushing a gradient into a punchier curve */
+    mk('BL · Gamma Punch', 'blender', () => [
+      N('ShaderNodeTexCoord', -820, 20),
+      N('ShaderNodeTexGradient', -620, 20),
+      N('ShaderNodeValToRGB', -420, 20, { Color1: '#0b0d12', Color2: '#e8ecf5', interpolation: 'LINEAR' }),
+      N('ShaderNodeGamma', -200, 20, { Gamma: 2.2 }),
+      N('ShaderNodeBsdfPrincipled', 20, 20, { Roughness: 0.35, Metallic: 0.2 }),
+      Out(400, 20)
+    ], (n) => [
+      L(n[0], 'Generated', n[1], 'Vector'),
+      L(n[1], 'Fac', n[2], 'Fac'),
+      L(n[2], 'Color', n[3], 'Color'),
+      L(n[3], 'Color', n[4], 'Base Color'),
+      L(n[4], 'BSDF', n[5], 'Surface')
+    ]),
+
+    /* Unity — Voronoi mosaic through Split/Combine channels */
+    mk('SG · Voronoi Mosaic (unity)', 'unity', () => [
+      N('UV', -720, -60),
+      N('TilingAndOffset', -560, -60, { Tiling: [4, 4, 0] }),
+      N('Voronoi', -380, -60, { Scale: 1.0 }),
+      N('Color', -380, 140, { Default: '#101319' }),
+      N('Lerp', -160, -60, { T: 0.5 }),
+      N('FragmentOutput', 80, -60)
+    ], (n) => [
+      L(n[0], 'UV', n[1], 'UV'),
+      L(n[1], 'Out', n[2], 'UV'),
+      L(n[2], 'Out', n[4], 'A'),
+      L(n[3], 'Out', n[4], 'B'),
+      L(n[4], 'Out', n[5], 'Base Color')
+    ]),
+
+    /* Unity — Smoothstep bands driven by scrolled UV (Split keeps T scalar) */
+    mk('SG · Smoothstep Bands (unity)', 'unity', () => [
+      N('UV', -1060, -160),
+      N('Multiply', -900, -160, { B: 8.0 }),
+      N('Fraction', -740, -160),
+      N('Float', -740, 60, { Default: 0.3 }),
+      N('Float', -740, 200, { Default: 0.7 }),
+      N('Smoothstep', -540, -160),
+      N('Split', -360, -160),
+      N('Color', -740, 360, { Default: '#14161b' }),
+      N('Color', -740, 500, { Default: '#38bdf8' }),
+      N('Lerp', -160, -40, { T: 0.5 }),
+      N('FragmentOutput', 100, -40)
+    ], (n) => [
+      L(n[0], 'UV', n[1], 'A'),
+      L(n[1], 'Out', n[2], 'In'),
+      L(n[2], 'Out', n[5], 'In'),
+      L(n[3], 'Out', n[5], 'Edge1'),
+      L(n[4], 'Out', n[5], 'Edge2'),
+      L(n[5], 'Out', n[6], 'In'),
+      L(n[6], 'R', n[9], 'T'),
+      L(n[7], 'Out', n[9], 'A'),
+      L(n[8], 'Out', n[9], 'B'),
+      L(n[9], 'Out', n[10], 'Base Color')
+    ]),
+
+    /* Unity — time pulse using Sine Time */
+    mk('SG · Pulse Emission (unity)', 'unity', () => [
+      N('Time', -780, -20),
+      N('OneMinus', -600, 60),
+      N('Color', -600, -140, { Default: '#ff3d81' }),
+      N('Multiply', -400, -40),
+      N('FragmentOutput', -160, -40, { 'Base Color': '#0b0d12' })
+    ], (n) => [
+      L(n[0], 'Sine Time', n[1], 'In'),
+      L(n[1], 'Out', n[3], 'A'),
+      L(n[2], 'Out', n[3], 'B'),
+      L(n[3], 'Out', n[4], 'Emission')
     ])
   ];
 

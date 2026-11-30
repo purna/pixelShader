@@ -12,7 +12,7 @@
 
     init(canvas) {
       this.canvas = canvas;
-      const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
+      const gl = canvas.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: true });
       if (!gl) { this.error = 'WebGL not available'; return; }
       this.gl = gl;
       gl.enable(gl.DEPTH_TEST);
@@ -186,6 +186,18 @@
         uv: [0,0, 1,0, 1,1, 0,1],
         idx: [0,1,2, 0,2,3]
       };
+    },
+
+    /* ---------- thumbnails ---------- */
+    snapshot(maxW) {
+      if (!this.gl || !this.mesh) return null;
+      const src = this.canvas;
+      const scale = Math.min(1, (maxW || 320) / src.width);
+      const off = document.createElement('canvas');
+      off.width = Math.max(1, Math.round(src.width * scale));
+      off.height = Math.max(1, Math.round(src.height * scale));
+      off.getContext('2d').drawImage(src, 0, 0, off.width, off.height);
+      try { return off.toDataURL('image/jpeg', 0.72); } catch (e) { return null; }
     },
 
     /* ---------- render loop ---------- */

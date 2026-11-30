@@ -401,6 +401,7 @@
       document.getElementById('btn-open').addEventListener('click', () =>
         window.Project.pickFile('.json', (f) => window.Project.open(f)));
       document.getElementById('btn-examples').addEventListener('click', () => this.showExamplesModal());
+      document.getElementById('btn-library').addEventListener('click', () => this.showLibraryModal());
       document.getElementById('btn-import').addEventListener('click', () =>
         window.Project.pickFile('.json', (f) => window.Project.open(f)));
       document.getElementById('btn-convert').addEventListener('click', () => this.convert());
@@ -577,6 +578,110 @@
 
     closeModal() {
       if (this._modal) { this._modal.remove(); this._modal = null; }
+    },
+
+    /* ---------- my library ---------- */
+    saveToLibrary() {
+      const thumb = window.Preview.snapshot(320);
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;min-width:280px;';
+      wrap.innerHTML = `
+        <label style="font-size:11px;color:var(--text-dim)">Shader name</label>
+        <input id="lib-name" value="${(window.State.graph.meta.name || 'Untitled Shader').replace(/"/g, '&quot;')}">
+        ${thumb ? '<img id="lib-thumb" src="' + thumb + '" style="width:100%;border-radius:8px;border:1px solid var(--line)">' : '<p style="font-size:11px;color:var(--text-faint)">No preview available yet.</p>'}`;
+      const foot = document.createElement('div');
+      const save = document.createElement('button');
+      save.className = 'btn btn-primary';
+      save.textContent = 'Save to Library';
+      save.addEventListener('click', () => {
+        const name = wrap.querySelector('#lib-name').value;
+        const entry = window.Library.save(name, thumb);
+        if (!entry) { this.toast('Storage full — could not save', 'error'); return; }
+        this.closeModal();
+        this.toast(`Saved "${entry.name}" to My Library`, 'ok');
+        window.State.graph.meta.name = entry.name;
+      });
+      foot.appendChild(save);
+      this.openModal('Save to My Library', wrap, foot);
+      setTimeout(() => { const i = wrap.querySelector('#lib-name'); if (i) { i.focus(); i.select(); } }, 40);
+    },
+
+    showLibraryModal() {
+      const items = window.Library.all();
+      const wrap = document.createElement('div');
+      if (!items.length) {
+        wrap.innerHTML = '<p style="font-size:12px;color:var(--text-dim);padding:10px 4px">Your library is empty.\n Build a shader, then use <strong>Save → Save to Library</strong> to keep it here with a preview thumbnail.</p>';
+      } else {
+        wrap.className = 'example-grid';
+        items.forEach((it) => {
+          const card = document.createElement('div');
+          card.className = 'lib-card';
+          const date = new Date(it.savedAt);
+          const when = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+          card.innerHTML = `
+            <div class="lib-thumb">${it.thumb ? `<img src="${it.thumb}" alt="">` : '<span class="lib-noimg">no preview</span>'}</div>
+            <div class="lib-meta">
+              <span class="ex-engine">${it.mode === 'blender' ? 'Blender' : 'Unity'} · ${when}</span>
+              <h4 class="lib-name">${it.name.replace(/</g, '&lt;')}</h4>
+            </div>
+            <div class="lib-actions">
+              <button class="btn btn-primary" data-act="open">Open</button>
+              <button class="btn btn-ghost" data-act="overwrite" title="Replace with the current graph">Update</button>
+              <button class="btn btn-ghost" data-act="rename">Rename</button>
+              <button class="btn btn-ghost lib-del" data-act="delete" title="Delete">✕</button>
+            </div>`;
+          card.querySelector('[data-act="open"]').addEventListener('click', () => {
+            this.closeModal();
+            window.State.loadGraph(JSON.parse(JSON.stringify(it.graph)));
+            window.State.graph.meta.name = it.name;
+            this.toast(`Opened "${it.name}"`, 'ok');
+            setTimeout(() => window.Canvas.fitView(), 60);
+          });
+          card.querySelector('[data-act="overwrite"]').addEventListener('click', () => {
+            const ok = window.Library.overwrite(it.id, window.Preview.snapshot(320));
+            this.toast(ok ? `Updated "${it.name}"` : 'Update failed', ok ? 'ok' : 'error');
+            if (ok) this.showLibraryModal();
+          });
+          card.querySelector('[data-act="rename"]').addEventListener('click', () => {
+            this.renameLibraryEntry(it.id, it.name);
+          });
+          card.querySelector('[data-act="delete"]').addEventListener('click', (ev) => {
+            const btn = ev.currentTarget;
+            if (!btn.dataset.confirm) {
+              btn.dataset.confirm = '1';
+              btn.textContent = 'Delete?';
+              btn.classList.add('lib-del-armed');
+              setTimeout(() => { btn.textContent = '✕'; btn.classList.remove('lib-del-armed'); delete btn.dataset.confirm; }, 2500);
+              return;
+            }
+            window.Library.remove(it.id);
+            this.toast(`Deleted "${it.name}"`, 'ok');
+            this.showLibraryModal();
+          });
+          wrap.appendChild(card);
+        });
+      }
+      this.openModal('My Library', wrap);
+    },
+
+    renameLibraryEntry(id, current) {
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;min-width:260px;';
+      wrap.innerHTML = `<label style="font-size:11px;color:var(--text-dim)">New name</label>
+        <input id="lib-rename" value="${current.replace(/"/g, '&quot;')}">`;
+      const foot = document.createElement('div');
+      const ok = document.createElement('button');
+      ok.className = 'btn btn-primary';
+      ok.textContent = 'Rename';
+      ok.addEventListener('click', () => {
+        const name = wrap.querySelector('#lib-rename').value;
+        window.Library.rename(id, name);
+        this.closeModal();
+        this.showLibraryModal();
+      });
+      foot.appendChild(ok);
+      this.openModal('Rename shader', wrap, foot);
+      setTimeout(() => { const i = wrap.querySelector('#lib-rename'); if (i) { i.focus(); i.select(); } }, 40);
     },
 
     showExamplesModal() {

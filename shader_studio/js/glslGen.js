@@ -135,6 +135,7 @@ vec3 spx_principled(vec3 n, float r, float m){
        + spx_glossy(n, r) * (0.3 + mm * 0.7);
 }
 
+float spx_ch(vec2 v, int i){ return i == 0 ? v.x : v.y; }
 float spx_ch(vec3 v, int i){ return i == 0 ? v.x : (i == 1 ? v.y : v.z); }
 float spx_ch(vec4 v, int i){ return i == 0 ? v.x : (i == 1 ? v.y : (i == 2 ? v.z : v.w)); }
 `;
