@@ -1,0 +1,174 @@
+/* ---------- Nodes ---------- */
+.gnode {
+  position: absolute;
+  width: var(--node-w);
+  border-radius: 9px;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(180deg, rgba(27, 30, 37, 0.97), rgba(20, 22, 27, 0.97));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  user-select: none;
+  transition: box-shadow 0.15s, border-color 0.15s;
+  will-change: transform;
+}
+
+.gnode:hover { border-color: #454b59; }
+
+.gnode.selected {
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 1px var(--accent-bright), 0 10px 30px rgba(99, 102, 241, 0.25);
+}
+
+.gnode.dragging { z-index: 120; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5); }
+.gnode.orphan { opacity: 0.75; }
+
+.node-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border-radius: 8px 8px 0 0;
+  cursor: grab;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.28);
+}
+
+.node-head:active { cursor: grabbing; }
+
+.node-head .nh-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  flex: 0 0 auto;
+}
+
+.node-head .nh-title {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: #fff;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.node-body { padding: 6px 0 8px; }
+
+/* Socket rows */
+.socket-row {
+  display: flex;
+  align-items: center;
+  min-height: 21px;
+  padding: 0 10px;
+  position: relative;
+  font-size: 10.5px;
+  color: var(--text-dim);
+}
+
+.socket-row.out { flex-direction: row-reverse; text-align: right; }
+
+.socket-row .s-name { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.socket-row.out .s-name { text-align: right; }
+
+.socket {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  border: 1.5px solid rgba(0, 0, 0, 0.55);
+  cursor: crosshair;
+  position: relative;
+  z-index: 3;
+  transition: transform 0.1s;
+}
+
+.socket:hover { transform: scale(1.35); }
+.socket-row .socket { margin-right: 7px; }
+.socket-row.out .socket { margin-right: 0; margin-left: 7px; }
+
+.socket.connected { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22); }
+.socket.row-hidden { visibility: hidden; pointer-events: none; }
+
+/* Preview swatch inside color-producing nodes */
+.node-swatch {
+  margin: 4px 10px 2px;
+  height: 34px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  background: #222;
+}
+
+/* Inline widgets */
+.inline-widget { display: flex; align-items: center; gap: 6px; flex: 1 1 auto; min-width: 0; }
+
+.inline-widget input[type="range"] {
+  flex: 1 1 auto;
+  height: 4px;
+  appearance: none;
+  border-radius: 3px;
+  background: var(--line-strong);
+  outline: none;
+  cursor: pointer;
+}
+
+.inline-widget input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  border: 1.5px solid #0d0e11;
+  cursor: pointer;
+}
+
+.inline-widget input[type="number"], .inline-widget input[type="text"] {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: rgba(13, 14, 17, 0.8);
+  color: var(--text);
+  font: 10px ui-monospace, Menlo, monospace;
+  padding: 2px 5px;
+  outline: none;
+}
+
+.inline-widget input:focus { border-color: var(--accent); }
+
+.inline-widget input[type="color"] {
+  width: 100%;
+  height: 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: transparent;
+  padding: 1px;
+  cursor: pointer;
+}
+
+.inline-widget .vec-row { display: flex; gap: 4px; width: 100%; }
+.inline-widget .vec-row input { flex: 1 1 auto; }
+
+.inline-widget select {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 10.5px;
+  padding: 2px 4px;
+  outline: none;
+}
+
+/* Prop dropdown rows in inspector look */
+.widget-row { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+.widget-row label { font-size: 10.5px; color: var(--text-dim); flex: 0 0 74px; }
+
+/* Connection drag preview */
+.drag-wire {
+  fill: none;
+  stroke: var(--accent-bright);
+  stroke-width: 2.4;
+  stroke-dasharray: 6, 4;
+  pointer-events: none;
+}
+
+.socket.socket-hover { transform: scale(1.45); box-shadow: 0 0 0 3px var(--accent-soft); }
+.socket.socket-invalid { filter: grayscale(1); opacity: 0.5; }

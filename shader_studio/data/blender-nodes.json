@@ -1,0 +1,662 @@
+{
+  "schemaVersion": "1.0",
+  "engine": "blender",
+  "socketTypes": {
+    "float":    { "color": "#a8a8b0", "label": "Value" },
+    "int":      { "color": "#6b8f5a", "label": "Int" },
+    "bool":     { "color": "#c05555", "label": "Bool" },
+    "vector":   { "color": "#e0c74f", "label": "Vector" },
+    "color":    { "color": "#c9c936", "label": "Color" },
+    "shader":   { "color": "#6d8a5c", "label": "Shader" },
+    "geometry": { "color": "#8fd0d0", "label": "Geometry" }
+  },
+  "categories": {
+    "input":    { "color": "#8b5cf6", "label": "Input" },
+    "output":   { "color": "#ef4444", "label": "Output" },
+    "shader":   { "color": "#2f9e6e", "label": "Shader" },
+    "color":    { "color": "#d97706", "label": "Color" },
+    "texture":  { "color": "#ec4899", "label": "Texture" },
+    "converter":{ "color": "#3b82f6", "label": "Converter" },
+    "vector":   { "color": "#0ea5e9", "label": "Vector" },
+    "utility":  { "color": "#64748b", "label": "Utility" }
+  },
+  "outputType": "ShaderNodeOutputMaterial",
+  "nodes": {
+    "ShaderNodeOutputMaterial": {
+      "title": "Material Output",
+      "category": "output",
+      "description": "Final output of the material graph",
+      "sockets": {
+        "in":  [ { "name": "Surface", "type": "shader" } ],
+        "out": []
+      },
+      "props": {},
+      "emit": { "kind": "output", "surface": "Surface" }
+    },
+
+    "ShaderNodeBsdfPrincipled": {
+      "title": "Principled BSDF",
+      "category": "shader",
+      "description": "Physically-based surface shader — the default Blender material",
+      "sockets": {
+        "in":  [ { "name": "Base Color",      "type": "color" },
+                 { "name": "Roughness",       "type": "float" },
+                 { "name": "Metallic",        "type": "float" },
+                 { "name": "Emission",        "type": "color" },
+                 { "name": "Emission Strength","type": "float" } ],
+        "out": [ { "name": "BSDF", "type": "shader" } ]
+      },
+      "widgets": {
+        "Base Color":       { "kind": "color",  "default": "#c8ccd4" },
+        "Roughness":        { "kind": "slider", "min": 0, "max": 1, "default": 0.5 },
+        "Metallic":         { "kind": "slider", "min": 0, "max": 1, "default": 0.0 },
+        "Emission":         { "kind": "color",  "default": "#000000" },
+        "Emission Strength":{ "kind": "slider", "min": 0, "max": 10, "default": 1.0 }
+      },
+      "emit": {
+        "kind": "expr",
+        "glsl": "(({Base Color} * spx_principled(normalize(vNormalW), {Roughness}, {Metallic})) + ({Emission} * {Emission Strength}))"
+      }
+    },
+
+    "ShaderNodeBsdfDiffuse": {
+      "title": "Diffuse BSDF",
+      "category": "shader",
+      "description": "Lambertian diffuse reflection",
+      "sockets": {
+        "in":  [ { "name": "Color",     "type": "color" },
+                 { "name": "Roughness", "type": "float" } ],
+        "out": [ { "name": "BSDF", "type": "shader" } ]
+      },
+      "widgets": {
+        "Color":     { "kind": "color",  "default": "#c8ccd4" },
+        "Roughness": { "kind": "slider", "min": 0, "max": 1, "default": 0.5 }
+      },
+      "emit": { "kind": "expr", "glsl": "({Color} * spx_diffuse(normalize(vNormalW)))" }
+    },
+
+    "ShaderNodeBsdfGlossy": {
+      "title": "Glossy BSDF",
+      "category": "shader",
+      "description": "Specular reflection with roughness control",
+      "sockets": {
+        "in":  [ { "name": "Color",     "type": "color" },
+                 { "name": "Roughness", "type": "float" } ],
+        "out": [ { "name": "BSDF", "type": "shader" } ]
+      },
+      "widgets": {
+        "Color":     { "kind": "color",  "default": "#ffffff" },
+        "Roughness": { "kind": "slider", "min": 0, "max": 1, "default": 0.2 }
+      },
+      "emit": { "kind": "expr", "glsl": "({Color} * spx_glossy(normalize(vNormalW), {Roughness}))" }
+    },
+
+    "ShaderNodeEmission": {
+      "title": "Emission",
+      "category": "shader",
+      "description": "Self-illuminated light emission",
+      "sockets": {
+        "in":  [ { "name": "Color",    "type": "color" },
+                 { "name": "Strength", "type": "float" } ],
+        "out": [ { "name": "Emission", "type": "shader" } ]
+      },
+      "widgets": {
+        "Color":    { "kind": "color",  "default": "#ff7a3c" },
+        "Strength": { "kind": "slider", "min": 0, "max": 10, "default": 1.0 }
+      },
+      "emit": { "kind": "expr", "glsl": "({Color} * {Strength})" }
+    },
+
+    "ShaderNodeMixShader": {
+      "title": "Mix Shader",
+      "category": "shader",
+      "description": "Blends two shaders with a factor",
+      "sockets": {
+        "in":  [ { "name": "Fac",      "type": "float" },
+                 { "name": "Shader1",  "type": "shader" },
+                 { "name": "Shader2",  "type": "shader" } ],
+        "out": [ { "name": "Shader", "type": "shader" } ]
+      },
+      "widgets": { "Fac": { "kind": "slider", "min": 0, "max": 1, "default": 0.5 } },
+      "emit": { "kind": "expr", "glsl": "mix({Shader1}, {Shader2}, clamp({Fac}, 0.0, 1.0))" }
+    },
+
+    "ShaderNodeAddShader": {
+      "title": "Add Shader",
+      "category": "shader",
+      "description": "Adds two shaders together",
+      "sockets": {
+        "in":  [ { "name": "Shader1", "type": "shader" },
+                 { "name": "Shader2", "type": "shader" } ],
+        "out": [ { "name": "Shader", "type": "shader" } ]
+      },
+      "emit": { "kind": "expr", "glsl": "({Shader1} + {Shader2})" }
+    },
+
+    "ShaderNodeValToRGB": {
+      "title": "Color Ramp",
+      "category": "color",
+      "description": "Maps a value through a gradient of colors",
+      "sockets": {
+        "in":  [ { "name": "Fac", "type": "float" } ],
+        "out": [ { "name": "Color", "type": "color" } ]
+      },
+      "props": {
+        "interpolation": { "type": "enum", "label": "Interpolation",
+          "options": ["LINEAR", "EASE", "CONSTANT"], "default": "LINEAR" }
+      },
+      "widgets": {
+        "Color1": { "kind": "color", "default": "#0b0d12" },
+        "Color2": { "kind": "color", "default": "#818cf8" }
+      },
+      "emit": {
+        "kind": "expr",
+        "glsl": "spx_ramp({Fac}, {Color1}, {Color2}, 1.0)",
+        "interpolation.LINEAR":   "spx_ramp({Fac}, {Color1}, {Color2}, 1.0)",
+        "interpolation.EASE":     "spx_ramp({Fac}, {Color1}, {Color2}, 2.0)",
+        "interpolation.CONSTANT": "mix({Color1}, {Color2}, step(0.5, {Fac}))"
+      },
+      "preview": "color"
+    },
+
+    "ShaderNodeMixRGB": {
+      "title": "Mix Color",
+      "category": "color",
+      "description": "Mixes two colors with a blend mode",
+      "sockets": {
+        "in":  [ { "name": "Fac",    "type": "float" },
+                 { "name": "Color1", "type": "color" },
+                 { "name": "Color2", "type": "color" } ],
+        "out": [ { "name": "Color", "type": "color" } ]
+      },
+      "props": {
+        "blend_type": { "type": "enum", "label": "Blend Type",
+          "options": ["MIX", "ADD", "MULTIPLY", "SCREEN", "OVERLAY"], "default": "MIX" }
+      },
+      "widgets": {
+        "Fac":    { "kind": "slider", "min": 0, "max": 1, "default": 0.5 },
+        "Color1": { "kind": "color",  "default": "#000000" },
+        "Color2": { "kind": "color",  "default": "#ffffff" }
+      },
+      "emit": {
+        "kind": "expr",
+        "glsl": "mix({Color1}, {Color2}, clamp({Fac}, 0.0, 1.0))",
+        "blend_type.MIX":      "mix({Color1}, {Color2}, clamp({Fac}, 0.0, 1.0))",
+        "blend_type.ADD":      "min({Color1} + {Color2} * clamp({Fac}, 0.0, 1.0), 1.0)",
+        "blend_type.MULTIPLY": "mix({Color1}, {Color1} * {Color2}, clamp({Fac}, 0.0, 1.0))",
+        "blend_type.SCREEN":   "mix({Color1}, 1.0 - (1.0 - {Color1}) * (1.0 - {Color2}), clamp({Fac}, 0.0, 1.0))",
+        "blend_type.OVERLAY":  "mix({Color1}, mix(2.0*{Color1}*{Color2}, 1.0-2.0*(1.0-{Color1})*(1.0-{Color2}), step(0.5, {Color1})), clamp({Fac}, 0.0, 1.0))"
+      },
+      "preview": "color"
+    },
+
+    "ShaderNodeHueSaturation": {
+      "title": "Hue/Saturation",
+      "category": "color",
+      "description": "Adjusts hue, saturation and value of a color",
+      "sockets": {
+        "in":  [ { "name": "Hue",        "type": "float" },
+                 { "name": "Saturation", "type": "float" },
+                 { "name": "Value",      "type": "float" },
+                 { "name": "Fac",        "type": "float" },
+                 { "name": "Color",      "type": "color" } ],
+        "out": [ { "name": "Color", "type": "color" } ]
+      },
+      "widgets": {
+        "Hue":        { "kind": "slider", "min": 0, "max": 1,   "default": 0.5 },
+        "Saturation": { "kind": "slider", "min": 0, "max": 2,   "default": 1.0 },
+        "Value":      { "kind": "slider", "min": 0, "max": 2,   "default": 1.0 },
+        "Fac":        { "kind": "slider", "min": 0, "max": 1,   "default": 1.0 },
+        "Color":      { "kind": "color",  "default": "#c8ccd4" }
+      },
+      "emit": { "kind": "expr", "glsl": "spx_hsv({Color}, {Hue} - 0.5, {Saturation}, {Value}, clamp({Fac}, 0.0, 1.0))" },
+      "preview": "color"
+    },
+
+    "ShaderNodeBrightContrast": {
+      "title": "Bright/Contrast",
+      "category": "color",
+      "description": "Adjusts brightness and contrast of a color",
+      "sockets": {
+        "in":  [ { "name": "Color", "type": "color" },
+                 { "name": "Bright","type": "float" },
+                 { "name": "Contrast", "type": "float" } ],
+        "out": [ { "name": "Color", "type": "color" } ]
+      },
+      "widgets": {
+        "Color":    { "kind": "color",  "default": "#c8ccd4" },
+        "Bright":   { "kind": "number", "min": -10, "max": 10, "default": 0.0 },
+        "Contrast": { "kind": "number", "min": -10, "max": 10, "default": 0.0 }
+      },
+      "emit": { "kind": "expr", "glsl": "spx_brightcontrast({Color}, {Bright}, {Contrast})" },
+      "preview": "color"
+    },
+
+    "ShaderNodeInvert": {
+      "title": "Invert",
+      "category": "color",
+      "description": "Inverts a color",
+      "sockets": {
+        "in":  [ { "name": "Fac",   "type": "float" },
+                 { "name": "Color", "type": "color" } ],
+        "out": [ { "name": "Color", "type": "color" } ]
+      },
+      "widgets": {
+        "Fac":   { "kind": "slider", "min": 0, "max": 1, "default": 1.0 },
+        "Color": { "kind": "color",  "default": "#c8ccd4" }
+      },
+      "emit": { "kind": "expr", "glsl": "mix({Color}, 1.0 - {Color}, clamp({Fac}, 0.0, 1.0))" },
+      "preview": "color"
+    },
+
+    "ShaderNodeGamma": {
+      "title": "Gamma",
+      "category": "color",
+      "description": "Applies gamma correction to a color",
+      "sockets": {
+        "in":  [ { "name": "Color", "type": "color" },
+                 { "name": "Gamma", "type": "float" } ],
+        "out": [ { "name": "Color", "type": "color" } ]
+      },
+      "widgets": {
+        "Color": { "kind": "color",  "default": "#c8ccd4" },
+        "Gamma": { "kind": "slider", "min": 0.1, "max": 4, "default": 1.0 }
+      },
+      "emit": { "kind": "expr", "glsl": "pow(max({Color}, vec3(0.0)), vec3(1.0 / max({Gamma}, 0.001)))" },
+      "preview": "color"
+    },
+
+    "ShaderNodeTexCoord": {
+      "title": "Texture Coordinate",
+      "category": "input",
+      "description": "Procedural and UV coordinates of the surface",
+      "sockets": {
+        "in":  [],
+        "out": [ { "name": "Generated", "type": "vector" },
+                 { "name": "UV",        "type": "vector" },
+                 { "name": "Normal",    "type": "vector" } ]
+      },
+      "emit": {
+        "kind": "switch",
+        "by": "socket",
+        "cases": {
+          "Generated": { "kind": "expr", "glsl": "vec3(vUv, 0.0)" },
+          "UV":        { "kind": "expr", "glsl": "vec3(vUv, 0.0)" },
+          "Normal":    { "kind": "expr", "glsl": "normalize(vNormalW)" }
+        }
+      }
+    },
+
+    "ShaderNodeNewGeometry": {
+      "title": "Geometry",
+      "category": "input",
+      "description": "Position, normal and UV of the shading point",
+      "sockets": {
+        "in":  [],
+        "out": [ { "name": "Position", "type": "vector" },
+                 { "name": "Normal",   "type": "vector" },
+                 { "name": "UV",       "type": "vector" } ]
+      },
+      "emit": {
+        "kind": "switch",
+        "by": "socket",
+        "cases": {
+          "Position": { "kind": "expr", "glsl": "vPosW" },
+          "Normal":   { "kind": "expr", "glsl": "normalize(vNormalW)" },
+          "UV":       { "kind": "expr", "glsl": "vec3(vUv, 0.0)" }
+        }
+      }
+    },
+
+    "ShaderNodeRGB": {
+      "title": "RGB",
+      "category": "input",
+      "description": "A single color value",
+      "sockets": { "in": [], "out": [ { "name": "Color", "type": "color" } ] },
+      "widgets": { "Color": { "kind": "color", "default": "#818cf8" } },
+      "emit": { "kind": "expr", "glsl": "{Color}" },
+      "preview": "color"
+    },
+
+    "ShaderNodeValue": {
+      "title": "Value",
+      "category": "input",
+      "description": "A single floating-point value",
+      "sockets": { "in": [], "out": [ { "name": "Value", "type": "float" } ] },
+      "widgets": { "Value": { "kind": "number", "min": -100, "max": 100, "default": 0.5 } },
+      "emit": { "kind": "expr", "glsl": "{Value}" }
+    },
+
+    "ShaderNodeFresnel": {
+      "title": "Fresnel",
+      "category": "input",
+      "description": "Dielectric fresnel — 1 at grazing angles",
+      "sockets": {
+        "in":  [ { "name": "IOR", "type": "float" },
+                 { "name": "Normal", "type": "vector" } ],
+        "out": [ { "name": "Fac", "type": "float" } ]
+      },
+      "widgets": { "IOR": { "kind": "slider", "min": 0.1, "max": 4, "default": 1.45 } },
+      "emit": { "kind": "expr", "glsl": "spx_fresnel(normalize(vNormalW), {IOR})" }
+    },
+
+    "ShaderNodeTexNoise": {
+      "title": "Noise Texture",
+      "category": "texture",
+      "description": "Perlin-style procedural noise",
+      "sockets": {
+        "in":  [ { "name": "Vector",   "type": "vector" },
+                 { "name": "Scale",    "type": "float" },
+                 { "name": "Detail",   "type": "float" },
+                 { "name": "Roughness","type": "float" } ],
+        "out": [ { "name": "Fac",   "type": "float" },
+                 { "name": "Color", "type": "color" } ]
+      },
+      "widgets": {
+        "Vector":    { "kind": "vector3", "default": [0, 0, 0] },
+        "Scale":     { "kind": "slider",  "min": 0.1, "max": 24, "default": 5.0 },
+        "Detail":    { "kind": "slider",  "min": 0, "max": 15, "default": 2.0 },
+        "Roughness": { "kind": "slider",  "min": 0, "max": 1, "default": 0.5 }
+      },
+      "emit": {
+        "kind": "switch",
+        "by": "socket",
+        "cases": {
+          "Fac":   { "kind": "expr", "glsl": "spx_noise({Vector} * {Scale}, {Detail}, {Roughness})" },
+          "Color": { "kind": "expr", "glsl": "vec3(spx_noise({Vector} * {Scale}, {Detail}, {Roughness}))" }
+        }
+      }
+    },
+
+    "ShaderNodeTexVoronoi": {
+      "title": "Voronoi Texture",
+      "category": "texture",
+      "description": "Cellular Voronoi pattern",
+      "sockets": {
+        "in":  [ { "name": "Vector", "type": "vector" },
+                 { "name": "Scale",  "type": "float" } ],
+        "out": [ { "name": "Distance", "type": "float" },
+                 { "name": "Color",    "type": "color" } ]
+      },
+      "widgets": {
+        "Vector": { "kind": "vector3", "default": [0, 0, 0] },
+        "Scale":  { "kind": "slider",  "min": 0.1, "max": 24, "default": 5.0 }
+      },
+      "emit": {
+        "kind": "switch",
+        "by": "socket",
+        "cases": {
+          "Distance": { "kind": "expr", "glsl": "spx_voronoi({Vector} * {Scale}).x" },
+          "Color":    { "kind": "expr", "glsl": "vec3(spx_voronoi({Vector} * {Scale}).y)" }
+        }
+      }
+    },
+
+    "ShaderNodeTexWave": {
+      "title": "Wave Texture",
+      "category": "texture",
+      "description": "Bands or rings with distortion",
+      "sockets": {
+        "in":  [ { "name": "Vector",     "type": "vector" },
+                 { "name": "Scale",      "type": "float" },
+                 { "name": "Distortion", "type": "float" },
+                 { "name": "Detail",     "type": "float" } ],
+        "out": [ { "name": "Fac", "type": "float" } ]
+      },
+      "props": {
+        "bands_direction": { "type": "enum", "label": "Direction",
+          "options": ["X", "Y", "Z", "DIAGONAL"], "default": "X" }
+      },
+      "widgets": {
+        "Vector":     { "kind": "vector3", "default": [0, 0, 0] },
+        "Scale":      { "kind": "slider",  "min": 0.1, "max": 24, "default": 5.0 },
+        "Distortion": { "kind": "slider",  "min": 0, "max": 10, "default": 0.0 },
+        "Detail":     { "kind": "slider",  "min": 0, "max": 15, "default": 2.0 }
+      },
+      "emit": { "kind": "expr", "glsl": "spx_wave({Vector} * {Scale}, {Distortion}, {Detail})" }
+    },
+
+    "ShaderNodeTexGradient": {
+      "title": "Gradient Texture",
+      "category": "texture",
+      "description": "Linear gradient along a vector",
+      "sockets": {
+        "in":  [ { "name": "Vector", "type": "vector" } ],
+        "out": [ { "name": "Color", "type": "color" },
+                 { "name": "Fac",   "type": "float" } ]
+      },
+      "widgets": { "Vector": { "kind": "vector3", "default": [0, 0, 0] } },
+      "emit": {
+        "kind": "switch",
+        "by": "socket",
+        "cases": {
+          "Fac":   { "kind": "expr", "glsl": "spx_gradient({Vector})" },
+          "Color": { "kind": "expr", "glsl": "vec3(spx_gradient({Vector}))" }
+        }
+      }
+    },
+
+    "ShaderNodeTexImage": {
+      "title": "Image Texture",
+      "category": "texture",
+      "description": "Samples a texture (procedural stand-in in the preview)",
+      "sockets": {
+        "in":  [ { "name": "Vector", "type": "vector" } ],
+        "out": [ { "name": "Color", "type": "color" },
+                 { "name": "Alpha", "type": "float" } ]
+      },
+      "props": {
+        "source": { "type": "enum", "label": "Pattern",
+          "options": ["CHECKER", "NOISE", "STRIPES", "DOTS"], "default": "CHECKER" }
+      },
+      "widgets": { "Vector": { "kind": "vector3", "default": [0, 0, 0] } },
+      "emit": {
+        "kind": "switch",
+        "by": "socket",
+        "cases": {
+          "Color": { "kind": "expr", "glsl": "spx_checker({Vector})",
+            "source.CHECKER": "spx_checker({Vector})",
+            "source.NOISE":   "vec3(spx_noise({Vector}, 3.0, 0.5))",
+            "source.STRIPES": "spx_stripes({Vector})",
+            "source.DOTS":    "spx_dots({Vector})" },
+          "Alpha": { "kind": "expr", "glsl": "1.0" }
+        }
+      }
+    },
+
+    "ShaderNodeMapping": {
+      "title": "Mapping",
+      "category": "converter",
+      "description": "Transforms coordinates with location, rotation and scale",
+      "sockets": {
+        "in":  [ { "name": "Vector",  "type": "vector" },
+                 { "name": "Location","type": "vector" },
+                 { "name": "Rotation","type": "vector" },
+                 { "name": "Scale",   "type": "vector" } ],
+        "out": [ { "name": "Vector", "type": "vector" } ]
+      },
+      "widgets": {
+        "Vector":   { "kind": "vector3", "default": [0, 0, 0] },
+        "Location": { "kind": "vector3", "default": [0, 0, 0] },
+        "Rotation": { "kind": "vector3", "default": [0, 0, 0] },
+        "Scale":    { "kind": "vector3", "default": [1, 1, 1] }
+      },
+      "emit": { "kind": "expr", "glsl": "spx_map({Vector}, {Location}, {Rotation}, {Scale})" }
+    },
+
+    "ShaderNodeSeparateXYZ": {
+      "title": "Separate XYZ",
+      "category": "converter",
+      "description": "Splits a vector into X, Y and Z",
+      "sockets": {
+        "in":  [ { "name": "Vector", "type": "vector" } ],
+        "out": [ { "name": "X", "type": "float" },
+                 { "name": "Y", "type": "float" },
+                 { "name": "Z", "type": "float" } ]
+      },
+      "emit": {
+        "kind": "switch",
+        "by": "socket",
+        "cases": {
+          "X": { "kind": "expr", "glsl": "({Vector}).x" },
+          "Y": { "kind": "expr", "glsl": "({Vector}).y" },
+          "Z": { "kind": "expr", "glsl": "({Vector}).z" }
+        }
+      }
+    },
+
+    "ShaderNodeCombineXYZ": {
+      "title": "Combine XYZ",
+      "category": "converter",
+      "description": "Combines X, Y and Z into a vector",
+      "sockets": {
+        "in":  [ { "name": "X", "type": "float" },
+                 { "name": "Y", "type": "float" },
+                 { "name": "Z", "type": "float" } ],
+        "out": [ { "name": "Vector", "type": "vector" } ]
+      },
+      "emit": { "kind": "expr", "glsl": "vec3({X}, {Y}, {Z})" }
+    },
+
+    "ShaderNodeMath": {
+      "title": "Math",
+      "category": "converter",
+      "description": "Arithmetic and transcendental operations on values",
+      "sockets": {
+        "in":  [ { "name": "Value",      "type": "float" },
+                 { "name": "Value_001",  "type": "float" } ],
+        "out": [ { "name": "Value", "type": "float" } ]
+      },
+      "props": {
+        "operation": { "type": "enum", "label": "Operation",
+          "options": ["ADD", "SUBTRACT", "MULTIPLY", "DIVIDE", "POWER", "SINE", "COSINE", "ABSOLUTE", "MINIMUM", "MAXIMUM", "FLOOR", "CEIL", "FRACTION", "SQRT"],
+          "default": "ADD" }
+      },
+      "widgets": {
+        "Value":     { "kind": "number", "min": -100, "max": 100, "default": 0.5 },
+        "Value_001": { "kind": "number", "min": -100, "max": 100, "default": 0.5 }
+      },
+      "emit": {
+        "kind": "expr",
+        "glsl": "({Value} + {Value_001})",
+        "operation.ADD":      "({Value} + {Value_001})",
+        "operation.SUBTRACT": "({Value} - {Value_001})",
+        "operation.MULTIPLY": "({Value} * {Value_001})",
+        "operation.DIVIDE":   "({Value} / max({Value_001}, 0.0001))",
+        "operation.POWER":    "pow(max({Value}, 0.0), {Value_001})",
+        "operation.SINE":     "sin({Value})",
+        "operation.COSINE":   "cos({Value})",
+        "operation.ABSOLUTE": "abs({Value})",
+        "operation.MINIMUM":  "min({Value}, {Value_001})",
+        "operation.MAXIMUM":  "max({Value}, {Value_001})",
+        "operation.FLOOR":    "floor({Value})",
+        "operation.CEIL":     "ceil({Value})",
+        "operation.FRACTION": "fract({Value})",
+        "operation.SQRT":     "sqrt(max({Value}, 0.0))"
+      }
+    },
+
+    "ShaderNodeVectorMath": {
+      "title": "Vector Math",
+      "category": "converter",
+      "description": "Vector arithmetic operations",
+      "sockets": {
+        "in":  [ { "name": "Vector",     "type": "vector" },
+                 { "name": "Vector_001", "type": "vector" } ],
+        "out": [ { "name": "Vector", "type": "vector" } ]
+      },
+      "props": {
+        "operation": { "type": "enum", "label": "Operation",
+          "options": ["ADD", "SUBTRACT", "MULTIPLY", "DIVIDE", "CROSS_PRODUCT", "DOT_PRODUCT", "LENGTH", "DISTANCE", "NORMALIZE"],
+          "default": "ADD" }
+      },
+      "emit": {
+        "kind": "expr",
+        "glsl": "(({Vector}) + ({Vector_001}))",
+        "operation.ADD":           "(({Vector}) + ({Vector_001}))",
+        "operation.SUBTRACT":      "(({Vector}) - ({Vector_001}))",
+        "operation.MULTIPLY":      "(({Vector}) * ({Vector_001}))",
+        "operation.DIVIDE":        "(({Vector}) / max({Vector_001}, vec3(0.0001)))",
+        "operation.CROSS_PRODUCT": "cross(({Vector}), ({Vector_001}))",
+        "operation.DOT_PRODUCT":   "dot(({Vector}), ({Vector_001}))",
+        "operation.LENGTH":        "length({Vector})",
+        "operation.DISTANCE":      "distance(({Vector}), ({Vector_001}))",
+        "operation.NORMALIZE":     "normalize({Vector})"
+      }
+    },
+
+    "ShaderNodeMapRange": {
+      "title": "Map Range",
+      "category": "converter",
+      "description": "Remaps a value from one range to another",
+      "sockets": {
+        "in":  [ { "name": "Value",    "type": "float" },
+                 { "name": "From Min", "type": "float" },
+                 { "name": "From Max", "type": "float" },
+                 { "name": "To Min",   "type": "float" },
+                 { "name": "To Max",   "type": "float" } ],
+        "out": [ { "name": "Result", "type": "float" } ]
+      },
+      "widgets": {
+        "Value":    { "kind": "number", "min": -100, "max": 100, "default": 0.5 },
+        "From Min": { "kind": "number", "min": -100, "max": 100, "default": 0.0 },
+        "From Max": { "kind": "number", "min": -100, "max": 100, "default": 1.0 },
+        "To Min":   { "kind": "number", "min": -100, "max": 100, "default": 0.0 },
+        "To Max":   { "kind": "number", "min": -100, "max": 100, "default": 1.0 }
+      },
+      "emit": { "kind": "expr", "glsl": "spx_remap({Value}, {From Min}, {From Max}, {To Min}, {To Max})" }
+    },
+
+    "ShaderNodeClamp": {
+      "title": "Clamp",
+      "category": "converter",
+      "description": "Clamps a value between min and max",
+      "sockets": {
+        "in":  [ { "name": "Value", "type": "float" },
+                 { "name": "Min",   "type": "float" },
+                 { "name": "Max",   "type": "float" } ],
+        "out": [ { "name": "Result", "type": "float" } ]
+      },
+      "widgets": {
+        "Value": { "kind": "number", "min": -100, "max": 100, "default": 0.5 },
+        "Min":   { "kind": "number", "min": -100, "max": 100, "default": 0.0 },
+        "Max":   { "kind": "number", "min": -100, "max": 100, "default": 1.0 }
+      },
+      "emit": { "kind": "expr", "glsl": "clamp({Value}, {Min}, {Max})" }
+    },
+
+    "ShaderNodeBump": {
+      "title": "Bump",
+      "category": "vector",
+      "description": "Generates a bump normal from a height value",
+      "sockets": {
+        "in":  [ { "name": "Strength", "type": "float" },
+                 { "name": "Distance", "type": "float" },
+                 { "name": "Height",   "type": "float" } ],
+        "out": [ { "name": "Normal", "type": "vector" } ]
+      },
+      "widgets": {
+        "Strength": { "kind": "slider", "min": 0, "max": 2, "default": 1.0 },
+        "Distance": { "kind": "number", "min": 0, "max": 10, "default": 1.0 },
+        "Height":   { "kind": "slider", "min": 0, "max": 1, "default": 0.5 }
+      },
+      "emit": { "kind": "expr", "glsl": "spx_bump(normalize(vNormalW), {Height}, {Strength})" }
+    },
+
+    "ShaderNodeNormalMap": {
+      "title": "Normal Map",
+      "category": "vector",
+      "description": "Converts a tangent-space normal map color to a normal",
+      "sockets": {
+        "in":  [ { "name": "Strength", "type": "float" },
+                 { "name": "Color",    "type": "color" } ],
+        "out": [ { "name": "Normal", "type": "vector" } ]
+      },
+      "widgets": {
+        "Strength": { "kind": "slider", "min": 0, "max": 2, "default": 1.0 },
+        "Color":    { "kind": "color",  "default": "#8080ff" }
+      },
+      "emit": { "kind": "expr", "glsl": "normalize(normalize(vNormalW) + ({Color} * 2.0 - 1.0) * {Strength} * 0.5)" }
+    }
+  }
+}

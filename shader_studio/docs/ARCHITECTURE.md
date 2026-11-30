@@ -1,0 +1,136 @@
+# Architecture
+
+Pixel Shader Studio is a static web app: `index.html` plus ES modules
+(plain scripts, no bundler), CSS, and JSON data files. Everything runs
+client-side; no server, no build step.
+
+## Module map
+
+```
+index.html
+  └─ scripts (in order)
+     state.js            graph model + events + undo
+     canvas.js           viewport: pan/zoom/fit/grid
+     nodeFactory.js      node DOM from schema + inline widgets
+     connectionManager.js sockets, link validation, SVG wires
+     inspector.js        right panel property editor
+     glslGen.js          graph evaluator → GLSL (Blender mode)
+     unityGen.js         graph evaluator → ShaderLab (Unity mode)
+     converter.js        cross-engine conversion + report
+     preview.js          WebGL viewer (sphere/cube/torus/plane)
+     project.js          save/load/export/import/autosave
+     examples.js         bundled graphs
+     app.js              boot, header wiring, shortcuts
+```
+
+## Core concepts
+
+### Graph model (`state.js`)
+
+```js
+graph = {
+  meta:  { mode: 'blender' | 'unity', name: 'My Shader', version: 1 },
+  nodes: [ { id, type, x, y, props: { ... } } ],
+  links: [ { id, from: {node, port}, to: {node, port} } ]
+}
+```
+
+- `state.js` owns this object and emits granular events
+  (`node:added`, `node:removed`, `link:added`, `graph:changed`, …).
+- Everything else subscribes. No module reaches into another's DOM.
+- Undo/redo: command pattern — every mutation pushes an inverse command.
+- Selection is a `Set<nodeId>`; `Shift+click` adds, drag-rectangle box-selects.
+
+### Schema as source of truth
+
+`data/blender-nodes.json` and `data/unity-nodes.json` define every node type:
+title, category, category color, sockets (name + type), inline widget
+defaults, description, and an `emit` rule used by the compiler. The palette,
+node rendering, inspector, validator and evaluator are all driven by these
+files. See `NODE_SCHEMA.md`.
+
+`data/mapping.json` drives conversion only. It never changes runtime
+behavior of a single-mode graph.
+
+### Rendering the canvas
+
+One `position:absolute` world layer inside a viewport div. Pan/zoom is
+applied as a CSS transform on the layer (`translate(px,py) scale(s)`), so the
+browser handles compositing. Screen↔world conversion:
+
+```
+world = (screen - pan) / scale
+```
+
+Wires live in a single SVG also inside the world layer, so they inherit the
+same transform. Each wire is a cubic bezier whose control points extend
+horizontally from the socket positions — the classic Blender/Unity look.
+
+Sockets are positioned by DOM measurement (`getBoundingClientRect` relative
+to the world layer) after every node move, so widget-induced height changes
+never desync wires.
+
+### Evaluation pipeline
+
+`glslGen.js` walks the graph backwards from the output node:
+
+1. Topologically sort reachable nodes (cycle-safe: report and cut).
+2. For each node, call its schema `emit` rule — a small template like
+   `{ kind: 'expr', glsl: 'vec3({a} * {b})' }` or a builtin function name —
+   substituting already-evaluated input expressions and property values.
+3. Wrap in a fragment shader with uniforms (time, textures) and varyings
+   (UV, normal, world position).
+4. The result is a single GLSL string → `preview.js` compiles it into a
+   WebGL program on the preview mesh.
+
+`unityGen.js` uses the same evaluator but wraps the result in a ShaderLab
+skeleton with an HLSL include block, so Unity mode shows realistic
+`.shader` output.
+
+Type discipline: every value is a GLSL expression string tagged with a
+scalar/vector type. The evaluator auto-wraps scalars with `vec3(...)` /
+casts where the schema's socket type demands it — same rule the connection
+validator uses at edit time, so "what you may connect" and "what compiles"
+agree.
+
+### Conversion engine (`converter.js`)
+
+Pure functions, no DOM:
+
+```
+convertGraph(graph, targetMode) → { graph, report }
+```
+
+- Node type → node type via `mapping.json` (strategy: `direct`,
+  `equivalent`, `approximate`, `unsupported`).
+- Socket name → socket name via the mapping's `socketMap`.
+- Property key/value → via `propMap` (e.g. Blender Math `operation` enum →
+  Unity op name).
+- Structure-only nodes (Mix Shader into Fragment master) are re-expressed by
+  the target's output convention; the report lists every decision.
+- The report is rendered in a modal: counts per strategy + a per-node table.
+
+### Preview (`preview.js`)
+
+Raw WebGL 1 (max compatibility), one VBO per mesh (sphere / cube / torus /
+plane generated in JS), per-frame uniforms `{uTime}`. The vertex stage is
+fixed; only the fragment body from the evaluator is swapped, so graph edits
+recompile in a few ms. Compile errors surface in the status pill and code
+drawer with the GLSL line number.
+
+### Persistence (`project.js`)
+
+- Save/Open: project JSON (graph + app metadata), `Cmd/Ctrl+S` / `O`.
+- Export: project JSON · Unity Shader Graph JSON (Unity-flavored structure,
+  documented in `CONVERSION.md`) · GLSL · ShaderLab.
+- Import: project JSON or Unity Shader Graph JSON (mapped back into the
+  internal graph).
+- Autosave: debounced 5 s to `localStorage`, restored on load with a toast.
+
+## Conventions
+
+- No frameworks, no transpile: ES2020, `const`/`let`, template literals.
+- All colors/sizes from CSS custom properties in `styles.css :root`.
+- JSON schema files are validated at boot (`schema.js` issues list mirrors
+  pixelMusic's approach): unknown emit rule, missing socket type, duplicate
+  id → shown in console and status pill.

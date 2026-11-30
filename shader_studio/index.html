@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Shader Studio — Blender ⇄ Unity</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/node.css">
+  <link rel="stylesheet" href="css/panels.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="8" cy="8" r="4"/><circle cx="16" cy="16" r="4"/>
+        </svg>
+      </span>
+      <div>
+        <h1>Pixel Shader Studio</h1>
+        <div class="brand-sub">Blender ⇄ Unity node editor</div>
+      </div>
+      <span class="badge">v1.0</span>
+    </div>
+
+    <div class="header-center">
+      <div class="mode-switch">
+        <button id="mode-blender" class="active"><span class="engine-dot"></span>Blender</button>
+        <button id="mode-unity"><span class="engine-dot"></span>Unity</button>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button id="btn-examples" class="btn btn-ghost">Examples</button>
+      <button id="btn-new" class="btn btn-ghost">New</button>
+      <button id="btn-open" class="btn btn-ghost">Open</button>
+      <button id="btn-save" class="btn btn-ghost">Save</button>
+      <button id="btn-import" class="btn btn-ghost" title="Import a project or Unity Shader Graph JSON">Import</button>
+      <button id="btn-export" class="btn btn-ghost">Export ▾</button>
+      <button id="btn-convert" class="btn btn-primary">Convert to Unity</button>
+      <button id="btn-code" class="btn btn-secondary" title="Toggle the generated code drawer">&lt;/&gt;</button>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <nav class="icon-rail" id="icon-rail"></nav>
+
+    <aside class="palette" id="palette"></aside>
+
+    <div class="canvas-wrap">
+      <div id="node-viewport">
+        <div id="node-world"></div>
+        <svg id="wire-layer"></svg>
+        <div id="select-box"></div>
+      </div>
+
+      <div class="canvas-controls">
+        <button id="zoom-out" title="Zoom out">−</button>
+        <span class="zoom-label" id="zoom-label">100%</span>
+        <button id="zoom-in" title="Zoom in">+</button>
+        <button id="zoom-fit" title="Fit view (F)">⤢</button>
+      </div>
+    </div>
+
+    <aside class="right-panel">
+      <div class="right-section">
+        <h2>Live Preview</h2>
+        <div id="preview-canvas-wrap">
+          <canvas id="preview-canvas"></canvas>
+        </div>
+        <div class="mesh-chips">
+          <button data-mesh="sphere" class="active">Sphere</button>
+          <button data-mesh="cube">Cube</button>
+          <button data-mesh="torus">Torus</button>
+          <button data-mesh="plane">Plane</button>
+        </div>
+      </div>
+      <div class="right-section inspector" id="inspector"></div>
+    </aside>
+  </div>
+
+  <div class="code-drawer" id="code-drawer">
+    <div class="code-drawer-head">
+      <div class="tabs">
+        <button class="active">Generated code</button>
+      </div>
+      <button id="btn-copy-code" class="btn btn-ghost">Copy</button>
+    </div>
+    <pre id="code-pre">// generated shader appears here</pre>
+  </div>
+
+  <div class="status-bar">
+    <span class="dot" id="status-dot"></span>
+    <span id="status-text">Loading…</span>
+    <span class="spacer"></span>
+    <span id="stat-links">0 links</span>
+    <span id="stat-nodes">0 nodes</span>
+    <span class="conv-score" id="conv-score" title="Last conversion compatibility">—</span>
+  </div>
+
+  <div id="toast-area"></div>
+
+  <script src="js/state.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/nodeFactory.js"></script>
+  <script src="js/connectionManager.js"></script>
+  <script src="js/inspector.js"></script>
+  <script src="js/glslGen.js"></script>
+  <script src="js/unityGen.js"></script>
+  <script src="js/converter.js"></script>
+  <script src="js/preview.js"></script>
+  <script src="js/project.js"></script>
+  <script src="js/examples.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

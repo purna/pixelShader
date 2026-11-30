@@ -1,0 +1,167 @@
+/* ---------- Inspector ---------- */
+.inspector-empty {
+  color: var(--text-faint);
+  font-size: 11.5px;
+  padding: 8px 2px;
+}
+
+.insp-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.insp-dot { width: 10px; height: 10px; border-radius: 3px; flex: 0 0 auto; }
+
+.insp-name {
+  flex: 1 1 auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 9px;
+  outline: none;
+}
+
+.insp-name:focus { border-color: var(--accent); }
+
+.insp-desc { font-size: 11px; color: var(--text-dim); margin-bottom: 8px; }
+
+.insp-group {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(27, 30, 37, 0.5);
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.insp-group h4 {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 8px;
+}
+
+.prop-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.prop-row label {
+  flex: 0 0 84px;
+  font-size: 11px;
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prop-row .prop-widget { flex: 1 1 auto; min-width: 0; display: flex; gap: 5px; }
+
+.prop-row input[type="number"], .prop-row input[type="text"] {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: 11px ui-monospace, Menlo, monospace;
+  padding: 5px 7px;
+  outline: none;
+}
+
+.prop-row input:focus { border-color: var(--accent); }
+
+.prop-row input[type="color"] {
+  width: 100%;
+  height: 26px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 1px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.prop-row input[type="range"] { flex: 1 1 auto; accent-color: var(--accent); }
+.prop-row select {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 11.5px;
+  padding: 5px 7px;
+  outline: none;
+}
+
+.prop-row input[type="checkbox"] { accent-color: var(--accent); }
+
+.prop-row .range-val { font: 10.5px ui-monospace, Menlo, monospace; color: var(--text-dim); min-width: 38px; text-align: right; }
+
+.insp-actions { display: flex; gap: 6px; margin-top: 4px; }
+
+/* ---------- Context menu ---------- */
+.ctx-menu {
+  position: fixed;
+  min-width: 168px;
+  background: var(--bg-elev-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 5px;
+  z-index: 350;
+}
+
+.ctx-menu button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ctx-menu button:hover { background: var(--accent-soft); }
+.ctx-menu button.danger { color: var(--err); }
+.ctx-menu button.danger:hover { background: rgba(248, 113, 113, 0.12); }
+.ctx-menu .menu-sep { height: 1px; background: var(--line); margin: 4px 6px; }
+.ctx-menu .kbd { margin-left: auto; font-size: 10px; color: var(--text-faint); }
+
+/* ---------- Welcome / examples modal ---------- */
+.example-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.example-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-elev-2);
+  padding: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.1s;
+  text-align: left;
+  color: var(--text);
+  font: inherit;
+}
+
+.example-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+.example-card .ex-engine {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+
+.example-card h4 { font-size: 13px; margin: 3px 0 4px; }
+.example-card p { font-size: 11px; color: var(--text-dim); line-height: 1.5; }

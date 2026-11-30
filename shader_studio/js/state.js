@@ -1,0 +1,225 @@
+/* state.js — graph model, events, undo, selection */
+(function () {
+  'use strict';
+
+  let idCounter = 1;
+  const listeners = new Map();
+
+  const State = {
+    graph: { meta: { mode: 'blender', name: 'Untitled Shader', version: 1 }, nodes: [], links: [] },
+    selection: new Set(),
+    selectedLink: null,
+    schemas: { blender: null, unity: null },
+    mapping: null,
+    schemaIssues: [],
+
+    on(evt, fn) {
+      if (!listeners.has(evt)) listeners.set(evt, []);
+      listeners.get(evt).push(fn);
+    },
+    emit(evt, payload) {
+      (listeners.get(evt) || []).forEach((fn) => fn(payload));
+    },
+
+    /* ---------- schema ---------- */
+    schema() { return this.schemas[this.graph.meta.mode]; },
+    nodeSchema(type) {
+      const s = this.schema();
+      return s && s.nodes ? s.nodes[type] : null;
+    },
+    socketTypes() { const s = this.schema(); return s ? s.socketTypes : {}; },
+
+    /* ---------- lookups ---------- */
+    node(id) { return this.graph.nodes.find((n) => n.id === id); },
+    linksTo(nodeId) { return this.graph.links.filter((l) => l.to.node === nodeId); },
+    linksFrom(nodeId) { return this.graph.links.filter((l) => l.from.node === nodeId); },
+    linkTo(nodeId, port) {
+      return this.graph.links.find((l) => l.to.node === nodeId && l.to.port === port);
+    },
+    nextId(prefix) { return (prefix || 'n') + (idCounter++) + '-' + Math.random().toString(36).slice(2, 6); },
+
+    /* ---------- undo (snapshot) ---------- */
+    _undo: [], _redo: [],
+    checkpoint() {
+      this._undo.push(JSON.stringify(this.graph));
+      if (this._undo.length > 60) this._undo.shift();
+      this._redo.length = 0;
+    },
+    undo() {
+      if (!this._undo.length) return false;
+      this._redo.push(JSON.stringify(this.graph));
+      this.graph = JSON.parse(this._undo.pop());
+      this.selection.clear(); this.selectedLink = null;
+      this.emit('graph:reloaded');
+      return true;
+    },
+    redo() {
+      if (!this._redo.length) return false;
+      this._undo.push(JSON.stringify(this.graph));
+      this.graph = JSON.parse(this._redo.pop());
+      this.selection.clear(); this.selectedLink = null;
+      this.emit('graph:reloaded');
+      return true;
+    },
+
+    /* ---------- mutations ---------- */
+    addNode(type, x, y, props) {
+      this.checkpoint();
+      const schema = this.nodeSchema(type) || {};
+      const node = {
+        id: this.nextId(), type,
+        x: Math.round(x), y: Math.round(y),
+        props: Object.assign({}, defaultProps(schema), props || {})
+      };
+      this.graph.nodes.push(node);
+      this.emit('node:added', node);
+      this.emit('graph:changed');
+      return node;
+    },
+
+    removeNodes(ids) {
+      if (!ids.length) return;
+      this.checkpoint();
+      const set = new Set(ids);
+      this.graph.nodes = this.graph.nodes.filter((n) => !set.has(n.id));
+      this.graph.links = this.graph.links.filter(
+        (l) => !set.has(l.from.node) && !set.has(l.to.node)
+      );
+      ids.forEach((id) => this.selection.delete(id));
+      this.emit('nodes:removed', ids);
+      this.emit('graph:changed');
+    },
+
+    duplicateNodes(ids) {
+      const copies = [];
+      const originals = ids.map((id) => this.node(id)).filter(Boolean);
+      if (!originals.length) return null;
+      this.checkpoint();
+      originals.forEach((n) => {
+        const copy = JSON.parse(JSON.stringify(n));
+        copy.id = this.nextId();
+        copy.x += 28; copy.y += 28;
+        this.graph.nodes.push(copy);
+        copies.push(copy);
+      });
+      this.emit('graph:changed');
+      return copies;
+    },
+
+    moveNodes(deltas) {
+      // deltas: {id: {dx, dy}}
+      Object.entries(deltas).forEach(([id, d]) => {
+        const n = this.node(id);
+        if (!n) return;
+        n.x += d.dx; n.y += d.dy;
+      });
+      this.emit('nodes:moved', Object.keys(deltas));
+    },
+
+    setProp(nodeId, key, value) {
+      const n = this.node(nodeId);
+      if (!n) return;
+      n.props[key] = value;
+      this.emit('node:prop', { id: nodeId, key, value });
+      this.emit('graph:changed');
+    },
+
+    setMode(mode) {
+      this.graph.meta.mode = mode;
+      this.emit('mode:changed', mode);
+      this.emit('graph:changed');
+    },
+
+    canConnect(from, to) {
+      const fromNode = this.node(from.node), toNode = this.node(to.node);
+      if (!fromNode || !toNode || from.node === to.node) return false;
+      const fS = schemaSocket(fromNode, from.port, 'out');
+      const tS = schemaSocket(toNode, to.port, 'in');
+      if (!fS || !tS) return false;
+      return typesCompatible(fS.type, tS.type);
+    },
+
+    addLink(from, to) {
+      if (!this.canConnect(from, to)) return null;
+      this.checkpoint();
+      const existing = this.linkTo(to.node, to.port);
+      if (existing) this.removeLink(existing.id, true);
+      const link = {
+        id: this.nextId('l'),
+        from: { node: from.node, port: from.port },
+        to: { node: to.node, port: to.port }
+      };
+      this.graph.links.push(link);
+      this.emit('link:added', link);
+      this.emit('graph:changed');
+      return link;
+    },
+
+    removeLink(id, skipCheckpoint) {
+      if (!skipCheckpoint) this.checkpoint();
+      const i = this.graph.links.findIndex((l) => l.id === id);
+      if (i < 0) return;
+      this.graph.links.splice(i, 1);
+      if (this.selectedLink === id) this.selectedLink = null;
+      this.emit('link:removed', id);
+      this.emit('graph:changed');
+    },
+
+    disconnectNode(nodeId) {
+      this.checkpoint();
+      this.graph.links = this.graph.links.filter(
+        (l) => l.from.node !== nodeId && l.to.node !== nodeId
+      );
+      this.emit('graph:changed');
+    },
+
+    loadGraph(graph) {
+      this.graph = graph;
+      this.selection.clear();
+      this.selectedLink = null;
+      this._undo.length = 0; this._redo.length = 0;
+      this.emit('graph:reloaded');
+      this.emit('graph:changed');
+    },
+
+    setSelection(ids) {
+      this.selection = new Set(ids);
+      this.emit('selection:changed');
+    }
+  };
+
+  /* ---------- helpers ---------- */
+  function defaultProps(schema) {
+    const props = {};
+    Object.entries(schema.widgets || {}).forEach(([name, w]) => {
+      props[name] = w.default;
+    });
+    Object.entries(schema.props || {}).forEach(([name, p]) => {
+      props[name] = p.default;
+    });
+    return props;
+  }
+
+  function schemaSocket(node, port, dir) {
+    const s = State.nodeSchema(node.type);
+    if (!s) return null;
+    const list = (s.sockets && s.sockets[dir]) || [];
+    return list.find((p) => p.name === port) || null;
+  }
+
+  const GROUPS = {
+    float: 'scalar', int: 'scalar', bool: 'scalar',
+    vector: 'vec', color: 'vec', vector2: 'vec', vector3: 'vec',
+    dynamic: 'any', shader: 'shader', geometry: 'vec'
+  };
+
+  function typesCompatible(a, b) {
+    if (a === b) return true;
+    const ga = GROUPS[a] || 'any', gb = GROUPS[b] || 'any';
+    if (ga === 'any' || gb === 'any') return true;
+    return ga === gb;
+  }
+
+  State.typesCompatible = typesCompatible;
+  window.State = State;
+})();

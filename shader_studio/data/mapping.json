@@ -1,0 +1,386 @@
+{
+  "mappingVersion": "1.0",
+  "description": "Blender node editor ⇄ Unity Shader Graph conversion database.",
+  "blenderToUnity": {
+    "ShaderNodeOutputMaterial": {
+      "unity": "FragmentOutput",
+      "strategy": "direct",
+      "socketMap": {},
+      "notes": "Material Output becomes the Fragment master node."
+    },
+    "ShaderNodeBsdfPrincipled": {
+      "unity": null,
+      "strategy": "aggregated",
+      "notes": "Principled BSDF is folded into the Fragment master: its Base Color feeds Base Color, its Emission feeds Emission."
+    },
+    "ShaderNodeBsdfDiffuse": {
+      "unity": null,
+      "strategy": "aggregated",
+      "notes": "Diffuse BSDF folded into Fragment Base Color."
+    },
+    "ShaderNodeBsdfGlossy": {
+      "unity": null,
+      "strategy": "aggregated",
+      "notes": "Glossy BSDF folded into Fragment Base Color (specular approximation)."
+    },
+    "ShaderNodeEmission": {
+      "unity": null,
+      "strategy": "aggregated",
+      "notes": "Emission node folded into Fragment Emission port."
+    },
+    "ShaderNodeMixShader": {
+      "unity": "Lerp",
+      "strategy": "approximate",
+      "socketMap": { "Fac": "T", "Shader1": "A", "Shader2": "B" },
+      "notes": "Mix Shader becomes Lerp; shader inputs resolve to their color sources."
+    },
+    "ShaderNodeAddShader": {
+      "unity": "Add",
+      "strategy": "approximate",
+      "socketMap": { "Shader1": "A", "Shader2": "B" },
+      "notes": "Add Shader becomes Add; shader inputs resolve to their color sources."
+    },
+    "ShaderNodeValToRGB": {
+      "unity": "SampleGradient",
+      "strategy": "direct",
+      "socketMap": { "Fac": "Time" },
+      "propMap": {},
+      "widgetMap": { "Color1": "ColorA", "Color2": "ColorB" },
+      "notes": "Color Ramp becomes Sample Gradient."
+    },
+    "ShaderNodeMixRGB": {
+      "unity": "Lerp",
+      "strategy": "direct",
+      "socketMap": { "Fac": "T", "Color1": "A", "Color2": "B" },
+      "notes": "MIX blend maps to Lerp; other blend types are approximated with note."
+    },
+    "ShaderNodeHueSaturation": {
+      "unity": null,
+      "strategy": "approximate",
+      "notes": "No direct Unity equivalent; represented with a comment stub."
+    },
+    "ShaderNodeBrightContrast": {
+      "unity": null,
+      "strategy": "approximate",
+      "notes": "No direct Unity equivalent; represented with a comment stub."
+    },
+    "ShaderNodeInvert": {
+      "unity": "OneMinus",
+      "strategy": "equivalent",
+      "socketMap": { "Color": "In" },
+      "notes": "Fac is assumed 1.0."
+    },
+    "ShaderNodeGamma": {
+      "unity": "Power",
+      "strategy": "equivalent",
+      "socketMap": { "Color": "A" },
+      "notes": "Gamma becomes Power with exponent 1/Gamma (kept in stub comment)."
+    },
+    "ShaderNodeTexCoord": {
+      "unity": "UV",
+      "strategy": "equivalent",
+      "socketMap": { "UV": "UV" },
+      "notes": "UV channel maps directly; Generated/Normal map to UV/Normal Vector nodes."
+    },
+    "ShaderNodeNewGeometry": {
+      "unity": "Position",
+      "strategy": "equivalent",
+      "socketMap": { "Position": "Out" },
+      "notes": "Position maps directly; Normal maps to Normal Vector."
+    },
+    "ShaderNodeRGB": {
+      "unity": "Color",
+      "strategy": "direct",
+      "socketMap": { "Color": "Out" },
+      "widgetMap": { "Color": "Default" }
+    },
+    "ShaderNodeValue": {
+      "unity": "Float",
+      "strategy": "direct",
+      "socketMap": { "Value": "Out" },
+      "widgetMap": { "Value": "Default" }
+    },
+    "ShaderNodeFresnel": {
+      "unity": "FresnelEffect",
+      "strategy": "equivalent",
+      "socketMap": { "Fac": "Out" },
+      "notes": "Blender uses IOR; Unity uses Power — the converter converts IOR to an equivalent Power."
+    },
+    "ShaderNodeTexNoise": {
+      "unity": "GradientNoise",
+      "strategy": "equivalent",
+      "socketMap": { "Vector": "UV", "Fac": "Out" },
+      "notes": "Blender 3D noise vs Unity 2D gradient noise; Detail/Roughness are folded into Scale."
+    },
+    "ShaderNodeTexVoronoi": {
+      "unity": "Voronoi",
+      "strategy": "direct",
+      "socketMap": { "Vector": "UV", "Distance": "Out" }
+    },
+    "ShaderNodeTexWave": {
+      "unity": null,
+      "strategy": "approximate",
+      "notes": "Wave texture approximated with stripes pattern; reported."
+    },
+    "ShaderNodeTexGradient": {
+      "unity": "UV",
+      "strategy": "equivalent",
+      "socketMap": { "Fac": "UV", "Color": "UV" },
+      "notes": "Gradient along X ≈ UV.x; feed the UV into Sample Gradient Time."
+    },
+    "ShaderNodeTexImage": {
+      "unity": "SampleTexture2D",
+      "strategy": "direct",
+      "socketMap": { "Vector": "UV", "Color": "RGBA" },
+      "propMap": { "source": "source" }
+    },
+    "ShaderNodeMapping": {
+      "unity": "TilingAndOffset",
+      "strategy": "equivalent",
+      "socketMap": { "Vector": "UV", "Location": "Offset", "Scale": "Tiling" },
+      "notes": "Rotation component is dropped (reported)."
+    },
+    "ShaderNodeSeparateXYZ": {
+      "unity": "Split",
+      "strategy": "direct",
+      "socketMap": { "Vector": "In", "X": "R", "Y": "G", "Z": "B" }
+    },
+    "ShaderNodeCombineXYZ": {
+      "unity": "Combine",
+      "strategy": "direct",
+      "socketMap": { "X": "R", "Y": "G", "Z": "B" }
+    },
+    "ShaderNodeMath": {
+      "unity": "Multiply",
+      "strategy": "direct",
+      "socketMap": { "Value": "A", "Value_001": "B" },
+      "typeByOperation": {
+        "ADD": "Add", "SUBTRACT": "Subtract", "MULTIPLY": "Multiply",
+        "DIVIDE": "Divide", "POWER": "Power", "ABSOLUTE": "Absolute",
+        "FLOOR": "Floor", "FRACTION": "Fraction"
+      },
+      "unsupportedOperations": ["SINE", "COSINE", "MINIMUM", "MAXIMUM", "CEIL", "SQRT"],
+      "notes": "Common operations map 1:1; the rest are reported as unsupported."
+    },
+    "ShaderNodeVectorMath": {
+      "unity": null,
+      "strategy": "approximate",
+      "notes": "ADD/SUBTRACT/MULTIPLY map to component math; others reported."
+    },
+    "ShaderNodeMapRange": {
+      "unity": "Remap",
+      "strategy": "direct",
+      "socketMap": { "Value": "In", "From Min": "In Min", "From Max": "In Max", "To Min": "Out Min", "To Max": "Out Max" }
+    },
+    "ShaderNodeClamp": {
+      "unity": "Saturate",
+      "strategy": "equivalent",
+      "socketMap": { "Value": "In" },
+      "notes": "Saturate clamps to 0-1; custom Min/Max ranges use Remap instead."
+    },
+    "ShaderNodeBump": {
+      "unity": null,
+      "strategy": "approximate",
+      "notes": "Unity uses Normal From Height; approximated with a stub."
+    },
+    "ShaderNodeNormalMap": {
+      "unity": null,
+      "strategy": "approximate",
+      "notes": "Unity connects tangent maps to the Normal port directly; stub kept."
+    }
+  },
+  "unityToBlender": {
+    "FragmentOutput": {
+      "blender": "ShaderNodeOutputMaterial",
+      "strategy": "direct",
+      "notes": "Fragment master becomes Material Output; Base Color feeds Principled BSDF, Emission is added via an Emission node when non-black."
+    },
+    "UV": {
+      "blender": "ShaderNodeTexCoord",
+      "strategy": "direct",
+      "socketMap": { "UV": "UV" }
+    },
+    "NormalVector": {
+      "blender": "ShaderNodeNewGeometry",
+      "strategy": "equivalent",
+      "socketMap": { "Out": "Normal" }
+    },
+    "Position": {
+      "blender": "ShaderNodeNewGeometry",
+      "strategy": "equivalent",
+      "socketMap": { "Out": "Position" }
+    },
+    "Time": {
+      "blender": "ShaderNodeValue",
+      "strategy": "approximate",
+      "socketMap": { "Time": "Value" },
+      "notes": "Blender shaders have no time node; a Value stands in (animate with a driver)."
+    },
+    "Color": {
+      "blender": "ShaderNodeRGB",
+      "strategy": "direct",
+      "socketMap": { "Out": "Color" },
+      "widgetMap": { "Default": "Color" }
+    },
+    "Float": {
+      "blender": "ShaderNodeValue",
+      "strategy": "direct",
+      "socketMap": { "Out": "Value" },
+      "widgetMap": { "Default": "Value" }
+    },
+    "Slider": {
+      "blender": "ShaderNodeValue",
+      "strategy": "equivalent",
+      "socketMap": { "Out": "Value" },
+      "notes": "Slider range is remembered in the node name comment."
+    },
+    "Vector2": {
+      "blender": "ShaderNodeCombineXYZ",
+      "strategy": "equivalent",
+      "socketMap": { "Out": "Vector" },
+      "notes": "Z stays 0."
+    },
+    "Vector3": {
+      "blender": "ShaderNodeCombineXYZ",
+      "strategy": "direct",
+      "socketMap": { "Out": "Vector" }
+    },
+    "SampleTexture2D": {
+      "blender": "ShaderNodeTexImage",
+      "strategy": "direct",
+      "socketMap": { "UV": "Vector", "RGBA": "Color" },
+      "propMap": { "source": "source" }
+    },
+    "TilingAndOffset": {
+      "blender": "ShaderNodeMapping",
+      "strategy": "direct",
+      "socketMap": { "UV": "Vector", "Tiling": "Scale", "Offset": "Location" }
+    },
+    "GradientNoise": {
+      "blender": "ShaderNodeTexNoise",
+      "strategy": "equivalent",
+      "socketMap": { "UV": "Vector", "Out": "Fac" }
+    },
+    "Voronoi": {
+      "blender": "ShaderNodeTexVoronoi",
+      "strategy": "direct",
+      "socketMap": { "UV": "Vector", "Out": "Distance" }
+    },
+    "Multiply": {
+      "blender": "ShaderNodeMath",
+      "strategy": "direct",
+      "socketMap": { "A": "Value", "B": "Value_001" },
+      "propMap": { "op-mul": { "operation": "MULTIPLY" } }
+    },
+    "Add": {
+      "blender": "ShaderNodeMath",
+      "strategy": "direct",
+      "socketMap": { "A": "Value", "B": "Value_001" },
+      "propMap": { "op-add": { "operation": "ADD" } }
+    },
+    "Subtract": {
+      "blender": "ShaderNodeMath",
+      "strategy": "direct",
+      "socketMap": { "A": "Value", "B": "Value_001" },
+      "propMap": { "op-sub": { "operation": "SUBTRACT" } }
+    },
+    "Divide": {
+      "blender": "ShaderNodeMath",
+      "strategy": "direct",
+      "socketMap": { "A": "Value", "B": "Value_001" },
+      "propMap": { "op-div": { "operation": "DIVIDE" } }
+    },
+    "Power": {
+      "blender": "ShaderNodeMath",
+      "strategy": "direct",
+      "socketMap": { "A": "Value", "B": "Value_001" },
+      "propMap": { "op-pow": { "operation": "POWER" } }
+    },
+    "OneMinus": {
+      "blender": "ShaderNodeInvert",
+      "strategy": "equivalent",
+      "socketMap": { "In": "Color" },
+      "notes": "Invert works on colors with Fac=1."
+    },
+    "Saturate": {
+      "blender": "ShaderNodeClamp",
+      "strategy": "direct",
+      "socketMap": { "In": "Value" }
+    },
+    "Absolute": {
+      "blender": "ShaderNodeMath",
+      "strategy": "direct",
+      "socketMap": { "In": "Value" },
+      "propMap": { "op-abs": { "operation": "ABSOLUTE" } }
+    },
+    "Fraction": {
+      "blender": "ShaderNodeMath",
+      "strategy": "direct",
+      "socketMap": { "In": "Value" },
+      "propMap": { "op-frac": { "operation": "FRACTION" } }
+    },
+    "Floor": {
+      "blender": "ShaderNodeMath",
+      "strategy": "direct",
+      "socketMap": { "In": "Value" },
+      "propMap": { "op-floor": { "operation": "FLOOR" } }
+    },
+    "Lerp": {
+      "blender": "ShaderNodeMixRGB",
+      "strategy": "direct",
+      "socketMap": { "A": "Color1", "B": "Color2", "T": "Fac" }
+    },
+    "Smoothstep": {
+      "blender": "ShaderNodeMapRange",
+      "strategy": "approximate",
+      "socketMap": { "Edge1": "From Min", "Edge2": "From Max", "In": "Value", "Out": "Result" },
+      "notes": "Map Range with EASE interpolation approximates smoothstep."
+    },
+    "Step": {
+      "blender": "ShaderNodeMapRange",
+      "strategy": "approximate",
+      "socketMap": { "Edge": "From Min", "In": "Value", "Out": "Result" },
+      "notes": "Map Range with CONSTANT interpolation equals step."
+    },
+    "Remap": {
+      "blender": "ShaderNodeMapRange",
+      "strategy": "direct",
+      "socketMap": { "In": "Value", "In Min": "From Min", "In Max": "From Max", "Out Min": "To Min", "Out Max": "To Max" }
+    },
+    "Split": {
+      "blender": "ShaderNodeSeparateXYZ",
+      "strategy": "direct",
+      "socketMap": { "In": "Vector", "R": "X", "G": "Y", "B": "Z" }
+    },
+    "Combine": {
+      "blender": "ShaderNodeCombineXYZ",
+      "strategy": "equivalent",
+      "socketMap": { "R": "X", "G": "Y", "B": "Z" },
+      "notes": "Alpha channel is dropped."
+    },
+    "Normalize": {
+      "blender": "ShaderNodeVectorMath",
+      "strategy": "direct",
+      "socketMap": { "In": "Vector" },
+      "propMap": { "op-norm": { "operation": "NORMALIZE" } }
+    },
+    "DotProduct": {
+      "blender": "ShaderNodeVectorMath",
+      "strategy": "direct",
+      "socketMap": { "A": "Vector", "B": "Vector_001" },
+      "propMap": { "op-dot": { "operation": "DOT_PRODUCT" } }
+    },
+    "FresnelEffect": {
+      "blender": "ShaderNodeFresnel",
+      "strategy": "equivalent",
+      "socketMap": { "Out": "Fac" },
+      "notes": "Unity Power converted to an equivalent Blender IOR."
+    },
+    "SampleGradient": {
+      "blender": "ShaderNodeValToRGB",
+      "strategy": "direct",
+      "socketMap": { "Time": "Fac", "Out": "Color" },
+      "widgetMap": { "ColorA": "Color1", "ColorB": "Color2" }
+    }
+  }
+}
