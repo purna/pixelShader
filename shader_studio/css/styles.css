@@ -441,12 +441,16 @@ button { font: inherit; color: inherit; }
 
 .right-section.inspector { flex: 1 1 auto; overflow-y: auto; min-height: 120px; }
 
+/* preview takes the top third of the panel; inspector fills the rest */
+.right-section.preview-sec { flex: 0 0 33.33%; min-height: 150px; }
+
 #preview-canvas-wrap {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
   background: #0a0b0e;
-  aspect-ratio: 1 / 1;
+  flex: 1 1 auto;
+  min-height: 80px;
   position: relative;
 }
 
