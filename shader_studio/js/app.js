@@ -30,7 +30,18 @@
       this.wireCanvas();
       this.wireKeyboard();
       this.buildRail();
-      document.getElementById('btn-add-var').addEventListener('click', () => window.State.addVariable('float'));
+      /* + opens a type menu — creates the variable and renders immediately */
+      const addVarBtn = document.getElementById('btn-add-var');
+      addVarBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.showMenu(addVarBtn, this.VAR_TYPES.map(([type, label]) => ({
+          label: label,
+          action: () => {
+            window.State.addVariable(type);
+            this.renderVariables();
+          }
+        })));
+      });
       this.renderVariables();
 
       /* initial graph */
@@ -188,6 +199,13 @@
       st.on('node:prop', ({ id }) => {
         const n = st.node(id);
         if (n) window.Factory.update(n);
+        /* keep the inspector in sync when the edit came from the node widget —
+           skip while the user is typing in the inspector itself */
+        const insp = document.getElementById('inspector');
+        const selectedId = [...st.selection][0];
+        if (insp && selectedId === id && !insp.contains(document.activeElement)) {
+          window.Inspector.render();
+        }
       });
       st.on('link:added', (l) => {
         window.ConnectionManager.draw(l);

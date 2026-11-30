@@ -186,14 +186,57 @@
       const el = this.el(nodeId);
       if (!el) return;
       const node = window.State.node(nodeId);
+      const schema = window.State.nodeSchema(node.type);
       el.querySelectorAll('.socket-row[data-dir="in"]').forEach((row) => {
         const port = row.dataset.port;
         const connected = !!window.State.linkTo(nodeId, port);
         const socketEl = row.querySelector('.socket');
         socketEl.classList.toggle('connected', connected);
         const w = row.querySelector('.iw');
-        if (w) w.style.display = connected ? 'none' : '';
+        if (w) {
+          w.style.display = connected ? 'none' : '';
+          if (!connected && schema) {
+            const def = (schema.widgets || {})[port];
+            if (def) this.syncWidgetInputs(w, node.props[port], def);
+          }
+        }
       });
+      /* prop-only widget rows (Color node "Default" etc.) — keep in sync too */
+      if (schema) {
+        el.querySelectorAll('.prop-widget-row .iw').forEach((w) => {
+          const key = w.dataset.socket;
+          const def = (schema.widgets || {})[key];
+          if (def) this.syncWidgetInputs(w, node.props[key], def);
+        });
+      }
+    },
+
+    /* push current prop values into the DOM widget inputs (skips focused ones
+       so we never clobber what the user is typing) */
+    syncWidgetInputs(wrap, val, def) {
+      if (wrap.contains(document.activeElement)) return;
+      const kind = def.kind;
+      if (kind === 'color') {
+        const i = wrap.querySelector('input[type="color"]');
+        if (i && val && i.value.toLowerCase() !== String(val).toLowerCase()) i.value = val;
+      } else if (kind === 'vector2' || kind === 'vector3') {
+        const dims = kind === 'vector2' ? 2 : 3;
+        const arr = Array.isArray(val) ? val : [];
+        for (let i = 0; i < dims; i++) {
+          const inp = wrap.querySelectorAll('.vec-row input')[i];
+          if (!inp) continue;
+          const v = typeof arr[i] === 'number' ? arr[i] : (parseFloat(arr[i]) || 0);
+          if (parseFloat(inp.value) !== v) inp.value = v;
+        }
+      } else if (kind === 'select') {
+        const s = wrap.querySelector('select');
+        if (s && s.value !== val) s.value = val;
+      } else {
+        const v = typeof val === 'number' ? val : (parseFloat(val) || 0);
+        wrap.querySelectorAll('input[type="number"], input[type="range"]').forEach((inp) => {
+          if (parseFloat(inp.value) !== v) inp.value = v;
+        });
+      }
     },
 
     update(node) {
