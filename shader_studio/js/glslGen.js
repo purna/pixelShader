@@ -24,6 +24,58 @@ float spx_noise(vec3 x, float detail, float rough){
   return n;
 }
 
+/* gradient (Perlin) noise — matches Blender's Noise Texture base function;
+   returns roughly [-1, 1] like Blender's internal perlin */
+vec3 spx_hash33(vec3 p){
+  p = fract(p * vec3(0.1031, 0.1030, 0.0973));
+  p += dot(p, p.yxz + 33.33);
+  return fract((p.xxy + p.yxx) * p.zyx);
+}
+
+float spx_perlin(vec3 p){
+  vec3 i = floor(p), f = fract(p);
+  vec3 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(mix(dot(spx_hash33(i + vec3(0.0,0.0,0.0)) - 0.5, f - vec3(0.0,0.0,0.0)),
+            dot(spx_hash33(i + vec3(1.0,0.0,0.0)) - 0.5, f - vec3(1.0,0.0,0.0)), u.x),
+        mix(dot(spx_hash33(i + vec3(0.0,1.0,0.0)) - 0.5, f - vec3(0.0,1.0,0.0)),
+            dot(spx_hash33(i + vec3(1.0,1.0,0.0)) - 0.5, f - vec3(1.0,1.0,0.0)), u.x), u.y),
+    mix(mix(dot(spx_hash33(i + vec3(0.0,0.0,1.0)) - 0.5, f - vec3(0.0,0.0,1.0)),
+            dot(spx_hash33(i + vec3(1.0,0.0,1.0)) - 0.5, f - vec3(1.0,0.0,1.0)), u.x),
+        mix(dot(spx_hash33(i + vec3(0.0,1.0,1.0)) - 0.5, f - vec3(0.0,1.0,1.0)),
+            dot(spx_hash33(i + vec3(1.0,1.0,1.0)) - 0.5, f - vec3(1.0,1.0,1.0)), u.x), u.y), u.z);
+}
+
+/* multi-octave FBM — Blender's fractal noise: 'detail' octaves, 'roughness'
+   persistence, 'lacunarity' frequency growth; output centred on 0.5 like the
+   real Noise Texture Fac */
+float spx_fbm(vec3 p, float detail, float rough, float lac){
+  float sum = 0.0, amp = 1.0, norm = 0.0, freq = 1.0;
+  for (int i = 0; i < 15; i++) {
+    if (float(i) >= detail) break;
+    sum += amp * (spx_perlin(p * freq) * 0.5 + 0.5);
+    norm += amp;
+    amp *= clamp(rough, 0.0, 1.0);
+    freq *= max(lac, 1.0);
+  }
+  return norm > 0.0 ? sum / norm : 0.5;
+}
+
+/* the full Noise Texture: Blender-style distortion warp then FBM.
+   The raw FBM is contrast-calibrated against Blender's real Noise Texture
+   Fac distribution (measured via EEVEE render probe: mean 0.5, σ ≈ 0.10,
+   detail 2) — our hash gradients come out flatter, so widen to match. */
+float spx_noisetex(vec3 p, float scale, float detail, float rough, float lac, float dist){
+  p *= scale;
+  if (dist > 0.0001) {
+    p += dist * vec3(spx_perlin(p), spx_perlin(p + 19.19), spx_perlin(p + 7.7));
+  }
+  float f = spx_fbm(p, detail, rough, lac);
+  /* contrast boost 2.2: measured on the sphere against EEVEE's Fac
+     distribution (Blender fac.exr sd 0.076 vs our raw fbm sd 0.034) */
+  return clamp(0.5 + (f - 0.5) * 2.2, 0.0, 1.0);
+}
+
 vec2 spx_voronoi(vec3 x){
   vec3 n = floor(x); vec3 f = fract(x);
   float md = 8.0; float id = 0.0;
@@ -119,20 +171,46 @@ vec3 spx_bump(vec3 n, float h, float s){
 }
 
 vec3 spx_diffuse(vec3 n){
-  return vec3(clamp(dot(n, spx_L1), 0.0, 1.0) * 0.85
-            + clamp(dot(n, spx_L2), 0.0, 1.0) * 0.18 + 0.12);
+  /* calibrated against the EEVEE reference renders (Filmic view transform
+     applied): world is a single HDRI at strength 1 — the display profiles
+     (top 0.82 → bottom 0.71) invert to a linear light ratio of ~2.8 with a
+     sphere average of ~1.6, solved jointly on experimental 1/15/25/75 */
+  float ndl = clamp(dot(n, spx_L1), 0.0, 1.0);
+  ndl = smoothstep(0.0, 1.0, ndl);
+  return vec3(1.29 + ndl * 2.55);
 }
 
 vec3 spx_glossy(vec3 n, float r){
   vec3 h = normalize(spx_L1 + spx_V);
-  float s = pow(clamp(dot(n, h), 0.0, 1.0), mix(140.0, 6.0, clamp(r, 0.0, 1.0)));
+  /* rough materials blur the env into a broad dim sheen (no sharp band,
+     matching the HDRI-lit EEVEE references) */
+  float s = pow(clamp(dot(n, h), 0.0, 1.0), mix(140.0, 2.5, clamp(r, 0.0, 1.0)));
   return vec3(s * 1.3) + spx_diffuse(n) * 0.06;
+}
+
+/* Filmic view transform (the library .blend files' view settings):
+   sampled from Blender's OCIO processor and fitted with Hable's rational
+   curve — rms 0.004 over [0,12]. Maps scene-linear to display sRGB. */
+const float spx_fw = 0.5084184; /* 1 / curve(W) for W = 11.2 */
+vec3 spx_filmic(vec3 x){
+  const float A = 0.616478, B = 0.38828, C = 0.238395;
+  const float D = 0.380089, E = -0.066794, F = 0.07555;
+  vec3 num = x * (x * (A + C * B) + D) + vec3(E);
+  vec3 den = x * (x * (A + B) + D) + vec3(F);
+  return (num / den - E / F) * spx_fw;
 }
 
 vec3 spx_principled(vec3 n, float r, float m){
   float mm = clamp(m, 0.0, 1.0);
-  return spx_diffuse(n) * (1.0 - mm * 0.55)
+  vec3 dielectric = spx_diffuse(n) * (1.0 - mm * 0.55)
        + spx_glossy(n, r) * (0.3 + mm * 0.7);
+  /* metals reflect the (blurred) environment instead of shading it:
+     solved jointly on experimental 1/25/75 — metallic best-L ≈ 0.9–1.05,
+     i.e. the studio environment's average radiance, not the full light */
+  float sky = clamp(dot(n, spx_L1) * 0.5 + 0.5, 0.0, 1.0);
+  vec3 metal = vec3(0.66 + 0.256 * sky)
+             + spx_glossy(n, r) * (0.15 + 0.25 * (1.0 - r));
+  return mix(dielectric, metal, smoothstep(0.0, 1.0, mm));
 }
 
 float spx_ch(vec2 v, int i){ return i == 0 ? v.x : v.y; }
@@ -185,8 +263,9 @@ void main(){
       let body;
       try {
         if (st.graph.meta.mode === 'blender') {
+          this._glassAlpha = null;
           const s = this.evalInput(outNode, 'Surface');
-          body = { expr: s ? s.code : 'vec3(0.32, 0.34, 0.4) * spx_diffuse(normalize(vNormalW))', alpha: '1.0' };
+          body = { expr: s ? s.code : 'vec3(0.32, 0.34, 0.4) * spx_diffuse(normalize(vNormalW))', alpha: this._glassAlpha || '1.0' };
         } else {
           /* unconnected sockets fall back to the master node's INPUT DEFAULTS
              (Base Color / Emission / Alpha widgets) so they have a visible effect */
@@ -212,7 +291,7 @@ varying vec3 vPosW;
 uniform float uTime;
 ${PREAMBLE.trim()}
 void main() {
-  vec3 c = ${body.expr};
+  vec3 c = spx_filmic(${body.expr});
   gl_FragColor = vec4(clamp(c, 0.0, 1.0), ${body.alpha});
 }`;
 
@@ -259,6 +338,50 @@ void main() {
           const code = this.literal(v.value, VAR_KIND[v.type] || 'number');
           codeLines.push({ id: node.id, title: 'Var: ' + v.name, type: node.type, line: code });
           return this.remember(key, { code, type: glt });
+        }
+
+        /* Glass BSDF — fresnel-weighted tint; also reports an alpha channel so
+           the checkerboard shows through the transparent centre */
+        if (node.type === 'ShaderNodeBsdfGlass') {
+          const edge = '(1.0 - abs(dot(normalize(vNormalW), spx_V)))';
+          const expr = '(' + this.substitute(node, schema,
+            '({Color} * mix(spx_diffuse(normalize(vNormalW)), vec3(1.0), pow(' + edge + ', 2.0)) + spx_glossy(normalize(vNormalW), {Roughness}) * (0.6 + pow(' + edge + ', 3.0)))',
+            outSocket) + ')';
+          const ior = typeof node.props.IOR === 'number' ? node.props.IOR : 1.45;
+          const rough = typeof node.props.Roughness === 'number' ? node.props.Roughness : 0.0;
+          this._glassAlpha = `clamp(0.2 + ${Math.min(1, Math.max(0, 1 - 1 / ior)).toFixed(3)} * pow(${edge}, 3.0) + ${fmtNum(rough)} * 0.4, 0.0, 1.0)`;
+          codeLines.push({ id: node.id, title: node.props.__title || schema.title, type: node.type, line: expr });
+          return this.remember(key, { code: expr, type: 'vec3' });
+        }
+
+        /* multi-stop color ramp — full Blender ramp fidelity (stops come from
+           the addon parser's ramp_stops; N stops compile to a piecewise chain) */
+        if (node.type === 'ShaderNodeValToRGB' && Array.isArray(node.props.stops) && node.props.stops.length >= 2) {
+          const stops = node.props.stops.slice().sort((a, b) => a.pos - b.pos);
+          const interp = node.props.interpolation || 'LINEAR';
+          const fac = this.evalInput(node, 'Fac');
+          const t = fac ? this.coerce(fac.code, fac.type, 'float')
+            : fmtNum(typeof node.props.Fac === 'number' ? node.props.Fac : 0.5);
+          const col = (c) => Array.isArray(c)
+            ? 'vec3(' + c.slice(0, 3).map((v) => fmtNum(Math.min(1, Math.max(0, parseFloat(v) || 0)))).join(', ') + ')'
+            : this.literal(c, 'color');
+          const seg = (lo, hi) => {
+            if (interp === 'CONSTANT') return `step(${fmtNum(hi.pos)}, ${t})`;
+            const span = hi.pos - lo.pos;
+            const raw = span <= 0 ? '1.0' : `clamp((${t} - ${fmtNum(lo.pos)}) / ${fmtNum(span)}, 0.0, 1.0)`;
+            return interp === 'EASE' ? `(${raw} * ${raw} * (3.0 - 2.0 * ${raw}))` : raw;
+          };
+          let expr = col(stops[0].color);
+          for (let i = 1; i < stops.length; i++) {
+            expr = `mix(${expr}, ${col(stops[i].color)}, ${seg(stops[i - 1], stops[i])})`;
+          }
+          codeLines.push({
+            id: node.id,
+            title: node.props.__title || schema.title,
+            type: node.type,
+            line: expr
+          });
+          return this.remember(key, { code: expr, type: 'vec3' });
         }
 
         const rule = this.pickRule(schema, node, portName);

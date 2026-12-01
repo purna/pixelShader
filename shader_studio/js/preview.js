@@ -277,16 +277,21 @@
       const w = this.canvas.width, h = this.canvas.height;
       this.mvp = mat4Mul(mat4Persp(38, w / h, 0.1, 50), mat4View(0, 0.35, 5.2), mat4RotY(this.rotY));
 
-      /* checkerboard backdrop (behind everything) */
+      /* checkerboard backdrop (behind everything, no depth write so
+         transparent meshes never z-fight against it) */
       if (this.bgProg) {
         gl.useProgram(this.bgProg);
         gl.uniform3f(this.bgA, 0.129, 0.137, 0.153);
         gl.uniform3f(this.bgB, 0.078, 0.082, 0.094);
+        gl.depthFunc(gl.ALWAYS);
+        gl.depthMask(false);
         gl.bindBuffer(gl.ARRAY_BUFFER, this.bgVbo);
         gl.enableVertexAttribArray(this.bgLoc);
         gl.vertexAttribPointer(this.bgLoc, 2, gl.FLOAT, false, 0, 0);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.bgIbo);
         gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
+        gl.depthFunc(gl.LESS);
+        gl.depthMask(true);
       }
 
       gl.useProgram(this.program);
@@ -304,7 +309,11 @@
       gl.enableVertexAttribArray(2);
       gl.vertexAttribPointer(2, 2, gl.FLOAT, false, stride, 24);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.ibo);
+      /* keep depth TEST but disable depth WRITE while the (possibly blended)
+         mesh draws — writing depth from blended fragments bands the glass */
+      gl.depthMask(false);
       gl.drawElements(gl.TRIANGLES, this.count, gl.UNSIGNED_SHORT, 0);
+      gl.depthMask(true);
     }
   };
 

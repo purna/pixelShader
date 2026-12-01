@@ -3,1350 +3,1575 @@
   "name": "Deformed Metal 1",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-1.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-1.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-1.blend",
+  "graph": "data/material-graphs/deformed-metal-1.json"
  },
  {
   "name": "Deformed Metal 10",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-10.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-10.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-10.blend",
+  "graph": "data/material-graphs/deformed-metal-10.json"
  },
  {
   "name": "Deformed Metal 11",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-11.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-11.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-11.blend",
+  "graph": "data/material-graphs/deformed-metal-11.json"
  },
  {
   "name": "Deformed Metal 12",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-12.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-12.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-12.blend",
+  "graph": "data/material-graphs/deformed-metal-12.json"
  },
  {
   "name": "Deformed Metal 13",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-13.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-13.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-13.blend",
+  "graph": "data/material-graphs/deformed-metal-13.json"
  },
  {
   "name": "Deformed Metal 14",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-14.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-14.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-14.blend",
+  "graph": "data/material-graphs/deformed-metal-14.json"
  },
  {
   "name": "Deformed Metal 15",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-15.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-15.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-15.blend",
+  "graph": "data/material-graphs/deformed-metal-15.json"
  },
  {
   "name": "Deformed Metal 16",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-16.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-16.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-16.blend",
+  "graph": "data/material-graphs/deformed-metal-16.json"
  },
  {
   "name": "Deformed Metal 17",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-17.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-17.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-17.blend",
+  "graph": "data/material-graphs/deformed-metal-17.json"
  },
  {
   "name": "Deformed Metal 18",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-18.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-18.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-18.blend",
+  "graph": "data/material-graphs/deformed-metal-18.json"
  },
  {
   "name": "Deformed Metal 19",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-19.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-19.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-19.blend",
+  "graph": "data/material-graphs/deformed-metal-19.json"
  },
  {
   "name": "Deformed Metal 2",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-2.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-2.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-2.blend",
+  "graph": "data/material-graphs/deformed-metal-2.json"
  },
  {
   "name": "Deformed Metal 20",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-20.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-20.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-20.blend",
+  "graph": "data/material-graphs/deformed-metal-20.json"
  },
  {
   "name": "Deformed Metal 21",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-21.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-21.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-21.blend",
+  "graph": "data/material-graphs/deformed-metal-21.json"
  },
  {
   "name": "Deformed Metal 22",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-22.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-22.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-22.blend",
+  "graph": "data/material-graphs/deformed-metal-22.json"
  },
  {
   "name": "Deformed Metal 23",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-23.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-23.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-23.blend",
+  "graph": "data/material-graphs/deformed-metal-23.json"
  },
  {
   "name": "Deformed Metal 24",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-24.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-24.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-24.blend",
+  "graph": "data/material-graphs/deformed-metal-24.json"
  },
  {
   "name": "Deformed Metal 25",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-25.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-25.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-25.blend",
+  "graph": "data/material-graphs/deformed-metal-25.json"
  },
  {
   "name": "Deformed Metal 26",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-26.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-26.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-26.blend",
+  "graph": "data/material-graphs/deformed-metal-26.json"
  },
  {
   "name": "Deformed Metal 27",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-27.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-27.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-27.blend",
+  "graph": "data/material-graphs/deformed-metal-27.json"
  },
  {
   "name": "Deformed Metal 28",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-28.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-28.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-28.blend",
+  "graph": "data/material-graphs/deformed-metal-28.json"
  },
  {
   "name": "Deformed Metal 29",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-29.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-29.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-29.blend",
+  "graph": "data/material-graphs/deformed-metal-29.json"
  },
  {
   "name": "Deformed Metal 3",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-3.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-3.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-3.blend",
+  "graph": "data/material-graphs/deformed-metal-3.json"
  },
  {
   "name": "Deformed Metal 30",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-30.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-30.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-30.blend",
+  "graph": "data/material-graphs/deformed-metal-30.json"
  },
  {
   "name": "Deformed Metal 31",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-31.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-31.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-31.blend",
+  "graph": "data/material-graphs/deformed-metal-31.json"
  },
  {
   "name": "Deformed Metal 32",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-32.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-32.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-32.blend",
+  "graph": "data/material-graphs/deformed-metal-32.json"
  },
  {
   "name": "Deformed Metal 33",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-33.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-33.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-33.blend",
+  "graph": "data/material-graphs/deformed-metal-33.json"
  },
  {
   "name": "Deformed Metal 34",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-34.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-34.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-34.blend",
+  "graph": "data/material-graphs/deformed-metal-34.json"
  },
  {
   "name": "Deformed Metal 35",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-35.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-35.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-35.blend",
+  "graph": "data/material-graphs/deformed-metal-35.json"
  },
  {
   "name": "Deformed Metal 36",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-36.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-36.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-36.blend",
+  "graph": "data/material-graphs/deformed-metal-36.json"
  },
  {
   "name": "Deformed Metal 37",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-37.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-37.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-37.blend",
+  "graph": "data/material-graphs/deformed-metal-37.json"
  },
  {
   "name": "Deformed Metal 38",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-38.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-38.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-38.blend",
+  "graph": "data/material-graphs/deformed-metal-38.json"
  },
  {
   "name": "Deformed Metal 39",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-39.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-39.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-39.blend",
+  "graph": "data/material-graphs/deformed-metal-39.json"
  },
  {
   "name": "Deformed Metal 4",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-4.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-4.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-4.blend",
+  "graph": "data/material-graphs/deformed-metal-4.json"
  },
  {
   "name": "Deformed Metal 40",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-40.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-40.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-40.blend",
+  "graph": "data/material-graphs/deformed-metal-40.json"
  },
  {
   "name": "Deformed Metal 41",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-41.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-41.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-41.blend",
+  "graph": "data/material-graphs/deformed-metal-41.json"
  },
  {
   "name": "Deformed Metal 42",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-42.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-42.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-42.blend",
+  "graph": "data/material-graphs/deformed-metal-42.json"
  },
  {
   "name": "Deformed Metal 43",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-43.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-43.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-43.blend",
+  "graph": "data/material-graphs/deformed-metal-43.json"
  },
  {
   "name": "Deformed Metal 44",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-44.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-44.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-44.blend",
+  "graph": "data/material-graphs/deformed-metal-44.json"
  },
  {
   "name": "Deformed Metal 45",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-45.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-45.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-45.blend",
+  "graph": "data/material-graphs/deformed-metal-45.json"
  },
  {
   "name": "Deformed Metal 46",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-46.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-46.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-46.blend",
+  "graph": "data/material-graphs/deformed-metal-46.json"
  },
  {
   "name": "Deformed Metal 47",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-47.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-47.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-47.blend",
+  "graph": "data/material-graphs/deformed-metal-47.json"
  },
  {
   "name": "Deformed Metal 48",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-48.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-48.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-48.blend",
+  "graph": "data/material-graphs/deformed-metal-48.json"
  },
  {
   "name": "Deformed Metal 49",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-49.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-49.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-49.blend",
+  "graph": "data/material-graphs/deformed-metal-49.json"
  },
  {
   "name": "Deformed Metal 5",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-5.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-5.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-5.blend",
+  "graph": "data/material-graphs/deformed-metal-5.json"
  },
  {
   "name": "Deformed Metal 50",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-50.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-50.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-50.blend",
+  "graph": "data/material-graphs/deformed-metal-50.json"
  },
  {
   "name": "Deformed Metal 6",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-6.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-6.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-6.blend",
+  "graph": "data/material-graphs/deformed-metal-6.json"
  },
  {
   "name": "Deformed Metal 7",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-7.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-7.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-7.blend",
+  "graph": "data/material-graphs/deformed-metal-7.json"
  },
  {
   "name": "Deformed Metal 8",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-8.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-8.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-8.blend",
+  "graph": "data/material-graphs/deformed-metal-8.json"
  },
  {
   "name": "Deformed Metal 9",
   "category": "Deformed Metal",
   "image": "data/material-library/deformed-metal-9.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-9.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/deformed-metal-9.blend",
+  "graph": "data/material-graphs/deformed-metal-9.json"
  },
  {
   "name": "Experimental 1",
   "category": "Experimental",
   "image": "data/material-library/experimental-1.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-1.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-1.blend",
+  "graph": "data/material-graphs/experimental-1.json"
  },
  {
   "name": "Experimental 10",
   "category": "Experimental",
   "image": "data/material-library/experimental-10.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-10.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-10.blend",
+  "graph": "data/material-graphs/experimental-10.json"
  },
  {
   "name": "Experimental 100",
   "category": "Experimental",
   "image": "data/material-library/experimental-100.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-100.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-100.blend",
+  "graph": "data/material-graphs/experimental-100.json"
  },
  {
   "name": "Experimental 11",
   "category": "Experimental",
   "image": "data/material-library/experimental-11.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-11.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-11.blend",
+  "graph": "data/material-graphs/experimental-11.json"
  },
  {
   "name": "Experimental 12",
   "category": "Experimental",
   "image": "data/material-library/experimental-12.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-12.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-12.blend",
+  "graph": "data/material-graphs/experimental-12.json"
  },
  {
   "name": "Experimental 13",
   "category": "Experimental",
   "image": "data/material-library/experimental-13.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-13.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-13.blend",
+  "graph": "data/material-graphs/experimental-13.json"
  },
  {
   "name": "Experimental 14",
   "category": "Experimental",
   "image": "data/material-library/experimental-14.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-14.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-14.blend",
+  "graph": "data/material-graphs/experimental-14.json"
  },
  {
   "name": "Experimental 15",
   "category": "Experimental",
   "image": "data/material-library/experimental-15.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-15.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-15.blend",
+  "graph": "data/material-graphs/experimental-15.json"
  },
  {
   "name": "Experimental 16",
   "category": "Experimental",
   "image": "data/material-library/experimental-16.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-16.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-16.blend",
+  "graph": "data/material-graphs/experimental-16.json"
  },
  {
   "name": "Experimental 17",
   "category": "Experimental",
   "image": "data/material-library/experimental-17.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-17.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-17.blend",
+  "graph": "data/material-graphs/experimental-17.json"
  },
  {
   "name": "Experimental 18",
   "category": "Experimental",
   "image": "data/material-library/experimental-18.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-18.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-18.blend",
+  "graph": "data/material-graphs/experimental-18.json"
  },
  {
   "name": "Experimental 19",
   "category": "Experimental",
   "image": "data/material-library/experimental-19.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-19.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-19.blend",
+  "graph": "data/material-graphs/experimental-19.json"
  },
  {
   "name": "Experimental 2",
   "category": "Experimental",
   "image": "data/material-library/experimental-2.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-2.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-2.blend",
+  "graph": "data/material-graphs/experimental-2.json"
  },
  {
   "name": "Experimental 20",
   "category": "Experimental",
   "image": "data/material-library/experimental-20.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-20.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-20.blend",
+  "graph": "data/material-graphs/experimental-20.json"
  },
  {
   "name": "Experimental 21",
   "category": "Experimental",
   "image": "data/material-library/experimental-21.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-21.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-21.blend",
+  "graph": "data/material-graphs/experimental-21.json"
  },
  {
   "name": "Experimental 22",
   "category": "Experimental",
   "image": "data/material-library/experimental-22.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-22.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-22.blend",
+  "graph": "data/material-graphs/experimental-22.json"
  },
  {
   "name": "Experimental 23",
   "category": "Experimental",
   "image": "data/material-library/experimental-23.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-23.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-23.blend",
+  "graph": "data/material-graphs/experimental-23.json"
  },
  {
   "name": "Experimental 24",
   "category": "Experimental",
   "image": "data/material-library/experimental-24.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-24.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-24.blend",
+  "graph": "data/material-graphs/experimental-24.json"
  },
  {
   "name": "Experimental 25",
   "category": "Experimental",
   "image": "data/material-library/experimental-25.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-25.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-25.blend",
+  "graph": "data/material-graphs/experimental-25.json"
  },
  {
   "name": "Experimental 26",
   "category": "Experimental",
   "image": "data/material-library/experimental-26.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-26.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-26.blend",
+  "graph": "data/material-graphs/experimental-26.json"
  },
  {
   "name": "Experimental 27",
   "category": "Experimental",
   "image": "data/material-library/experimental-27.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-27.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-27.blend",
+  "graph": "data/material-graphs/experimental-27.json"
  },
  {
   "name": "Experimental 28",
   "category": "Experimental",
   "image": "data/material-library/experimental-28.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-28.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-28.blend",
+  "graph": "data/material-graphs/experimental-28.json"
  },
  {
   "name": "Experimental 29",
   "category": "Experimental",
   "image": "data/material-library/experimental-29.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-29.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-29.blend",
+  "graph": "data/material-graphs/experimental-29.json"
  },
  {
   "name": "Experimental 3",
   "category": "Experimental",
   "image": "data/material-library/experimental-3.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-3.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-3.blend",
+  "graph": "data/material-graphs/experimental-3.json"
  },
  {
   "name": "Experimental 30",
   "category": "Experimental",
   "image": "data/material-library/experimental-30.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-30.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-30.blend",
+  "graph": "data/material-graphs/experimental-30.json"
  },
  {
   "name": "Experimental 31",
   "category": "Experimental",
   "image": "data/material-library/experimental-31.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-31.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-31.blend",
+  "graph": "data/material-graphs/experimental-31.json"
  },
  {
   "name": "Experimental 32",
   "category": "Experimental",
   "image": "data/material-library/experimental-32.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-32.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-32.blend",
+  "graph": "data/material-graphs/experimental-32.json"
  },
  {
   "name": "Experimental 33",
   "category": "Experimental",
   "image": "data/material-library/experimental-33.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-33.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-33.blend",
+  "graph": "data/material-graphs/experimental-33.json"
  },
  {
   "name": "Experimental 34",
   "category": "Experimental",
   "image": "data/material-library/experimental-34.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-34.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-34.blend",
+  "graph": "data/material-graphs/experimental-34.json"
  },
  {
   "name": "Experimental 35",
   "category": "Experimental",
   "image": "data/material-library/experimental-35.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-35.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-35.blend",
+  "graph": "data/material-graphs/experimental-35.json"
  },
  {
   "name": "Experimental 36",
   "category": "Experimental",
   "image": "data/material-library/experimental-36.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-36.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-36.blend",
+  "graph": "data/material-graphs/experimental-36.json"
  },
  {
   "name": "Experimental 37",
   "category": "Experimental",
   "image": "data/material-library/experimental-37.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-37.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-37.blend",
+  "graph": "data/material-graphs/experimental-37.json"
  },
  {
   "name": "Experimental 38",
   "category": "Experimental",
   "image": "data/material-library/experimental-38.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-38.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-38.blend",
+  "graph": "data/material-graphs/experimental-38.json"
  },
  {
   "name": "Experimental 39",
   "category": "Experimental",
   "image": "data/material-library/experimental-39.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-39.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-39.blend",
+  "graph": "data/material-graphs/experimental-39.json"
  },
  {
   "name": "Experimental 4",
   "category": "Experimental",
   "image": "data/material-library/experimental-4.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-4.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-4.blend",
+  "graph": "data/material-graphs/experimental-4.json"
  },
  {
   "name": "Experimental 40",
   "category": "Experimental",
   "image": "data/material-library/experimental-40.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-40.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-40.blend",
+  "graph": "data/material-graphs/experimental-40.json"
  },
  {
   "name": "Experimental 41",
   "category": "Experimental",
   "image": "data/material-library/experimental-41.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-41.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-41.blend",
+  "graph": "data/material-graphs/experimental-41.json"
  },
  {
   "name": "Experimental 42",
   "category": "Experimental",
   "image": "data/material-library/experimental-42.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-42.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-42.blend",
+  "graph": "data/material-graphs/experimental-42.json"
  },
  {
   "name": "Experimental 43",
   "category": "Experimental",
   "image": "data/material-library/experimental-43.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-43.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-43.blend",
+  "graph": "data/material-graphs/experimental-43.json"
  },
  {
   "name": "Experimental 44",
   "category": "Experimental",
   "image": "data/material-library/experimental-44.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-44.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-44.blend",
+  "graph": "data/material-graphs/experimental-44.json"
  },
  {
   "name": "Experimental 45",
   "category": "Experimental",
   "image": "data/material-library/experimental-45.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-45.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-45.blend",
+  "graph": "data/material-graphs/experimental-45.json"
  },
  {
   "name": "Experimental 46",
   "category": "Experimental",
   "image": "data/material-library/experimental-46.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-46.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-46.blend",
+  "graph": "data/material-graphs/experimental-46.json"
  },
  {
   "name": "Experimental 47",
   "category": "Experimental",
   "image": "data/material-library/experimental-47.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-47.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-47.blend",
+  "graph": "data/material-graphs/experimental-47.json"
  },
  {
   "name": "Experimental 48",
   "category": "Experimental",
   "image": "data/material-library/experimental-48.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-48.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-48.blend",
+  "graph": "data/material-graphs/experimental-48.json"
  },
  {
   "name": "Experimental 49",
   "category": "Experimental",
   "image": "data/material-library/experimental-49.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-49.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-49.blend",
+  "graph": "data/material-graphs/experimental-49.json"
  },
  {
   "name": "Experimental 5",
   "category": "Experimental",
   "image": "data/material-library/experimental-5.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-5.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-5.blend",
+  "graph": "data/material-graphs/experimental-5.json"
  },
  {
   "name": "Experimental 50",
   "category": "Experimental",
   "image": "data/material-library/experimental-50.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-50.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-50.blend",
+  "graph": "data/material-graphs/experimental-50.json"
  },
  {
   "name": "Experimental 51",
   "category": "Experimental",
   "image": "data/material-library/experimental-51.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-51.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-51.blend",
+  "graph": "data/material-graphs/experimental-51.json"
  },
  {
   "name": "Experimental 52",
   "category": "Experimental",
   "image": "data/material-library/experimental-52.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-52.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-52.blend",
+  "graph": "data/material-graphs/experimental-52.json"
  },
  {
   "name": "Experimental 53",
   "category": "Experimental",
   "image": "data/material-library/experimental-53.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-53.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-53.blend",
+  "graph": "data/material-graphs/experimental-53.json"
  },
  {
   "name": "Experimental 54",
   "category": "Experimental",
   "image": "data/material-library/experimental-54.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-54.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-54.blend",
+  "graph": "data/material-graphs/experimental-54.json"
  },
  {
   "name": "Experimental 55",
   "category": "Experimental",
   "image": "data/material-library/experimental-55.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-55.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-55.blend",
+  "graph": "data/material-graphs/experimental-55.json"
  },
  {
   "name": "Experimental 56",
   "category": "Experimental",
   "image": "data/material-library/experimental-56.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-56.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-56.blend",
+  "graph": "data/material-graphs/experimental-56.json"
  },
  {
   "name": "Experimental 57",
   "category": "Experimental",
   "image": "data/material-library/experimental-57.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-57.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-57.blend",
+  "graph": "data/material-graphs/experimental-57.json"
  },
  {
   "name": "Experimental 58",
   "category": "Experimental",
   "image": "data/material-library/experimental-58.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-58.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-58.blend",
+  "graph": "data/material-graphs/experimental-58.json"
  },
  {
   "name": "Experimental 59",
   "category": "Experimental",
   "image": "data/material-library/experimental-59.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-59.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-59.blend",
+  "graph": "data/material-graphs/experimental-59.json"
  },
  {
   "name": "Experimental 6",
   "category": "Experimental",
   "image": "data/material-library/experimental-6.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-6.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-6.blend",
+  "graph": "data/material-graphs/experimental-6.json"
  },
  {
   "name": "Experimental 60",
   "category": "Experimental",
   "image": "data/material-library/experimental-60.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-60.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-60.blend",
+  "graph": "data/material-graphs/experimental-60.json"
  },
  {
   "name": "Experimental 61",
   "category": "Experimental",
   "image": "data/material-library/experimental-61.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-61.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-61.blend",
+  "graph": "data/material-graphs/experimental-61.json"
  },
  {
   "name": "Experimental 62",
   "category": "Experimental",
   "image": "data/material-library/experimental-62.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-62.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-62.blend",
+  "graph": "data/material-graphs/experimental-62.json"
  },
  {
   "name": "Experimental 63",
   "category": "Experimental",
   "image": "data/material-library/experimental-63.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-63.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-63.blend",
+  "graph": "data/material-graphs/experimental-63.json"
  },
  {
   "name": "Experimental 64",
   "category": "Experimental",
   "image": "data/material-library/experimental-64.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-64.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-64.blend",
+  "graph": "data/material-graphs/experimental-64.json"
  },
  {
   "name": "Experimental 65",
   "category": "Experimental",
   "image": "data/material-library/experimental-65.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-65.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-65.blend",
+  "graph": "data/material-graphs/experimental-65.json"
  },
  {
   "name": "Experimental 66",
   "category": "Experimental",
   "image": "data/material-library/experimental-66.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-66.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-66.blend",
+  "graph": "data/material-graphs/experimental-66.json"
  },
  {
   "name": "Experimental 67",
   "category": "Experimental",
   "image": "data/material-library/experimental-67.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-67.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-67.blend",
+  "graph": "data/material-graphs/experimental-67.json"
  },
  {
   "name": "Experimental 68",
   "category": "Experimental",
   "image": "data/material-library/experimental-68.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-68.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-68.blend",
+  "graph": "data/material-graphs/experimental-68.json"
  },
  {
   "name": "Experimental 69",
   "category": "Experimental",
   "image": "data/material-library/experimental-69.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-69.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-69.blend",
+  "graph": "data/material-graphs/experimental-69.json"
  },
  {
   "name": "Experimental 7",
   "category": "Experimental",
   "image": "data/material-library/experimental-7.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-7.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-7.blend",
+  "graph": "data/material-graphs/experimental-7.json"
  },
  {
   "name": "Experimental 70",
   "category": "Experimental",
   "image": "data/material-library/experimental-70.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-70.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-70.blend",
+  "graph": "data/material-graphs/experimental-70.json"
  },
  {
   "name": "Experimental 71",
   "category": "Experimental",
   "image": "data/material-library/experimental-71.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-71.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-71.blend",
+  "graph": "data/material-graphs/experimental-71.json"
  },
  {
   "name": "Experimental 72",
   "category": "Experimental",
   "image": "data/material-library/experimental-72.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-72.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-72.blend",
+  "graph": "data/material-graphs/experimental-72.json"
  },
  {
   "name": "Experimental 73",
   "category": "Experimental",
   "image": "data/material-library/experimental-73.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-73.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-73.blend",
+  "graph": "data/material-graphs/experimental-73.json"
  },
  {
   "name": "Experimental 74",
   "category": "Experimental",
   "image": "data/material-library/experimental-74.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-74.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-74.blend",
+  "graph": "data/material-graphs/experimental-74.json"
  },
  {
   "name": "Experimental 75",
   "category": "Experimental",
   "image": "data/material-library/experimental-75.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-75.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-75.blend",
+  "graph": "data/material-graphs/experimental-75.json"
  },
  {
   "name": "Experimental 76",
   "category": "Experimental",
   "image": "data/material-library/experimental-76.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-76.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-76.blend",
+  "graph": "data/material-graphs/experimental-76.json"
  },
  {
   "name": "Experimental 77",
   "category": "Experimental",
   "image": "data/material-library/experimental-77.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-77.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-77.blend",
+  "graph": "data/material-graphs/experimental-77.json"
  },
  {
   "name": "Experimental 78",
   "category": "Experimental",
   "image": "data/material-library/experimental-78.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-78.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-78.blend",
+  "graph": "data/material-graphs/experimental-78.json"
  },
  {
   "name": "Experimental 79",
   "category": "Experimental",
   "image": "data/material-library/experimental-79.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-79.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-79.blend",
+  "graph": "data/material-graphs/experimental-79.json"
  },
  {
   "name": "Experimental 8",
   "category": "Experimental",
   "image": "data/material-library/experimental-8.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-8.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-8.blend",
+  "graph": "data/material-graphs/experimental-8.json"
  },
  {
   "name": "Experimental 80",
   "category": "Experimental",
   "image": "data/material-library/experimental-80.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-80.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-80.blend",
+  "graph": "data/material-graphs/experimental-80.json"
  },
  {
   "name": "Experimental 81",
   "category": "Experimental",
   "image": "data/material-library/experimental-81.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-81.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-81.blend",
+  "graph": "data/material-graphs/experimental-81.json"
  },
  {
   "name": "Experimental 82",
   "category": "Experimental",
   "image": "data/material-library/experimental-82.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-82.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-82.blend",
+  "graph": "data/material-graphs/experimental-82.json"
  },
  {
   "name": "Experimental 83",
   "category": "Experimental",
   "image": "data/material-library/experimental-83.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-83.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-83.blend",
+  "graph": "data/material-graphs/experimental-83.json"
  },
  {
   "name": "Experimental 84",
   "category": "Experimental",
   "image": "data/material-library/experimental-84.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-84.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-84.blend",
+  "graph": "data/material-graphs/experimental-84.json"
  },
  {
   "name": "Experimental 85",
   "category": "Experimental",
   "image": "data/material-library/experimental-85.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-85.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-85.blend",
+  "graph": "data/material-graphs/experimental-85.json"
  },
  {
   "name": "Experimental 86",
   "category": "Experimental",
   "image": "data/material-library/experimental-86.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-86.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-86.blend",
+  "graph": "data/material-graphs/experimental-86.json"
  },
  {
   "name": "Experimental 87",
   "category": "Experimental",
   "image": "data/material-library/experimental-87.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-87.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-87.blend",
+  "graph": "data/material-graphs/experimental-87.json"
  },
  {
   "name": "Experimental 88",
   "category": "Experimental",
   "image": "data/material-library/experimental-88.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-88.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-88.blend",
+  "graph": "data/material-graphs/experimental-88.json"
  },
  {
   "name": "Experimental 89",
   "category": "Experimental",
   "image": "data/material-library/experimental-89.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-89.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-89.blend",
+  "graph": "data/material-graphs/experimental-89.json"
  },
  {
   "name": "Experimental 9",
   "category": "Experimental",
   "image": "data/material-library/experimental-9.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-9.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-9.blend",
+  "graph": "data/material-graphs/experimental-9.json"
  },
  {
   "name": "Experimental 90",
   "category": "Experimental",
   "image": "data/material-library/experimental-90.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-90.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-90.blend",
+  "graph": "data/material-graphs/experimental-90.json"
  },
  {
   "name": "Experimental 91",
   "category": "Experimental",
   "image": "data/material-library/experimental-91.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-91.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-91.blend",
+  "graph": "data/material-graphs/experimental-91.json"
  },
  {
   "name": "Experimental 92",
   "category": "Experimental",
   "image": "data/material-library/experimental-92.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-92.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-92.blend",
+  "graph": "data/material-graphs/experimental-92.json"
  },
  {
   "name": "Experimental 93",
   "category": "Experimental",
   "image": "data/material-library/experimental-93.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-93.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-93.blend",
+  "graph": "data/material-graphs/experimental-93.json"
  },
  {
   "name": "Experimental 94",
   "category": "Experimental",
   "image": "data/material-library/experimental-94.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-94.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-94.blend",
+  "graph": "data/material-graphs/experimental-94.json"
  },
  {
   "name": "Experimental 95",
   "category": "Experimental",
   "image": "data/material-library/experimental-95.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-95.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-95.blend",
+  "graph": "data/material-graphs/experimental-95.json"
  },
  {
   "name": "Experimental 96",
   "category": "Experimental",
   "image": "data/material-library/experimental-96.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-96.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-96.blend",
+  "graph": "data/material-graphs/experimental-96.json"
  },
  {
   "name": "Experimental 97",
   "category": "Experimental",
   "image": "data/material-library/experimental-97.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-97.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-97.blend",
+  "graph": "data/material-graphs/experimental-97.json"
  },
  {
   "name": "Experimental 98",
   "category": "Experimental",
   "image": "data/material-library/experimental-98.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-98.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-98.blend",
+  "graph": "data/material-graphs/experimental-98.json"
  },
  {
   "name": "Experimental 99",
   "category": "Experimental",
   "image": "data/material-library/experimental-99.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-99.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/experimental-99.blend",
+  "graph": "data/material-graphs/experimental-99.json"
  },
  {
   "name": "Glass 1",
   "category": "Glass",
   "image": "data/material-library/glass-1.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-1.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-1.blend",
+  "graph": "data/material-graphs/glass-1.json"
  },
  {
   "name": "Glass 10",
   "category": "Glass",
   "image": "data/material-library/glass-10.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-10.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-10.blend",
+  "graph": "data/material-graphs/glass-10.json"
  },
  {
   "name": "Glass 11",
   "category": "Glass",
   "image": "data/material-library/glass-11.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-11.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-11.blend",
+  "graph": "data/material-graphs/glass-11.json"
  },
  {
   "name": "Glass 12",
   "category": "Glass",
   "image": "data/material-library/glass-12.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-12.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-12.blend",
+  "graph": "data/material-graphs/glass-12.json"
  },
  {
   "name": "Glass 13",
   "category": "Glass",
   "image": "data/material-library/glass-13.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-13.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-13.blend",
+  "graph": "data/material-graphs/glass-13.json"
  },
  {
   "name": "Glass 14",
   "category": "Glass",
   "image": "data/material-library/glass-14.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-14.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-14.blend",
+  "graph": "data/material-graphs/glass-14.json"
  },
  {
   "name": "Glass 15",
   "category": "Glass",
   "image": "data/material-library/glass-15.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-15.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-15.blend",
+  "graph": "data/material-graphs/glass-15.json"
  },
  {
   "name": "Glass 16",
   "category": "Glass",
   "image": "data/material-library/glass-16.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-16.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-16.blend",
+  "graph": "data/material-graphs/glass-16.json"
  },
  {
   "name": "Glass 17",
   "category": "Glass",
   "image": "data/material-library/glass-17.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-17.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-17.blend",
+  "graph": "data/material-graphs/glass-17.json"
  },
  {
   "name": "Glass 18",
   "category": "Glass",
   "image": "data/material-library/glass-18.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-18.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-18.blend",
+  "graph": "data/material-graphs/glass-18.json"
  },
  {
   "name": "Glass 19",
   "category": "Glass",
   "image": "data/material-library/glass-19.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-19.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-19.blend",
+  "graph": "data/material-graphs/glass-19.json"
  },
  {
   "name": "Glass 2",
   "category": "Glass",
   "image": "data/material-library/glass-2.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-2.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-2.blend",
+  "graph": "data/material-graphs/glass-2.json"
  },
  {
   "name": "Glass 20",
   "category": "Glass",
   "image": "data/material-library/glass-20.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-20.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-20.blend",
+  "graph": "data/material-graphs/glass-20.json"
  },
  {
   "name": "Glass 21",
   "category": "Glass",
   "image": "data/material-library/glass-21.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-21.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-21.blend",
+  "graph": "data/material-graphs/glass-21.json"
  },
  {
   "name": "Glass 22",
   "category": "Glass",
   "image": "data/material-library/glass-22.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-22.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-22.blend",
+  "graph": "data/material-graphs/glass-22.json"
  },
  {
   "name": "Glass 23",
   "category": "Glass",
   "image": "data/material-library/glass-23.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-23.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-23.blend",
+  "graph": "data/material-graphs/glass-23.json"
  },
  {
   "name": "Glass 24",
   "category": "Glass",
   "image": "data/material-library/glass-24.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-24.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-24.blend",
+  "graph": "data/material-graphs/glass-24.json"
  },
  {
   "name": "Glass 25",
   "category": "Glass",
   "image": "data/material-library/glass-25.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-25.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-25.blend",
+  "graph": "data/material-graphs/glass-25.json"
  },
  {
   "name": "Glass 3",
   "category": "Glass",
   "image": "data/material-library/glass-3.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-3.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-3.blend",
+  "graph": "data/material-graphs/glass-3.json"
  },
  {
   "name": "Glass 4",
   "category": "Glass",
   "image": "data/material-library/glass-4.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-4.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-4.blend",
+  "graph": "data/material-graphs/glass-4.json"
  },
  {
   "name": "Glass 5",
   "category": "Glass",
   "image": "data/material-library/glass-5.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-5.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-5.blend",
+  "graph": "data/material-graphs/glass-5.json"
  },
  {
   "name": "Glass 6",
   "category": "Glass",
   "image": "data/material-library/glass-6.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-6.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-6.blend",
+  "graph": "data/material-graphs/glass-6.json"
  },
  {
   "name": "Glass 7",
   "category": "Glass",
   "image": "data/material-library/glass-7.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-7.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-7.blend",
+  "graph": "data/material-graphs/glass-7.json"
  },
  {
   "name": "Glass 8",
   "category": "Glass",
   "image": "data/material-library/glass-8.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-8.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-8.blend",
+  "graph": "data/material-graphs/glass-8.json"
  },
  {
   "name": "Glass 9",
   "category": "Glass",
   "image": "data/material-library/glass-9.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-9.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/glass-9.blend",
+  "graph": "data/material-graphs/glass-9.json"
  },
  {
   "name": "Metal 1",
   "category": "Metal",
   "image": "data/material-library/metal-1.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-1.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-1.blend",
+  "graph": "data/material-graphs/metal-1.json"
  },
  {
   "name": "Metal 10",
   "category": "Metal",
   "image": "data/material-library/metal-10.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-10.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-10.blend",
+  "graph": "data/material-graphs/metal-10.json"
  },
  {
   "name": "Metal 11",
   "category": "Metal",
   "image": "data/material-library/metal-11.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-11.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-11.blend",
+  "graph": "data/material-graphs/metal-11.json"
  },
  {
   "name": "Metal 12",
   "category": "Metal",
   "image": "data/material-library/metal-12.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-12.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-12.blend",
+  "graph": "data/material-graphs/metal-12.json"
  },
  {
   "name": "Metal 13",
   "category": "Metal",
   "image": "data/material-library/metal-13.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-13.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-13.blend",
+  "graph": "data/material-graphs/metal-13.json"
  },
  {
   "name": "Metal 14",
   "category": "Metal",
   "image": "data/material-library/metal-14.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-14.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-14.blend",
+  "graph": "data/material-graphs/metal-14.json"
  },
  {
   "name": "Metal 15",
   "category": "Metal",
   "image": "data/material-library/metal-15.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-15.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-15.blend",
+  "graph": "data/material-graphs/metal-15.json"
  },
  {
   "name": "Metal 16",
   "category": "Metal",
   "image": "data/material-library/metal-16.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-16.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-16.blend",
+  "graph": "data/material-graphs/metal-16.json"
  },
  {
   "name": "Metal 17",
   "category": "Metal",
   "image": "data/material-library/metal-17.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-17.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-17.blend",
+  "graph": "data/material-graphs/metal-17.json"
  },
  {
   "name": "Metal 18",
   "category": "Metal",
   "image": "data/material-library/metal-18.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-18.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-18.blend",
+  "graph": "data/material-graphs/metal-18.json"
  },
  {
   "name": "Metal 19",
   "category": "Metal",
   "image": "data/material-library/metal-19.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-19.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-19.blend",
+  "graph": "data/material-graphs/metal-19.json"
  },
  {
   "name": "Metal 2",
   "category": "Metal",
   "image": "data/material-library/metal-2.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-2.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-2.blend",
+  "graph": "data/material-graphs/metal-2.json"
  },
  {
   "name": "Metal 20",
   "category": "Metal",
   "image": "data/material-library/metal-20.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-20.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-20.blend",
+  "graph": "data/material-graphs/metal-20.json"
  },
  {
   "name": "Metal 21",
   "category": "Metal",
   "image": "data/material-library/metal-21.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-21.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-21.blend",
+  "graph": "data/material-graphs/metal-21.json"
  },
  {
   "name": "Metal 22",
   "category": "Metal",
   "image": "data/material-library/metal-22.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-22.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-22.blend",
+  "graph": "data/material-graphs/metal-22.json"
  },
  {
   "name": "Metal 23",
   "category": "Metal",
   "image": "data/material-library/metal-23.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-23.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-23.blend",
+  "graph": "data/material-graphs/metal-23.json"
  },
  {
   "name": "Metal 24",
   "category": "Metal",
   "image": "data/material-library/metal-24.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-24.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-24.blend",
+  "graph": "data/material-graphs/metal-24.json"
  },
  {
   "name": "Metal 25",
   "category": "Metal",
   "image": "data/material-library/metal-25.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-25.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-25.blend",
+  "graph": "data/material-graphs/metal-25.json"
  },
  {
   "name": "Metal 26",
   "category": "Metal",
   "image": "data/material-library/metal-26.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-26.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-26.blend",
+  "graph": "data/material-graphs/metal-26.json"
  },
  {
   "name": "Metal 27",
   "category": "Metal",
   "image": "data/material-library/metal-27.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-27.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-27.blend",
+  "graph": "data/material-graphs/metal-27.json"
  },
  {
   "name": "Metal 28",
   "category": "Metal",
   "image": "data/material-library/metal-28.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-28.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-28.blend",
+  "graph": "data/material-graphs/metal-28.json"
  },
  {
   "name": "Metal 29",
   "category": "Metal",
   "image": "data/material-library/metal-29.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-29.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-29.blend",
+  "graph": "data/material-graphs/metal-29.json"
  },
  {
   "name": "Metal 3",
   "category": "Metal",
   "image": "data/material-library/metal-3.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-3.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-3.blend",
+  "graph": "data/material-graphs/metal-3.json"
  },
  {
   "name": "Metal 30",
   "category": "Metal",
   "image": "data/material-library/metal-30.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-30.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-30.blend",
+  "graph": "data/material-graphs/metal-30.json"
  },
  {
   "name": "Metal 31",
   "category": "Metal",
   "image": "data/material-library/metal-31.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-31.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-31.blend",
+  "graph": "data/material-graphs/metal-31.json"
  },
  {
   "name": "Metal 32",
   "category": "Metal",
   "image": "data/material-library/metal-32.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-32.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-32.blend",
+  "graph": "data/material-graphs/metal-32.json"
  },
  {
   "name": "Metal 33",
   "category": "Metal",
   "image": "data/material-library/metal-33.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-33.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-33.blend",
+  "graph": "data/material-graphs/metal-33.json"
  },
  {
   "name": "Metal 34",
   "category": "Metal",
   "image": "data/material-library/metal-34.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-34.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-34.blend",
+  "graph": "data/material-graphs/metal-34.json"
  },
  {
   "name": "Metal 35",
   "category": "Metal",
   "image": "data/material-library/metal-35.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-35.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-35.blend",
+  "graph": "data/material-graphs/metal-35.json"
  },
  {
   "name": "Metal 36",
   "category": "Metal",
   "image": "data/material-library/metal-36.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-36.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-36.blend",
+  "graph": "data/material-graphs/metal-36.json"
  },
  {
   "name": "Metal 37",
   "category": "Metal",
   "image": "data/material-library/metal-37.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-37.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-37.blend",
+  "graph": "data/material-graphs/metal-37.json"
  },
  {
   "name": "Metal 38",
   "category": "Metal",
   "image": "data/material-library/metal-38.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-38.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-38.blend",
+  "graph": "data/material-graphs/metal-38.json"
  },
  {
   "name": "Metal 39",
   "category": "Metal",
   "image": "data/material-library/metal-39.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-39.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-39.blend",
+  "graph": "data/material-graphs/metal-39.json"
  },
  {
   "name": "Metal 4",
   "category": "Metal",
   "image": "data/material-library/metal-4.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-4.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-4.blend",
+  "graph": "data/material-graphs/metal-4.json"
  },
  {
   "name": "Metal 40",
   "category": "Metal",
   "image": "data/material-library/metal-40.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-40.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-40.blend",
+  "graph": "data/material-graphs/metal-40.json"
  },
  {
   "name": "Metal 41",
   "category": "Metal",
   "image": "data/material-library/metal-41.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-41.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-41.blend",
+  "graph": "data/material-graphs/metal-41.json"
  },
  {
   "name": "Metal 42",
   "category": "Metal",
   "image": "data/material-library/metal-42.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-42.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-42.blend",
+  "graph": "data/material-graphs/metal-42.json"
  },
  {
   "name": "Metal 43",
   "category": "Metal",
   "image": "data/material-library/metal-43.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-43.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-43.blend",
+  "graph": "data/material-graphs/metal-43.json"
  },
  {
   "name": "Metal 44",
   "category": "Metal",
   "image": "data/material-library/metal-44.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-44.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-44.blend",
+  "graph": "data/material-graphs/metal-44.json"
  },
  {
   "name": "Metal 45",
   "category": "Metal",
   "image": "data/material-library/metal-45.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-45.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-45.blend",
+  "graph": "data/material-graphs/metal-45.json"
  },
  {
   "name": "Metal 46",
   "category": "Metal",
   "image": "data/material-library/metal-46.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-46.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-46.blend",
+  "graph": "data/material-graphs/metal-46.json"
  },
  {
   "name": "Metal 47",
   "category": "Metal",
   "image": "data/material-library/metal-47.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-47.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-47.blend",
+  "graph": "data/material-graphs/metal-47.json"
  },
  {
   "name": "Metal 48",
   "category": "Metal",
   "image": "data/material-library/metal-48.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-48.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-48.blend",
+  "graph": "data/material-graphs/metal-48.json"
  },
  {
   "name": "Metal 49",
   "category": "Metal",
   "image": "data/material-library/metal-49.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-49.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-49.blend",
+  "graph": "data/material-graphs/metal-49.json"
  },
  {
   "name": "Metal 5",
   "category": "Metal",
   "image": "data/material-library/metal-5.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-5.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-5.blend",
+  "graph": "data/material-graphs/metal-5.json"
  },
  {
   "name": "Metal 50",
   "category": "Metal",
   "image": "data/material-library/metal-50.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-50.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-50.blend",
+  "graph": "data/material-graphs/metal-50.json"
  },
  {
   "name": "Metal 6",
   "category": "Metal",
   "image": "data/material-library/metal-6.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-6.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-6.blend",
+  "graph": "data/material-graphs/metal-6.json"
  },
  {
   "name": "Metal 7",
   "category": "Metal",
   "image": "data/material-library/metal-7.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-7.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-7.blend",
+  "graph": "data/material-graphs/metal-7.json"
  },
  {
   "name": "Metal 8",
   "category": "Metal",
   "image": "data/material-library/metal-8.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-8.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-8.blend",
+  "graph": "data/material-graphs/metal-8.json"
  },
  {
   "name": "Metal 9",
   "category": "Metal",
   "image": "data/material-library/metal-9.webp",
-  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-9.blend"
+  "blend": "https://github.com/Infinitode/Material-Library/blob/main/blend-files/metal-9.blend",
+  "graph": "data/material-graphs/metal-9.json"
  }
 ]

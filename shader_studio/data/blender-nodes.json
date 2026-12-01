@@ -671,12 +671,16 @@
   "ShaderNodeTexCoord": {
    "title": "Texture Coordinate",
    "category": "input",
-   "description": "Procedural and UV coordinates of the surface",
+   "description": "Procedural and UV coordinates \u2014 Generated = bbox-normalised position, Object = local position (metres), like Blender",
    "sockets": {
     "in": [],
     "out": [
      {
       "name": "Generated",
+      "type": "vector"
+     },
+     {
+      "name": "Object",
       "type": "vector"
      },
      {
@@ -695,7 +699,7 @@
     "cases": {
      "Generated": {
       "kind": "expr",
-      "glsl": "vec3(vUv, 0.0)"
+      "glsl": "(vPosW * 0.4545 + 0.5)"
      },
      "UV": {
       "kind": "expr",
@@ -704,6 +708,10 @@
      "Normal": {
       "kind": "expr",
       "glsl": "normalize(vNormalW)"
+     },
+     "Object": {
+      "kind": "expr",
+      "glsl": "vPosW"
      }
     }
    }
@@ -837,7 +845,7 @@
   "ShaderNodeTexNoise": {
    "title": "Noise Texture",
    "category": "texture",
-   "description": "Perlin-style procedural noise",
+   "description": "Blender's fractal Perlin noise \u2014 detail octaves with roughness persistence and lacunarity, optional distortion warp",
    "sockets": {
     "in": [
      {
@@ -854,6 +862,14 @@
      },
      {
       "name": "Roughness",
+      "type": "float"
+     },
+     {
+      "name": "Lacunarity",
+      "type": "float"
+     },
+     {
+      "name": "Distortion",
       "type": "float"
      }
     ],
@@ -894,6 +910,18 @@
      "min": 0,
      "max": 1,
      "default": 0.5
+    },
+    "Lacunarity": {
+     "kind": "slider",
+     "min": 1,
+     "max": 8,
+     "default": 2.0
+    },
+    "Distortion": {
+     "kind": "slider",
+     "min": 0,
+     "max": 10,
+     "default": 0.0
     }
    },
    "emit": {
@@ -902,11 +930,11 @@
     "cases": {
      "Fac": {
       "kind": "expr",
-      "glsl": "spx_noise({Vector} * {Scale}, {Detail}, {Roughness})"
+      "glsl": "spx_noisetex({Vector}, {Scale}, {Detail}, {Roughness}, {Lacunarity}, {Distortion})"
      },
      "Color": {
       "kind": "expr",
-      "glsl": "vec3(spx_noise({Vector} * {Scale}, {Detail}, {Roughness}))"
+      "glsl": "vec3(spx_noisetex({Vector}, {Scale}, {Detail}, {Roughness}, {Lacunarity}, {Distortion}))"
      }
     }
    }
@@ -1668,6 +1696,55 @@
    "emit": {
     "kind": "value",
     "glsl": "{variable}"
+   }
+  },
+  "ShaderNodeBsdfGlass": {
+   "title": "Glass BSDF",
+   "category": "shader",
+   "description": "Refractive glass \u2014 approximated in preview: fresnel-weighted tint with transparent center (checkerboard shows through), bright rim",
+   "sockets": {
+    "in": [
+     {
+      "name": "Color",
+      "type": "color"
+     },
+     {
+      "name": "Roughness",
+      "type": "float"
+     },
+     {
+      "name": "IOR",
+      "type": "float"
+     }
+    ],
+    "out": [
+     {
+      "name": "BSDF",
+      "type": "shader"
+     }
+    ]
+   },
+   "widgets": {
+    "Color": {
+     "kind": "color",
+     "default": "#ffffff"
+    },
+    "Roughness": {
+     "kind": "slider",
+     "min": 0,
+     "max": 1,
+     "default": 0.0
+    },
+    "IOR": {
+     "kind": "number",
+     "min": 1,
+     "max": 3,
+     "default": 1.45
+    }
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "spx_glass(normalize(vNormalW), {Color}, {Roughness}, {IOR})"
    }
   }
  }

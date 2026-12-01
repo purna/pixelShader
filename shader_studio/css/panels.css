@@ -331,3 +331,11 @@
 }
 .var-grip:hover { color: var(--accent-bright); }
 .var-grip:active { cursor: grabbing; }
+
+/* color ramp stop editor (inspector) */
+.ramp-stops { display: flex; flex-direction: column; gap: 4px; }
+.ramp-stop-row { display: flex; align-items: center; gap: 5px; }
+.ramp-stop-row input[type="color"] { width: 30px; height: 22px; padding: 1px; border: 1px solid var(--line); border-radius: 5px; background: rgba(13,14,17,.8); }
+.ramp-stop-row input[type="number"] { flex: 1 1 auto; width: 0; font: 10.5px ui-monospace, Menlo, monospace; padding: 3px 5px; border: 1px solid var(--line); border-radius: 5px; background: rgba(13,14,17,.8); color: var(--text); }
+.ramp-stop-del { background: transparent; border: 1px solid var(--line); color: var(--text-faint); border-radius: 5px; width: 18px; height: 18px; line-height: 1; cursor: pointer; font-size: 11px; }
+.ramp-stop-del:hover { color: var(--err); border-color: var(--err); }
