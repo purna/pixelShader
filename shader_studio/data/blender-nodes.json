@@ -935,6 +935,7 @@
      "Color": {
       "kind": "expr",
       "glsl": "vec3(spx_noisetex({Vector}, {Scale}, {Detail}, {Roughness}, {Lacunarity}, {Distortion}))"
+
      }
     }
    }

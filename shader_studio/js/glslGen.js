@@ -354,6 +354,7 @@ void main() {
           return this.remember(key, { code: expr, type: 'vec3' });
         }
 
+
         /* multi-stop color ramp — full Blender ramp fidelity (stops come from
            the addon parser's ramp_stops; N stops compile to a piecewise chain) */
         if (node.type === 'ShaderNodeValToRGB' && Array.isArray(node.props.stops) && node.props.stops.length >= 2) {
