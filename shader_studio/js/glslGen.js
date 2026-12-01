@@ -261,6 +261,36 @@ void main() {
           return this.remember(key, { code, type: glt });
         }
 
+        /* multi-stop color ramp — full Blender ramp fidelity (stops come from
+           the addon parser's ramp_stops; N stops compile to a piecewise chain) */
+        if (node.type === 'ShaderNodeValToRGB' && Array.isArray(node.props.stops) && node.props.stops.length >= 2) {
+          const stops = node.props.stops.slice().sort((a, b) => a.pos - b.pos);
+          const interp = node.props.interpolation || 'LINEAR';
+          const fac = this.evalInput(node, 'Fac');
+          const t = fac ? this.coerce(fac.code, fac.type, 'float')
+            : fmtNum(typeof node.props.Fac === 'number' ? node.props.Fac : 0.5);
+          const col = (c) => Array.isArray(c)
+            ? 'vec3(' + c.slice(0, 3).map((v) => fmtNum(Math.min(1, Math.max(0, parseFloat(v) || 0)))).join(', ') + ')'
+            : this.literal(c, 'color');
+          const seg = (lo, hi) => {
+            if (interp === 'CONSTANT') return `step(${fmtNum(hi.pos)}, ${t})`;
+            const span = hi.pos - lo.pos;
+            const raw = span <= 0 ? '1.0' : `clamp((${t} - ${fmtNum(lo.pos)}) / ${fmtNum(span)}, 0.0, 1.0)`;
+            return interp === 'EASE' ? `(${raw} * ${raw} * (3.0 - 2.0 * ${raw}))` : raw;
+          };
+          let expr = col(stops[0].color);
+          for (let i = 1; i < stops.length; i++) {
+            expr = `mix(${expr}, ${col(stops[i].color)}, ${seg(stops[i - 1], stops[i])})`;
+          }
+          codeLines.push({
+            id: node.id,
+            title: node.props.__title || schema.title,
+            type: node.type,
+            line: expr
+          });
+          return this.remember(key, { code: expr, type: 'vec3' });
+        }
+
         const rule = this.pickRule(schema, node, portName);
         const result = this.evalRule(node, schema, rule, outSocket);
         codeLines.push({

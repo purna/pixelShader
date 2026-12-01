@@ -857,6 +857,22 @@
           <a href="${m.blend}" target="_blank" rel="noopener">Open the .blend file →</a></p>
         </div>`;
       const foot = document.createElement('div');
+      const loadGraph = document.createElement('button');
+      loadGraph.className = 'btn btn-primary';
+      loadGraph.textContent = 'Load node graph';
+      loadGraph.addEventListener('click', async () => {
+        loadGraph.disabled = true; loadGraph.textContent = 'Loading…';
+        try {
+          const res = await fetch(m.graph);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const payload = await res.json();
+          this.closeModal();
+          window.Project.importBlenderGraph(payload.graph || payload);
+        } catch (e) {
+          loadGraph.disabled = false; loadGraph.textContent = 'Load node graph';
+          this.toast('Could not load graph: ' + e.message, 'error');
+        }
+      });
       const show = document.createElement('button');
       show.className = 'btn btn-primary';
       show.textContent = 'Show in Live Preview';
@@ -870,6 +886,7 @@
       back.textContent = '← Back to library';
       back.addEventListener('click', () => this.showMaterialsModal());
       foot.appendChild(back);
+      foot.appendChild(loadGraph);
       foot.appendChild(show);
       this.openModal(m.name, wrap, foot);
     },

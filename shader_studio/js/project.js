@@ -29,6 +29,10 @@
                      data.nodes[0] && data.nodes[0].blender_type) {
             /* Blender addon export (BlenderShaderParser output) */
             this.importBlenderGraph(data);
+          } else if (data.graph && Array.isArray(data.graph.nodes) &&
+                     data.graph.nodes[0] && data.graph.nodes[0].blender_type) {
+            /* wrapped parser output (material-graphs/*.json) */
+            this.importBlenderGraph(data.graph);
           } else if (data.graph) {
             window.State.loadGraph(data.graph);
             window.App.toast('Project loaded (unversioned format)', 'ok');
@@ -68,11 +72,16 @@
           const c2 = def('Color2'); if (Array.isArray(c2)) props.Color2 = rgbToHex(c2);
         }
         if (type === 'ShaderNodeValToRGB') {
-          const stops = (n.properties || {}).ramp_stops || [];
+          const raw = (n.properties || {}).ramp_stops || [];
           props.interpolation = (n.properties || {}).interpolation || 'LINEAR';
-          if (stops.length) {
-            props.Color1 = rgbToHex(stops[0].color.concat(stops[0].alpha !== undefined ? [stops[0].alpha] : []));
-            props.Color2 = rgbToHex(stops[stops.length - 1].color.concat(stops[stops.length - 1].alpha !== undefined ? [stops[stops.length - 1].alpha] : []));
+          if (raw.length) {
+            /* full multi-stop ramp: positions + colors (piecewise in GLSL) */
+            props.stops = raw.map((s) => ({
+              pos: s.position,
+              color: s.color.slice(0, 3).map((c) => Math.min(1, Math.max(0, c)))
+            }));
+            props.Color1 = rgbToHex(raw[0].color);
+            props.Color2 = rgbToHex(raw[raw.length - 1].color);
           }
         }
         if (type === 'ShaderNodeTexNoise') {
@@ -102,20 +111,40 @@
         });
       });
 
+      /* Blender 4/5 renamed some sockets (Fac → Factor); older files use
+         different defaults. Resolve against the studio schema with fallbacks
+         so wires survive the rename. */
+      const portAlias = { 'Factor': 'Fac', 'Object': 'Generated', 'Generated': 'Generated' };
+      const resolvePort = (nodeId, port, dir) => {
+        const node = nodes.find((n) => n.id === nodeId);
+        if (!node) return null;
+        const s = schema[node.type];
+        const names = new Set(((s && s.sockets[dir]) || []).map((p) => p.name));
+        if (names.has(port)) return port;
+        if (portAlias[port] && names.has(portAlias[port])) return portAlias[port];
+        return null;
+      };
+
+      let dropped = 0;
       (data.connections || []).forEach((c) => {
         const from = idByName.get(c.from_node), to = idByName.get(c.to_node);
         if (!from || !to) return;
+        const fp = resolvePort(from, c.from_socket, 'out');
+        const tp = resolvePort(to, c.to_socket, 'in');
+        if (!fp || !tp) { dropped++; return; }
         links.push({ id: st.nextId('l'),
-          from: { node: from, port: c.from_socket },
-          to: { node: to, port: c.to_socket } });
+          from: { node: from, port: fp },
+          to: { node: to, port: tp } });
       });
 
       if (!nodes.some((n) => n.type === st.schemas.blender.outputType)) {
         nodes.push({ id: st.nextId(), type: st.schemas.blender.outputType, x: 200, y: 40, props: {} });
       }
       st.loadGraph({ meta: { mode: 'blender', name: data.name || 'Imported .blend', version: 1 }, nodes, links });
-      const skipMsg = skipped.size ? ` — skipped ${[...skipped].join(', ')}` : '';
-      window.App.toast(`Imported "${data.name}" (${nodes.length} nodes)${skipMsg}`, skipped.size ? 'error' : 'ok');
+      const notes = [];
+      if (skipped.size) notes.push(`skipped ${[...skipped].join(', ')}`);
+      if (dropped) notes.push(`${dropped} unmatched socket(s)`);
+      window.App.toast(`Imported "${data.name}" (${nodes.length} nodes)` + (notes.length ? ` — ${notes.join('; ')}` : ''), notes.length ? 'error' : 'ok');
       setTimeout(() => window.Canvas.fitView(), 60);
     },
 

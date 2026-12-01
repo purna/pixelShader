@@ -902,11 +902,11 @@
     "cases": {
      "Fac": {
       "kind": "expr",
-      "glsl": "spx_noise({Vector} * {Scale}, {Detail}, {Roughness})"
+      "glsl": "clamp((spx_noise({Vector} * {Scale}, {Detail}, {Roughness}) - 0.5) * 1.9 + 0.5, 0.0, 1.0)"
      },
      "Color": {
       "kind": "expr",
-      "glsl": "vec3(spx_noise({Vector} * {Scale}, {Detail}, {Roughness}))"
+      "glsl": "vec3(clamp((spx_noise({Vector} * {Scale}, {Detail}, {Roughness}) - 0.5) * 1.9 + 0.5, 0.0, 1.0))"
      }
     }
    }

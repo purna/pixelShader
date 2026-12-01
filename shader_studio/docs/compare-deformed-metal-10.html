@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Deformed Metal 10 — Blender import vs reference render</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; padding: 0; background: var(--background, #0d0e11); color: var(--foreground, #e6e7eb); font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif); }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 24px 20px 40px; }
+  h1 { font-size: 19px; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted-foreground, #8b8e98); font-size: 12.5px; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { background: var(--card, #14161b); border: 1px solid var(--border, #26282f); border-radius: var(--radius, 10px); padding: 14px; }
+  .card img { width: 100%; display: block; border-radius: 8px; background: repeating-conic-gradient(#1a1c22 0% 25%, #23252c 0% 50%) 50% / 14px 14px; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-bright, #818cf8); margin-bottom: 8px; }
+  .card h2 { font-size: 14px; font-weight: 650; margin: 0 0 4px; }
+  .card p { font-size: 12px; color: var(--muted-foreground, #8b8e98); line-height: 1.55; margin: 0; }
+  ul { font-size: 12px; color: var(--muted-foreground, #8b8e98); line-height: 1.7; margin: 14px 0 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Deformed Metal 10 ("Dreamy Glow Metal") — imported .blend graph vs reference</h1>
+  <p class="sub">Right: Shader Studio's Live Preview rendering the <b>actual node graph parsed from deformed-metal-10.blend</b> (Texture Coordinate → Noise → Color Ramp → Principled, plus a second ramp driving a Bump → Normal). Left: the Material Library's Cycles reference.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Cycles reference</span>
+      <img src="/Users/nigelmorris/Documents/GitHub/blender_to_unity_shader_converter/blender_to_unity/shader_studio/data/material-library/deformed-metal-10.webp" alt="Reference render">
+      <h2>Blender reference</h2>
+      <p>Path-traced: fBM noise at object scale, marbled contrast, studio HDRI.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Imported graph — Live Preview</span>
+      <img src="/Users/nigelmorris/Documents/GitHub/blender_to_unity_shader_converter/blender_to_unity/shader_studio/docs/our-render-deformed-metal-10.jpg" alt="Our render of the imported graph">
+      <h2>Imported, not approximated</h2>
+      <p>Exact structure: Noise Scale 1.58 / Detail 2 / fBM → ramp (#fbd235 → #cd7f32) → Base Color; Metallic 0.77, Roughness 0.25; ramp 2 → Bump Strength 1 → Normal.</p>
+    </div>
+  </div>
+  <ul>
+    <li><b>Matches:</b> node structure, wire-for-wire; ramp colors and positions; Metallic / Roughness / noise Scale·Detail; bump height chain.</li>
+    <li><b>Remaining gaps (engine, not graph):</b> softer noise distribution than Cycles' perlin; two-light Lambert+glossy instead of path-traced HDRI.</li>
+  </ul>
+</div>
+</body>
+</html>
