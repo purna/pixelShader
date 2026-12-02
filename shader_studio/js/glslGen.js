@@ -573,18 +573,19 @@ void main() {
           const chosen = node.props[name] !== undefined ? node.props[name] : wid.default;
           return fmtNum(Math.max(0, (wid.options || []).indexOf(chosen)));
         }
+        // enum props (schema.props, not widgets) also emit their option index
+        const p = (schema.props || {})[name];
+        if (p && p.type === 'enum') {
+          return fmtNum(Math.max(0, (p.options || []).indexOf(node.props[name] ?? p.default)));
+        }
         if (node.props[name] !== undefined) {
           return this.literal(node.props[name], wid ? wid.kind : 'number');
         }
         if (wid && wid.kind !== undefined && wid.default !== undefined) {
           return this.literal(wid.default, wid.kind);
         }
-        // property value? enum props emit their option index
-        const p = (schema.props || {})[name];
+        // property value?
         if (p) {
-          if (p.type === 'enum') {
-            return fmtNum(Math.max(0, p.options.indexOf(node.props[name] ?? p.default)));
-          }
           const v = node.props[name];
           return typeof v === 'number' ? fmtNum(v) : fmtNum(parseFloat(v) || 0);
         }
