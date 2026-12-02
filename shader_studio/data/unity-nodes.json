@@ -1342,16 +1342,16 @@
    "description": "Square root of In",
    "sockets": {
     "in": [
-     [
-      "In",
-      "dynamic"
-     ]
+     {
+      "name": "In",
+      "type": "dynamic"
+     }
     ],
     "out": [
-     [
-      "Out",
-      "dynamic"
-     ]
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
     ]
    },
    "emit": {
@@ -1365,16 +1365,16 @@
    "description": "Smallest integer >= In",
    "sockets": {
     "in": [
-     [
-      "In",
-      "dynamic"
-     ]
+     {
+      "name": "In",
+      "type": "dynamic"
+     }
     ],
     "out": [
-     [
-      "Out",
-      "dynamic"
-     ]
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
     ]
    },
    "emit": {
@@ -1388,16 +1388,16 @@
    "description": "Sine of In (radians)",
    "sockets": {
     "in": [
-     [
-      "In",
-      "dynamic"
-     ]
+     {
+      "name": "In",
+      "type": "dynamic"
+     }
     ],
     "out": [
-     [
-      "Out",
-      "dynamic"
-     ]
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
     ]
    },
    "emit": {
@@ -1411,16 +1411,16 @@
    "description": "Cosine of In (radians)",
    "sockets": {
     "in": [
-     [
-      "In",
-      "dynamic"
-     ]
+     {
+      "name": "In",
+      "type": "dynamic"
+     }
     ],
     "out": [
-     [
-      "Out",
-      "dynamic"
-     ]
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
     ]
    },
    "emit": {
@@ -1452,16 +1452,16 @@
    "description": "Arcsine of In",
    "sockets": {
     "in": [
-     [
-      "In",
-      "dynamic"
-     ]
+     {
+      "name": "In",
+      "type": "dynamic"
+     }
     ],
     "out": [
-     [
-      "Out",
-      "dynamic"
-     ]
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
     ]
    },
    "emit": {
@@ -1475,16 +1475,16 @@
    "description": "Arccosine of In",
    "sockets": {
     "in": [
-     [
-      "In",
-      "dynamic"
-     ]
+     {
+      "name": "In",
+      "type": "dynamic"
+     }
     ],
     "out": [
-     [
-      "Out",
-      "dynamic"
-     ]
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
     ]
    },
    "emit": {
@@ -1498,16 +1498,16 @@
    "description": "Arctangent of In",
    "sockets": {
     "in": [
-     [
-      "In",
-      "dynamic"
-     ]
+     {
+      "name": "In",
+      "type": "dynamic"
+     }
     ],
     "out": [
-     [
-      "Out",
-      "dynamic"
-     ]
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
     ]
    },
    "emit": {
@@ -1521,20 +1521,20 @@
    "description": "Smaller of A and B",
    "sockets": {
     "in": [
-     [
-      "A",
-      "dynamic"
-     ],
-     [
-      "B",
-      "dynamic"
-     ]
+     {
+      "name": "A",
+      "type": "dynamic"
+     },
+     {
+      "name": "B",
+      "type": "dynamic"
+     }
     ],
     "out": [
-     [
-      "Out",
-      "dynamic"
-     ]
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
     ]
    },
    "emit": {
@@ -1548,20 +1548,20 @@
    "description": "Larger of A and B",
    "sockets": {
     "in": [
-     [
-      "A",
-      "dynamic"
-     ],
-     [
-      "B",
-      "dynamic"
-     ]
+     {
+      "name": "A",
+      "type": "dynamic"
+     },
+     {
+      "name": "B",
+      "type": "dynamic"
+     }
     ],
     "out": [
-     [
-      "Out",
-      "dynamic"
-     ]
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
     ]
    },
    "emit": {
@@ -1575,20 +1575,20 @@
    "description": "A modulo B",
    "sockets": {
     "in": [
-     [
-      "A",
-      "dynamic"
-     ],
-     [
-      "B",
-      "dynamic"
-     ]
+     {
+      "name": "A",
+      "type": "dynamic"
+     },
+     {
+      "name": "B",
+      "type": "dynamic"
+     }
     ],
     "out": [
-     [
-      "Out",
-      "dynamic"
-     ]
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
     ]
    },
    "emit": {

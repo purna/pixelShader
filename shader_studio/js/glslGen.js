@@ -536,6 +536,16 @@ void main() {
 
         const rule = this.pickRule(schema, node, portName);
         const result = this.evalRule(node, schema, rule, outSocket);
+        /* a node whose emit is scalar but whose socket is vector-typed
+           (VectorMath LENGTH/DISTANCE/DOT_PRODUCT, Split, etc.) must report
+           the socket's type so downstream coercions don't mislabel it */
+        const outSocketType = this.glTypeOf(outSocket.type, node, schema);
+        if (outSocketType !== 'float' && result.type === 'float') {
+          result.type = outSocketType;
+          result.code = outSocketType === 'vec3' ? `vec3(${result.code})`
+            : outSocketType === 'vec2' ? `vec2(${result.code})`
+            : `vec4(${result.code})`;
+        }
         codeLines.push({
           id: node.id,
           title: node.props.__title || schema.title,
