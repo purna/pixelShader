@@ -34,3 +34,4 @@ Assets/External/
 # Build outputs
 build/
 dist/
+.DS_Store
