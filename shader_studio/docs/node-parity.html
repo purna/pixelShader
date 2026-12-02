@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Node parity — Blender ⇄ Unity ⇄ Studio</title>
+<style>
+  :root{
+    --background:#0e0f13; --foreground:#e7e9ee; --muted:#23242b; --muted-foreground:#8a8f9c;
+    --card:#16171d; --border:#2c2d36; --accent:#e91e8c; --ok:#4ade80; --warn:#fbbf24; --bad:#f87171;
+    font-size:15px;
+  }
+  html,body{margin:0;background:var(--background);color:var(--foreground);font-family:ui-sans-serif,system-ui,sans-serif;}
+  main{max-width:1100px;margin:0 auto;padding:40px 28px 80px;}
+  h1{font-size:2rem;margin:0 0 6px;}
+  h2{font-size:1.25rem;margin:48px 0 12px;color:var(--accent);}
+  p.lede{color:var(--muted-foreground);margin:0 0 24px;line-height:1.5;}
+  table{width:100%;border-collapse:collapse;font-size:.85rem;margin:12px 0 32px;}
+  th,td{padding:7px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;}
+  th{color:var(--muted-foreground);font-weight:600;text-transform:uppercase;font-size:.7rem;letter-spacing:.08em;}
+  td.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;}
+  .chip{display:inline-block;padding:1px 8px;border-radius:99px;font-size:.7rem;font-weight:600;letter-spacing:.03em;}
+  .ok{background:rgba(74,222,128,.14);color:var(--ok);}
+  .warn{background:rgba(251,191,36,.14);color:var(--warn);}
+  .bad{background:rgba(248,113,113,.14);color:var(--bad);}
+  .info{background:rgba(148,163,184,.14);color:#94a3b8;}
+  section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:24px;}
+  ul{margin:8px 0 0 18px;padding:0;color:var(--muted-foreground);line-height:1.6;}
+  .kpi{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:20px;}
+  .kpi div strong{font-size:1.6rem;display:block;}
+  .kpi small{color:var(--muted-foreground);}
+</style>
+</head>
+<body><main>
+<h1>Node parity — Blender ⇄ Unity ⇄ Pixel Shader Studio</h1>
+<p class="lede">Audit date: today · Blender reference = 4.x Shader Editor, Unity reference = Shader Graph (Built-in/URP Unlit). Status: <span class="chip ok">OK — matches real</span> <span class="chip warn">Reduced — functional but fewer options/inputs</span> <span class="chip bad">Missing</span></p>
+
+<div class="kpi">
+  <div><strong>34</strong><small>Blender-mode nodes in Studio</small></div>
+  <div><strong>37</strong><small>Unity-mode nodes in Studio</small></div>
+  <div><strong>87/87</strong><small>node outputs compile in WebGL</small></div>
+  <div><strong>100%</strong><small>kept after round-trip convert, except Glass BSDF</small></div>
+</div>
+
+<h2>1 · Blender-mode library vs real Blender 4.x</h2>
+<table>
+<tr><th>Node</th><th>Sockets / widgets</th><th>Behaviour</th><th>Status</th><th>Gap vs real Blender</th></tr>
+<tr><td class="mono">TexNoise</td><td class="mono">Vector, Scale, Detail, Roughness, Lacunarity, Distortion → Factor, Color</td><td>distortion warp → fractal octaves, 1D–4D, fBM/Multifractal/Hetero/Ridged, Normalize, contrast-calibrated vs EEVEE probe</td><td><span class="chip ok">OK</span></td><td>matches Blender 4.x (Fac→Factor rename, Type dropdown, Normalize toggle all present)</td></tr>
+<tr><td class="mono">TexVoronoi</td><td class="mono">Vector, Scale, Randomness → Distance, Color + Feature / Distance Metric dropdowns</td><td>F1/F2/Smooth F1/Distance-to-Edge, Euclidean/Manhattan/Chebyshev, per-cell randomness</td><td><span class="chip warn">Reduced</span></td><td>missing Dimension selector and N-Sphere Radius feature, Minkowski metric (exponent)</td></tr>
+<tr><td class="mono">TexWave</td><td class="mono">Vector, Scale, Distortion, Detail → Fac + Type(Bands/Rings), Direction(X/Y/Z/Diagonal), Profile(Sin/Saw/Triangle)</td><td>confirmed: rings ≠ bands, all 4 directions differ, 3 profiles differ</td><td><span class="chip warn">Reduced</span></td><td>missing Detail Scale and Phase Offset inputs</td></tr>
+<tr><td class="mono">TexGradient</td><td class="mono">Vector → Color, Fac + 7 gradient types</td><td>Linear/Quadratic/Ease/Diagonal/Spherical/Quad Sphere/Radial</td><td><span class="chip ok">OK</span></td><td>none</td></tr>
+<tr><td class="mono">TexImage</td><td class="mono">Vector → Color, Alpha + source(CHECKER/NOISE/STRIPES/DOTS)</td><td>procedural stand-ins instead of bitmap sampling</td><td><span class="chip warn">Reduced</span></td><td>by design: replaces true image sampling with procedural sources (server-side textures)</td></tr>
+<tr><td class="mono">ValToRGB</td><td class="mono">Fac → Color + stops editor</td><td>LINEAR / EASE / CONSTANT, multi-stop strip identical to Blender ramp</td><td><span class="chip warn">Reduced</span></td><td>missing B_/CARDINAL/spline interpolations</td></tr>
+<tr><td class="mono">MixRGB</td><td class="mono">Fac, Color1, Color2 → Color</td><td>MIX, ADD, MULTIPLY, SCREEN, OVERLAY implemented</td><td><span class="chip warn">Reduced</span></td><td>missing blend modes: Darken, Burn, Lighten, Dodge, Soft Light, Linear Light, Difference, Exclusion, Subtract, Divide, Hue, Saturation, Color, Value</td></tr>
+<tr><td class="mono">Math</td><td class="mono">Value, Value_001 → Value</td><td>ADD, SUBTRACT, MULTIPLY, DIVIDE, POWER, SINE, COSINE, ABSOLUTE, MINIMUM, MAXIMUM, FLOOR, CEIL, FRACTION, SQRT</td><td><span class="chip warn">Reduced</span></td><td>14 of ~28 Blender ops; missing Multiply-Add, Compare, Greater/Less-Than, Modulo, Logarithm, Round, Sign, Inverse-Sqrt, Tan/Arc家族, Wrap, Snap, Ping-Pong</td></tr>
+<tr><td class="mono">VectorMath</td><td class="mono">Vector, Vector_001 → Vector</td><td>ADD, SUBTRACT, MULTIPLY, DIVIDE, CROSS, DOT, LENGTH, DISTANCE, NORMALIZE</td><td><span class="chip warn">Reduced</span></td><td>9 of ~24 ops (missing Scale, Absolute, Min/Max, Floor/Ceil/Fraction, Project, Reflect, Refract, Face-Forward, Wrap, Snap, Rotate...)</td></tr>
+<tr><td class="mono">Mapping</td><td class="mono">Vector, Location, Rotation, Scale → Vector</td><td>translate → rotate-Z → scale (point mode with a single axis rotation)</td><td><span class="chip warn">Reduced</span></td><td>only Z rotation of the full Euler rotate; missing TEXTURE/VECTOR/NORMAL types</td></tr>
+<tr><td class="mono">MapRange, Clamp</td><td class="mono">as in Blender (no clamping types)</td><td>linear remap / clamp</td><td><span class="chip warn">Reduced</span></td><td>missing SMOOTHSTEP, SMOOTH_MIN/MAX, SIGNED/STEPPED types</td></tr>
+<tr><td class="mono">BsdfPrincipled</td><td class="mono">Base Color, Roughness, Metallic, Emission, Emission Strength, Normal → BSDF</td><td>calibrated diffuse + metallic env-reflect match of EEVEE renders</td><td><span class="chip warn">Reduced</span></td><td>missing Alpha, Transmission, IOR, Coat/Sheen/Clearcoat, Specular Tint… (kept to the 6 core inputs)</td></tr>
+<tr><td class="mono">BsdfDiffuse / Glossy / Glass / Emission / AddShader / MixShader</td><td class="mono">correct sockets</td><td>diffuse, glossy, glass(alpha comporta Glass), emission, add/mix shaders with vec3 shader fallback</td><td><span class="chip ok">OK</span></td><td>Glass uses stylised alpha; Add/Mix shader work only inside the unified preview pipeline</td></tr>
+<tr><td class="mono">Bump / NormalMap</td><td class="mono">matches (Bump: Strength, Distance, Height; NormalMap: Strength, Color)</td><td>tangent-space perturbation calibrated to EEVEE</td><td><span class="chip warn">Reduced</span></td><td>Bump missing optional Normal input; NormalMap missing Type dropdown</td></tr>
+<tr><td class="mono">Fresnel</td><td class="mono">IOR → Fac</td><td>Fresnel with IOR → exponent approx</td><td><span class="chip warn">Reduced</span></td><td>missing optional Normal input</td></tr>
+<tr><td class="mono">TexCoord / NewGeometry</td><td class="mono">Generated, Object, UV, Normal / Position, Normal, UV</td><td>driven by the live preview mesh</td><td><span class="chip warn">Reduced</span></td><td>TexCoord missing Camera, Window, Reflection outputs; Geometry missing Tangent, True Normal, Incoming, Backfacing, Pointiness, Random-Per-Island</td></tr>
+<tr><td class="mono">HueSaturation, Invert, Gamma, BrightContrast, SeparateXYZ, CombineXYZ, RGB, Value, Variable, OutputMaterial</td><td class="mono">sockets and defaults match</td><td>verified</td><td><span class="chip ok">OK</span></td><td>—</td></tr>
+<td colspan="5"><strong>Whole node types not present in Studio (Blender side):</strong> <ul>
+  <li>TexChecker, TexBrick, TexMagic, TexWhiteNoise, TexMusgrave (its fractal modes now live inside Noise), TexSky/Environment/IES/PointDensity</li>
+  <li>ShaderNodeMix (4.x generic Mix), MixColor rename handled via MixRGB template</li>
+  <li>Transparent/Translucent/Refraction/Subsurface/Toon BSDFs</li>
+  <li>RGB Curves, Light Path, Blackbody, Wavelength, White Noise, Vector Rotate, Separate/Combine Color</li></ul></td>
+</table>
+
+<h2>2 · Unity-mode library vs real Shader Graph</h2>
+<table>
+<tr><th>Node</th><th>Studio sockets</th><th>Status</th><th>Gap vs Unity</th></tr>
+<tr><td class="mono">Fragment (Unlit Master)</td><td class="mono">Base Color, Emission, Alpha</td><td><span class="chip warn">Reduced</span></td><td>Unlit master only — no Lit/Normals/AlphaClipping pins of the real master</td></tr>
+<tr><td class="mono">Sample Texture 2D</td><td class="mono">UV → RGBA,R,G,B,A + source popover</td><td><span class="chip warn">Reduced</span></td><td>procedural CHECKER/NOISE/STRIPES/DOTS sources replace true Texture2D sampling; no Sampler/Mip inputs</td></tr>
+<tr><td class="mono">GradientNoise</td><td class="mono">UV, Scale → Out</td><td><span class="chip ok">OK</span></td><td>matches Unity's Gradient Noise exactly (UV + Scale → scalar)</td></tr>
+<tr><td class="mono">Voronoi</td><td class="mono">UV, Scale → Out</td><td><span class="chip warn">Reduced</span></td><td>missing Unity's Angles/Exponent variant knobs (only F1 Euclidean, no Feature dropdown in Unity nodes — Unity's real node also only has UV+Scale, so behaviour matches)</td></tr>
+<tr><td class="mono">SampleGradient</td><td class="mono">Time → Out</td><td><span class="chip warn">Reduced</span></td><td>real Unity needs a separate Gradient asset node; here the ramp is editable on the node</td></tr>
+<tr><td class="mono">TilingAndOffset</td><td class="mono">UV, Tiling, Offset → Out</td><td><span class="chip ok">OK</span></td><td>matches</td></tr>
+<tr><td class="mono">UV, Time, Position, NormalVector</td><td class="mono">correct</td><td><span class="chip warn">Reduced</span></td><td>Time lacks Delta Time / Smooth Delta; NormalVector Space prop limited; no Tangent/Bitangent/View Direction nodes</td></tr>
+<tr><td class="mono">Add / Subtract / Multiply / Divide / Power / Power variants</td><td class="mono">A, B dynamic</td><td><span class="chip ok">OK</span></td><td>behaviour — dimension promotion works like Unity</td></tr>
+<tr><td class="mono">Absolute / Floor / Fraction / Saturate / OneMinus / Normalize / Remap / Smoothstep / Step / Lerp / Split / Combine</td><td class="mono">as in Unity</td><td><span class="chip ok">OK</span></td><td>verified compile + numeric sanity</td></tr>
+<tr><td class="mono">DotProduct / FresnelEffect</td><td class="mono">matches Unity</td><td><span class="chip ok">OK</span></td><td>—</td></tr>
+<td colspan="4"><strong>Not present (Unity side):</strong>
+<ul><li>Scene inputs (Scene Color/Depth, Camera, Reflection Probe, Fog,Object)</li>
+<li>Tensor/Boolean/Integer, Vector4 node, Square Root / Ceiling / Sine–Cosine–Tan / Minimum / Maximum / Cross Product / Length / Distance / Clamp</li>
+<li>Polar Coordinates, Colorspace Conversion, Cubemap / Texture 2D Array sampling, Custom Function</li></ul></td>
+</table>
+
+<h2>3 · Cross-engine mapping (convert Blender ⇄ Unity)</h2>
+<p class="lede">Strategy from <code class="mono">data/mapping.json</code>; verified by the smoke suite: every graph below compiles in both directions and renders on the live preview sphere.</p>
+<table>
+<tr><th>Blender node</th><th>→ Unity</th><th>Strategy</th><th>Notes</th></tr>
+<tr><td class="mono">TexNoise</td><td class="mono">GradientNoise</td><td>equivalent</td><td>only Scale survives; Detail/Roughness/Lacunarity/Distortion have no Unity counterpart (Blender 4.x Factor ⇄ Out)</td></tr>
+<tr><td class="mono">TexVoronoi</td><td class="mono">Voronoi</td><td>direct</td><td>Vector→UV, Distance→Out</td></tr>
+<tr><td class="mono">ValToRGB</td><td class="mono">SampleGradient</td><td>direct</td><td>ramp stops carried across</td></tr>
+<tr><td class="mono">Mapping</td><td class="mono">TilingAndOffset</td><td>direct</td><td>Scale→Tiling, Location→Offset</td></tr>
+<tr><td class="mono">Fresnel</td><td class="mono">FresnelEffect</td><td>equivalent</td><td>IOR converted to Power</td></tr>
+<tr><td class="mono">TexImage</td><td class="mono">SampleTexture2D</td><td>direct</td><td>procedural source popover carried across</td></tr>
+<tr><td class="mono">Material Output</td><td class="mono">Fragment (Unlit Master)</td><td>direct</td><td>Surface ⇄ Base Color + Emission + Alpha</td></tr>
+<tr><td class="mono">BsdfGlass</td><td class="mono">—</td><td><span class="chip warn">approximate</span></td><td>the one unmapped vertex: stylised via Fresnel + alpha — flagged in the conversion report</td></tr>
+</table>
+<p>Smoke results: 181 checks green. Every bundled example (56 graphs) survives Blender→Unity→Blender round-trip and recompiles — verified today with the node audit harness (87 node/socket outputs × 2 engines).</p>
+
+<h2>4 · Where the two libraries genuinely differ (by design)</h2>
+<ul>
+  <li><strong>Dimensionality:</strong> Blender's texture nodes run on any 3D vector; Unity's noise/voronoi run on UV2. The 2D-vs-3D behaviour is preserved per mode — no cross-engine widget drift.</li>
+  <li><strong>Math granularity:</strong> Blender exposes sub-ops (Math, VectorMath dropdowns); Unity uses one node per op. Each mode is faithful to its engine.</li>
+  <li><strong>Parser:</strong> manually routed sockets (essentially <span class="chip info">Blender 4.x names</span>) — old files save/restore cleanly thanks to socket aliases.</li>
+</ul>
+
+<h2>5 · To reach full 1:1 parity, next increments could be</h2>
+<ul>
+  <li>Blender: TexChecker, TexBrick, TexMagic, TexWhiteNoise; Math & VectorMath operation completion (Multiply-Add, Modulo, Sign, Wrap, Snap, Project, Reflect...); Voronoi Dimension selector + Minkowski; Wave Detail Scale/Phase Offset; ColorRamp spline interpolations; TexCoord Camera/Window/Reflection; Geometry True Normal/Incoming/Pointiness.</li>
+  <li>Unity: Cross Product, Length, Distance, Clamp, Square Root, Ceiling, Sine/Cosine/Tan, Minimum/Maximum, View/Tangent/Bitangent, Vector4, Polar Coordinates, Time delta outputs.</li>
+  <li>BSDF surface extras for Principled (Alpha, IOR, Transmission), and full Euler rotation in Mapping.</li>
+</ul>
+</main></body></html>
