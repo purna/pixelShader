@@ -66,6 +66,11 @@
 
 .socket-row.out { flex-direction: row-reverse; text-align: right; }
 
+/* inline Blender-style ramp strip on the node */
+.socket-row.ramp-row { padding: 3px 10px; }
+.socket-row.ramp-row .ramp-strip { flex: 1 1 auto; min-width: 0; }
+.socket-row.ramp-row .ramp-canvas { height: 16px; }
+
 .socket-row .s-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .socket-row.out .s-name { text-align: right; }
 

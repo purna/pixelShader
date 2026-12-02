@@ -332,10 +332,39 @@
 .var-grip:hover { color: var(--accent-bright); }
 .var-grip:active { cursor: grabbing; }
 
-/* color ramp stop editor (inspector) */
-.ramp-stops { display: flex; flex-direction: column; gap: 4px; }
-.ramp-stop-row { display: flex; align-items: center; gap: 5px; }
-.ramp-stop-row input[type="color"] { width: 30px; height: 22px; padding: 1px; border: 1px solid var(--line); border-radius: 5px; background: rgba(13,14,17,.8); }
-.ramp-stop-row input[type="number"] { flex: 1 1 auto; width: 0; font: 10.5px ui-monospace, Menlo, monospace; padding: 3px 5px; border: 1px solid var(--line); border-radius: 5px; background: rgba(13,14,17,.8); color: var(--text); }
-.ramp-stop-del { background: transparent; border: 1px solid var(--line); color: var(--text-faint); border-radius: 5px; width: 18px; height: 18px; line-height: 1; cursor: pointer; font-size: 11px; }
-.ramp-stop-del:hover { color: var(--err); border-color: var(--err); }
+/* Blender-style color ramp editor (inspector + node strip) */
+.ramp-toolbar { display: flex; gap: 4px; align-items: center; margin-bottom: 6px; }
+.ramp-toolbar button {
+  background: transparent; border: 1px solid var(--line); color: var(--text-dim);
+  border-radius: 5px; width: 22px; height: 20px; line-height: 1; cursor: pointer; font-size: 12px;
+}
+.ramp-toolbar button:hover { color: var(--text); border-color: var(--line-strong); }
+.ramp-toolbar select {
+  flex: 1 1 auto; min-width: 0; font: 10.5px var(--font-ui, sans-serif); padding: 2px 4px;
+  border: 1px solid var(--line); border-radius: 5px; background: rgba(13,14,17,.8); color: var(--text);
+}
+.ramp-strip-holder { padding: 1px 0; }
+.ramp-strip { position: relative; display: inline-block; width: 100%; vertical-align: middle; }
+.ramp-strip.editable .ramp-canvas { cursor: copy; }
+.ramp-canvas {
+  display: block; width: 100%; height: 18px; border-radius: 4px;
+  border: 1px solid var(--line-strong); box-sizing: border-box;
+}
+.ramp-handles { position: absolute; inset: 0; pointer-events: none; }
+.ramp-handle {
+  position: absolute; top: 50%; width: 11px; height: 13px; margin: -6.5px 0 0 -5.5px;
+  border-radius: 3px; border: 1.5px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.65);
+  pointer-events: auto; cursor: ew-resize; box-sizing: border-box;
+}
+.ramp-handle.sel { border-color: #ffd75e; box-shadow: 0 0 0 2px rgba(255,215,94,.4), 0 1px 3px rgba(0,0,0,.65); }
+.ramp-handle.del { border-color: var(--err); opacity: .55; }
+.ramp-sel-row { display: flex; gap: 5px; align-items: center; margin-top: 6px; }
+.ramp-idx {
+  font: 10.5px ui-monospace, Menlo, monospace; color: var(--text-faint);
+  min-width: 30px; text-align: center; flex: 0 0 auto;
+}
+.ramp-sel-row input[type="number"] {
+  flex: 1 1 auto; width: 0; font: 10.5px ui-monospace, Menlo, monospace; padding: 3px 5px;
+  border: 1px solid var(--line); border-radius: 5px; background: rgba(13,14,17,.8); color: var(--text);
+}
+.ramp-sel-row input[type="color"] { width: 60px; height: 22px; padding: 1px; border: 1px solid var(--line); border-radius: 5px; background: rgba(13,14,17,.8); flex: 1 1 60px; }

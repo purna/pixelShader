@@ -4,6 +4,7 @@
 
   const Inspector = {
     el: null,
+    rampSel: null, /* selected ramp stop: { nodeId, idx } — idx in sorted order */
 
     init(el) { this.el = el; },
 
@@ -129,58 +130,102 @@
       this.el.querySelector('#insp-del').onclick = () => window.NodeEvents.deleteSelection();
     },
 
+    /* Blender-like Color Ramp editor: toolbar, gradient strip with draggable
+       stops, selected-stop Pos + color fields */
     rampStopsGroup(node) {
       const st = window.State;
+      window.Factory.ensureStops(node);
       const group = document.createElement('div');
       group.className = 'insp-group';
-      group.innerHTML = '<h4>Ramp stops</h4>';
-      const commit = () => {
-        st.setProp(node.id, 'stops', node.props.stops);
-        /* keep the two-widget fallback in sync for inline nodes / export */
-        const s = node.props.stops;
-        st.setProp(node.id, 'Color1', toHex(s[0].color));
-        st.setProp(node.id, 'Color2', toHex(s[s.length - 1].color));
-        window.Factory.refreshWidgets(node.id);
+      group.innerHTML = '<h4>Color Ramp</h4>';
+
+      const selIdx = () => {
+        if (!this.rampSel || this.rampSel.nodeId !== node.id) this.rampSel = { nodeId: node.id, idx: 0 };
+        const n = node.props.stops.length;
+        if (this.rampSel.idx >= n) this.rampSel.idx = n - 1;
+        return this.rampSel.idx;
       };
-      const row = document.createElement('div');
-      row.className = 'ramp-stops';
-      node.props.stops.forEach((stop, i) => {
-        const r = document.createElement('div');
-        r.className = 'ramp-stop-row';
-        const color = document.createElement('input');
-        color.type = 'color'; color.value = toHex(stop.color);
-        color.addEventListener('input', () => {
-          node.props.stops[i].color = hexToRgb(color.value); commit();
-        });
-        const pos = document.createElement('input');
-        pos.type = 'number'; pos.min = 0; pos.max = 1; pos.step = 0.01;
-        pos.value = stop.pos;
-        pos.title = 'Position';
-        pos.addEventListener('change', () => {
-          node.props.stops[i].pos = Math.min(1, Math.max(0, parseFloat(pos.value) || 0));
-          node.props.stops.sort((a, b) => a.pos - b.pos);
-          commit(); this.render();
-        });
-        const del = document.createElement('button');
-        del.className = 'ramp-stop-del'; del.textContent = '×'; del.title = 'Remove stop';
-        del.addEventListener('click', () => {
-          if (node.props.stops.length <= 2) return;
-          node.props.stops.splice(i, 1); commit(); this.render();
-        });
-        r.appendChild(color); r.appendChild(pos); r.appendChild(del);
-        row.appendChild(r);
-      });
+
+      /* toolbar: add / remove / interpolation — Blender layout */
+      const toolbar = document.createElement('div');
+      toolbar.className = 'ramp-toolbar';
       const add = document.createElement('button');
-      add.className = 'btn btn-ghost'; add.textContent = '+ Stop';
-      add.addEventListener('click', () => {
-        const s = node.props.stops;
-        const last = s[s.length - 1];
-        s.push({ pos: Math.min(1, last.pos + 0.25), color: [0.5, 0.5, 0.5] });
-        s.sort((a, b) => a.pos - b.pos);
-        commit(); this.render();
+      add.type = 'button'; add.textContent = '+'; add.title = 'Add stop';
+      const del = document.createElement('button');
+      del.type = 'button'; del.textContent = '−'; del.title = 'Remove selected stop';
+      const interp = document.createElement('select');
+      ['LINEAR', 'EASE', 'CONSTANT'].forEach((o) => {
+        const op = document.createElement('option');
+        op.value = o; op.textContent = o.charAt(0) + o.slice(1).toLowerCase();
+        if ((node.props.interpolation || 'LINEAR') === o) op.selected = true;
+        interp.appendChild(op);
       });
+      add.addEventListener('click', () => {
+        const i = selIdx();
+        const sorted = node.props.stops.slice().sort((a, b) => a.pos - b.pos);
+        const cur = sorted[i], next = sorted[i + 1];
+        const pos = next ? (cur.pos + next.pos) / 2 : Math.min(1, cur.pos + 0.25);
+        const color = window.Factory.rampColorAt(node.props.stops, node.props.interpolation || 'LINEAR', pos);
+        node.props.stops.push({ pos, color });
+        node.props.stops.sort((a, b) => a.pos - b.pos);
+        this.rampSel = { nodeId: node.id, idx: node.props.stops.findIndex((s) => s.pos === pos) };
+        window.Factory.commitStops(node);
+        window.Factory.redrawRampStrips(node.id);
+        this.render();
+      });
+      del.addEventListener('click', () => {
+        const i = selIdx();
+        if (node.props.stops.length <= 2) return;
+        const sorted = node.props.stops.slice().sort((a, b) => a.pos - b.pos);
+        node.props.stops.splice(node.props.stops.indexOf(sorted[i]), 1);
+        window.Factory.commitStops(node);
+        window.Factory.redrawRampStrips(node.id);
+        this.render();
+      });
+      interp.addEventListener('change', () => {
+        st.setProp(node.id, 'interpolation', interp.value);
+        window.Factory.redrawRampStrips(node.id);
+        this.render();
+      });
+      toolbar.appendChild(add); toolbar.appendChild(del); toolbar.appendChild(interp);
+      group.appendChild(toolbar);
+
+      /* gradient strip with draggable stops */
+      const holder = document.createElement('div');
+      holder.className = 'ramp-strip-holder';
+      holder.appendChild(window.Factory.makeRampStrip(node, { editable: true }));
+      group.appendChild(holder);
+
+      /* selected stop: index, Pos, color — like Blender's bottom fields */
+      const i = selIdx();
+      const sorted = node.props.stops.slice().sort((a, b) => a.pos - b.pos);
+      const stop = sorted[i];
+      const realIdx = node.props.stops.indexOf(stop);
+      const row = document.createElement('div');
+      row.className = 'ramp-sel-row';
+      const idx = document.createElement('span');
+      idx.className = 'ramp-idx';
+      idx.textContent = `${i + 1}/${sorted.length}`;
+      const pos = document.createElement('input');
+      pos.type = 'number'; pos.min = 0; pos.max = 1; pos.step = 0.01;
+      pos.value = Math.round(stop.pos * 1000) / 1000;
+      pos.title = 'Position';
+      pos.addEventListener('change', () => {
+        node.props.stops[realIdx].pos = Math.min(1, Math.max(0, parseFloat(pos.value) || 0));
+        node.props.stops.sort((a, b) => a.pos - b.pos);
+        window.Factory.commitStops(node);
+        window.Factory.redrawRampStrips(node.id);
+        this.render();
+      });
+      const color = document.createElement('input');
+      color.type = 'color'; color.value = toHex(stop.color);
+      color.addEventListener('input', () => {
+        node.props.stops[realIdx].color = hexToRgb(color.value);
+        window.Factory.commitStops(node);
+        window.Factory.redrawRampStrips(node.id);
+      });
+      row.appendChild(idx); row.appendChild(pos); row.appendChild(color);
       group.appendChild(row);
-      group.appendChild(add);
       return group;
     },
 
