@@ -1452,15 +1452,35 @@
       "MULTIPLY",
       "DIVIDE",
       "POWER",
-      "SINE",
-      "COSINE",
-      "ABSOLUTE",
+      "LOGARITHM",
       "MINIMUM",
       "MAXIMUM",
+      "LESS_THAN",
+      "GREATER_THAN",
+      "SIGN",
+      "COMPARE",
+      "ROUND",
       "FLOOR",
       "CEIL",
+      "TRUNC",
       "FRACTION",
-      "SQRT"
+      "MODULO",
+      "ABSOLUTE",
+      "ARCTANGENT",
+      "ARCSINE",
+      "ARCCOSINE",
+      "TANGENT",
+      "SINE",
+      "COSINE",
+      "HYPERBOLIC_SINE",
+      "HYPERBOLIC_COSINE",
+      "HYPERBOLIC_TANGENT",
+      "INVERSE_SQRT",
+      "EXPONENT",
+      "SQRT",
+      "PINGPONG",
+      "RADIANS",
+      "DEGREES"
      ],
      "default": "ADD"
     }
@@ -1485,17 +1505,40 @@
     "operation.ADD": "({Value} + {Value_001})",
     "operation.SUBTRACT": "({Value} - {Value_001})",
     "operation.MULTIPLY": "({Value} * {Value_001})",
-    "operation.DIVIDE": "({Value} / max({Value_001}, 0.0001))",
+    "operation.DIVIDE": "({Value} / max(abs({Value_001}), 0.0001) * sign({Value_001}))",
+    "operation.MULTIPLY_ADD": "(({Value} * {Value_001}) + {Value_002})",
     "operation.POWER": "pow(max({Value}, 0.0), {Value_001})",
-    "operation.SINE": "sin({Value})",
-    "operation.COSINE": "cos({Value})",
-    "operation.ABSOLUTE": "abs({Value})",
+    "operation.LOGARITHM": "(log(max({Value}, 0.0001)) / log(max(abs({Value_001}), 0.0001)))",
     "operation.MINIMUM": "min({Value}, {Value_001})",
     "operation.MAXIMUM": "max({Value}, {Value_001})",
+    "operation.LESS_THAN": "(({Value} < {Value_001}) ? 1.0 : 0.0)",
+    "operation.GREATER_THAN": "(({Value} > {Value_001}) ? 1.0 : 0.0)",
+    "operation.SIGN": "sign({Value})",
+    "operation.COMPARE": "((abs({Value} - {Value_001}) < 0.001) ? 1.0 : 0.0)",
+    "operation.ROUND": "floor({Value} + 0.5)",
     "operation.FLOOR": "floor({Value})",
     "operation.CEIL": "ceil({Value})",
+    "operation.TRUNC": "trunc({Value})",
     "operation.FRACTION": "fract({Value})",
-    "operation.SQRT": "sqrt(max({Value}, 0.0))"
+    "operation.MODULO": "spx_modwrap({Value}, max(abs({Value_001}), 0.0001) * sign({Value_001}))",
+    "operation.ABSOLUTE": "abs({Value})",
+    "operation.ARCTANGENT": "atan({Value})",
+    "operation.ARCSINE": "asin(clamp({Value}, -1.0, 1.0))",
+    "operation.ARCCOSINE": "acos(clamp({Value}, -1.0, 1.0))",
+    "operation.TANGENT": "tan({Value})",
+    "operation.SINE": "sin({Value})",
+    "operation.COSINE": "cos({Value})",
+    "operation.HYPERBOLIC_SINE": "sinh({Value})",
+    "operation.HYPERBOLIC_COSINE": "cosh({Value})",
+    "operation.HYPERBOLIC_TANGENT": "tanh({Value})",
+    "operation.INVERSE_SQRT": "inversesqrt(max({Value}, 0.0001))",
+    "operation.EXPONENT": "exp({Value})",
+    "operation.SQRT": "sqrt(max({Value}, 0.0))",
+    "operation.WRAP": "spx_modwrap({Value} - {Value_001}, max({Value_002} - {Value_001}, 0.0001)) + {Value_001}",
+    "operation.PINGPONG": "(1.0 - abs(2.0 * fract({Value} * 0.5) - 1.0))",
+    "operation.SNAP": "(floor(({Value} / max(abs({Value_001}), 0.0001)) + 0.5) * {Value_001})",
+    "operation.RADIANS": "radians({Value})",
+    "operation.DEGREES": "degrees({Value})"
    }
   },
   "ShaderNodeVectorMath": {
@@ -1531,9 +1574,24 @@
       "DIVIDE",
       "CROSS_PRODUCT",
       "DOT_PRODUCT",
-      "LENGTH",
       "DISTANCE",
-      "NORMALIZE"
+      "LENGTH",
+      "SCALE",
+      "NORMALIZE",
+      "ABSOLUTE",
+      "MINIMUM",
+      "MAXIMUM",
+      "FLOOR",
+      "CEIL",
+      "FRACTION",
+      "MODULO",
+      "SINE",
+      "COSINE",
+      "TANGENT",
+      "REFRACT",
+      "FACEFORWARD",
+      "PROJECT",
+      "REFLECT"
      ],
      "default": "ADD"
     }
@@ -1544,12 +1602,30 @@
     "operation.ADD": "(({Vector}) + ({Vector_001}))",
     "operation.SUBTRACT": "(({Vector}) - ({Vector_001}))",
     "operation.MULTIPLY": "(({Vector}) * ({Vector_001}))",
-    "operation.DIVIDE": "(({Vector}) / max({Vector_001}, vec3(0.0001)))",
+    "operation.DIVIDE": "(({Vector}) / max(abs({Vector_001}), vec3(0.0001)) * sign({Vector_001}))",
+    "operation.MULTIPLY_ADD": "(({Vector} * {Vector_001}) + {Vector_002})",
     "operation.CROSS_PRODUCT": "cross(({Vector}), ({Vector_001}))",
     "operation.DOT_PRODUCT": "dot(({Vector}), ({Vector_001}))",
-    "operation.LENGTH": "length({Vector})",
     "operation.DISTANCE": "distance(({Vector}), ({Vector_001}))",
-    "operation.NORMALIZE": "normalize({Vector})"
+    "operation.LENGTH": "length({Vector})",
+    "operation.SCALE": "({Vector} * {Scale})",
+    "operation.NORMALIZE": "normalize({Vector})",
+    "operation.ABSOLUTE": "abs({Vector})",
+    "operation.MINIMUM": "min(({Vector}), ({Vector_001}))",
+    "operation.MAXIMUM": "max(({Vector}), ({Vector_001}))",
+    "operation.FLOOR": "floor({Vector})",
+    "operation.CEIL": "ceil({Vector})",
+    "operation.FRACTION": "fract({Vector})",
+    "operation.MODULO": "(mod(({Vector}), max(abs({Vector_001}), vec3(0.0001)) * sign({Vector_001})))",
+    "operation.WRAP": "(mod(({Vector} - {Vector_001}), max({Vector_002} - {Vector_001}, vec3(0.0001))) + {Vector_001})",
+    "operation.SNAP": "(floor((({Vector}) / max(abs({Vector_001}), vec3(0.0001))) + 0.5) * {Vector_001})",
+    "operation.SINE": "sin({Vector})",
+    "operation.COSINE": "cos({Vector})",
+    "operation.TANGENT": "tan({Vector})",
+    "operation.REFRACT": "refract(({Vector}), ({Vector_001}), {Scale})",
+    "operation.FACEFORWARD": "spx_faceforward(({Vector}), ({Vector_001}))",
+    "operation.PROJECT": "spx_project(({Vector}), ({Vector_001}))",
+    "operation.REFLECT": "spx_reflectv(({Vector}), ({Vector_001}))"
    }
   },
   "ShaderNodeMapRange": {
@@ -1837,6 +1913,335 @@
    "emit": {
     "kind": "expr",
     "glsl": "spx_glass(normalize(vNormalW), {Color}, {Roughness}, {IOR})"
+   }
+  },
+  "ShaderNodeTexChecker": {
+   "title": "Checker Texture",
+   "category": "texture",
+   "description": "Alternating two-color checker pattern, with scale",
+   "sockets": {
+    "in": [
+     {
+      "name": "Vector",
+      "type": "vector"
+     },
+     {
+      "name": "Color1",
+      "type": "color"
+     },
+     {
+      "name": "Color2",
+      "type": "color"
+     },
+     {
+      "name": "Scale",
+      "type": "float"
+     }
+    ],
+    "out": [
+     {
+      "name": "Fac",
+      "type": "float"
+     },
+     {
+      "name": "Color",
+      "type": "color"
+     }
+    ]
+   },
+   "widgets": {
+    "Vector": {
+     "kind": "vector3",
+     "default": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Color1": {
+     "kind": "color",
+     "default": "#8b8b8b"
+    },
+    "Color2": {
+     "kind": "color",
+     "default": "#cccccc"
+    },
+    "Scale": {
+     "kind": "slider",
+     "min": 0.1,
+     "max": 24,
+     "default": 5.0
+    }
+   },
+   "emit": {
+    "kind": "switch",
+    "by": "socket",
+    "cases": {
+     "Fac": {
+      "kind": "expr",
+      "glsl": "spx_checkerfac({Vector}, {Scale}, vec2(0.0))"
+     },
+     "Color": {
+      "kind": "expr",
+      "glsl": "mix({Color1}, {Color2}, spx_checkerfac({Vector}, {Scale}, vec2(0.0)))"
+     }
+    }
+   }
+  },
+  "ShaderNodeTexBrick": {
+   "title": "Brick Texture",
+   "category": "texture",
+   "description": "Running-bond brick pattern with mortar and colour variation",
+   "sockets": {
+    "in": [
+     {
+      "name": "Vector",
+      "type": "vector"
+     },
+     {
+      "name": "Color1",
+      "type": "color"
+     },
+     {
+      "name": "Color2",
+      "type": "color"
+     },
+     {
+      "name": "Mortar",
+      "type": "color"
+     },
+     {
+      "name": "Scale",
+      "type": "float"
+     },
+     {
+      "name": "Mortar Size",
+      "type": "float"
+     },
+     {
+      "name": "Mortar Smooth",
+      "type": "float"
+     },
+     {
+      "name": "Bias",
+      "type": "float"
+     },
+     {
+      "name": "Brick Width",
+      "type": "float"
+     },
+     {
+      "name": "Row Height",
+      "type": "float"
+     }
+    ],
+    "out": [
+     {
+      "name": "Fac",
+      "type": "float"
+     },
+     {
+      "name": "Color",
+      "type": "color"
+     }
+    ]
+   },
+   "widgets": {
+    "Vector": {
+     "kind": "vector3",
+     "default": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Color1": {
+     "kind": "color",
+     "default": "#8c3b2a"
+    },
+    "Color2": {
+     "kind": "color",
+     "default": "#a45a3d"
+    },
+    "Mortar": {
+     "kind": "color",
+     "default": "#3a3633"
+    },
+    "Scale": {
+     "kind": "slider",
+     "min": 0.1,
+     "max": 24,
+     "default": 5.0
+    },
+    "Mortar Size": {
+     "kind": "slider",
+     "min": 0,
+     "max": 1,
+     "default": 0.02
+    },
+    "Mortar Smooth": {
+     "kind": "slider",
+     "min": 0,
+     "max": 1,
+     "default": 0.1
+    },
+    "Bias": {
+     "kind": "slider",
+     "min": 0,
+     "max": 1,
+     "default": 0
+    },
+    "Brick Width": {
+     "kind": "slider",
+     "min": 0.01,
+     "max": 4,
+     "default": 0.5
+    },
+    "Row Height": {
+     "kind": "slider",
+     "min": 0.01,
+     "max": 4,
+     "default": 0.25
+    }
+   },
+   "emit": {
+    "kind": "switch",
+    "by": "socket",
+    "cases": {
+     "Fac": {
+      "kind": "expr",
+      "glsl": "spx_brick({Vector}, {Scale}, vec2(0.0), {Mortar_Size})"
+     },
+     "Color": {
+      "kind": "expr",
+      "glsl": "mix(mix({Color1}, {Color2}, spx_hash(vec3(floor({Vector}.xy * {Scale} * vec2(2.0,4.0)) , 0.0))), {Mortar}, 1.0 - spx_brick({Vector}, {Scale}, vec2(0.0), {Mortar_Size}))"
+     }
+    }
+   }
+  },
+  "ShaderNodeTexMagic": {
+   "title": "Magic Texture",
+   "category": "texture",
+   "description": "Psychedelic colour texture \u2014 layered warped sine turbulence",
+   "sockets": {
+    "in": [
+     {
+      "name": "Vector",
+      "type": "vector"
+     },
+     {
+      "name": "Scale",
+      "type": "float"
+     },
+     {
+      "name": "Distortion",
+      "type": "float"
+     }
+    ],
+    "out": [
+     {
+      "name": "Fac",
+      "type": "float"
+     },
+     {
+      "name": "Color",
+      "type": "color"
+     }
+    ]
+   },
+   "widgets": {
+    "Vector": {
+     "kind": "vector3",
+     "default": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Scale": {
+     "kind": "slider",
+     "min": 0.1,
+     "max": 24,
+     "default": 5.0
+    },
+    "Distortion": {
+     "kind": "slider",
+     "min": 0,
+     "max": 10,
+     "default": 2.0
+    }
+   },
+   "emit": {
+    "kind": "switch",
+    "by": "socket",
+    "cases": {
+     "Fac": {
+      "kind": "expr",
+      "glsl": "spx_magic({Vector}, {Scale}, {Distortion})"
+     },
+     "Color": {
+      "kind": "expr",
+      "glsl": "spx_hsv2rgb(vec3(spx_magic({Vector}, {Scale}, {Distortion}), 1.0, 1.0))"
+     }
+    }
+   }
+  },
+  "ShaderNodeTexWhiteNoise": {
+   "title": "White Noise Texture",
+   "category": "texture",
+   "description": "Random value for each cell of a hash grid (1D/2D/3D/4D)",
+   "sockets": {
+    "in": [
+     {
+      "name": "Vector",
+      "type": "vector"
+     }
+    ],
+    "out": [
+     {
+      "name": "Value",
+      "type": "float"
+     },
+     {
+      "name": "Color",
+      "type": "color"
+     }
+    ]
+   },
+   "widgets": {
+    "Vector": {
+     "kind": "vector3",
+     "default": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Dimension": {
+     "kind": "select",
+     "label": "Dimension",
+     "options": [
+      "1D",
+      "2D",
+      "3D",
+      "4D"
+     ],
+     "default": "3D"
+    }
+   },
+   "emit": {
+    "kind": "switch",
+    "by": "socket",
+    "cases": {
+     "Value": {
+      "kind": "expr",
+      "glsl": "spx_whitenoise({Vector}, {Dimension})"
+     },
+     "Color": {
+      "kind": "expr",
+      "glsl": "vec3(spx_hash(floor({Vector})), spx_hash(floor({Vector}) + 19.19), spx_hash(floor({Vector}) + 7.7))"
+     }
+    }
    }
   }
  }

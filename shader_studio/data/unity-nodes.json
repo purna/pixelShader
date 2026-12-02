@@ -33,6 +33,10 @@
   "dynamic": {
    "color": "#9b8bd0",
    "label": "Dynamic Vector"
+  },
+  "vector4": {
+   "color": "#c084fc",
+   "label": "Vector 4"
   }
  },
  "categories": {
@@ -1330,6 +1334,504 @@
    "emit": {
     "kind": "value",
     "glsl": "{variable}"
+   }
+  },
+  "SquareRoot": {
+   "title": "Square Root",
+   "category": "math",
+   "description": "Square root of In",
+   "sockets": {
+    "in": [
+     [
+      "In",
+      "dynamic"
+     ]
+    ],
+    "out": [
+     [
+      "Out",
+      "dynamic"
+     ]
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "sqrt(max({In}, 0.0))"
+   }
+  },
+  "Ceiling": {
+   "title": "Ceiling",
+   "category": "math",
+   "description": "Smallest integer >= In",
+   "sockets": {
+    "in": [
+     [
+      "In",
+      "dynamic"
+     ]
+    ],
+    "out": [
+     [
+      "Out",
+      "dynamic"
+     ]
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "ceil({In})"
+   }
+  },
+  "Sine": {
+   "title": "Sine",
+   "category": "math",
+   "description": "Sine of In (radians)",
+   "sockets": {
+    "in": [
+     [
+      "In",
+      "dynamic"
+     ]
+    ],
+    "out": [
+     [
+      "Out",
+      "dynamic"
+     ]
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "sin({In})"
+   }
+  },
+  "Cosine": {
+   "title": "Cosine",
+   "category": "math",
+   "description": "Cosine of In (radians)",
+   "sockets": {
+    "in": [
+     [
+      "In",
+      "dynamic"
+     ]
+    ],
+    "out": [
+     [
+      "Out",
+      "dynamic"
+     ]
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "cos({In})"
+   }
+  },
+  "Tangent": {
+   "title": "Tangent",
+   "category": "input",
+   "description": "Fragment tangent (approximate from normal)",
+   "sockets": {
+    "in": [],
+    "out": [
+     {
+      "name": "Out",
+      "type": "vector3"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "normalize(cross(vNormalW, vec3(0.0, 1.0, 0.0)) + vec3(0.0001))"
+   }
+  },
+  "Arcsine": {
+   "title": "Arcsine",
+   "category": "math",
+   "description": "Arcsine of In",
+   "sockets": {
+    "in": [
+     [
+      "In",
+      "dynamic"
+     ]
+    ],
+    "out": [
+     [
+      "Out",
+      "dynamic"
+     ]
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "asin(clamp({In}, -1.0, 1.0))"
+   }
+  },
+  "Arccosine": {
+   "title": "Arccosine",
+   "category": "math",
+   "description": "Arccosine of In",
+   "sockets": {
+    "in": [
+     [
+      "In",
+      "dynamic"
+     ]
+    ],
+    "out": [
+     [
+      "Out",
+      "dynamic"
+     ]
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "acos(clamp({In}, -1.0, 1.0))"
+   }
+  },
+  "Arctangent": {
+   "title": "Arctangent",
+   "category": "math",
+   "description": "Arctangent of In",
+   "sockets": {
+    "in": [
+     [
+      "In",
+      "dynamic"
+     ]
+    ],
+    "out": [
+     [
+      "Out",
+      "dynamic"
+     ]
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "atan({In})"
+   }
+  },
+  "Minimum": {
+   "title": "Minimum",
+   "category": "math",
+   "description": "Smaller of A and B",
+   "sockets": {
+    "in": [
+     [
+      "A",
+      "dynamic"
+     ],
+     [
+      "B",
+      "dynamic"
+     ]
+    ],
+    "out": [
+     [
+      "Out",
+      "dynamic"
+     ]
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "min({A}, {B})"
+   }
+  },
+  "Maximum": {
+   "title": "Maximum",
+   "category": "math",
+   "description": "Larger of A and B",
+   "sockets": {
+    "in": [
+     [
+      "A",
+      "dynamic"
+     ],
+     [
+      "B",
+      "dynamic"
+     ]
+    ],
+    "out": [
+     [
+      "Out",
+      "dynamic"
+     ]
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "max({A}, {B})"
+   }
+  },
+  "Modulo": {
+   "title": "Modulo",
+   "category": "math",
+   "description": "A modulo B",
+   "sockets": {
+    "in": [
+     [
+      "A",
+      "dynamic"
+     ],
+     [
+      "B",
+      "dynamic"
+     ]
+    ],
+    "out": [
+     [
+      "Out",
+      "dynamic"
+     ]
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "spx_modwrap({A}, max(abs({B}), 0.0001) * sign({B}))"
+   }
+  },
+  "Clamp": {
+   "title": "Clamp",
+   "category": "math",
+   "description": "Constrain In between Min and Max",
+   "sockets": {
+    "in": [
+     {
+      "name": "In",
+      "type": "dynamic"
+     },
+     {
+      "name": "Min",
+      "type": "dynamic"
+     },
+     {
+      "name": "Max",
+      "type": "dynamic"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "dynamic"
+     }
+    ]
+   },
+   "widgets": {
+    "Min": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 0.0
+    },
+    "Max": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 1.0
+    }
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "clamp({In}, {Min}, {Max})"
+   }
+  },
+  "Length": {
+   "title": "Length",
+   "category": "math",
+   "description": "Euclidean length of a vector",
+   "sockets": {
+    "in": [
+     {
+      "name": "In",
+      "type": "vector3"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "float"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "length({In})"
+   }
+  },
+  "Distance": {
+   "title": "Distance",
+   "category": "math",
+   "description": "Euclidean distance between A and B",
+   "sockets": {
+    "in": [
+     {
+      "name": "A",
+      "type": "vector3"
+     },
+     {
+      "name": "B",
+      "type": "vector3"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "float"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "distance({A}, {B})"
+   },
+   "widgets": {
+    "A": {
+     "kind": "vector3",
+     "default": [
+      0,
+      0,
+      0
+     ]
+    },
+    "B": {
+     "kind": "vector3",
+     "default": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "CrossProduct": {
+   "title": "Cross Product",
+   "category": "math",
+   "description": "Cross product of two vectors",
+   "sockets": {
+    "in": [
+     {
+      "name": "A",
+      "type": "vector3"
+     },
+     {
+      "name": "B",
+      "type": "vector3"
+     }
+    ],
+    "out": [
+     {
+      "name": "Out",
+      "type": "vector3"
+     }
+    ]
+   },
+   "widgets": {
+    "A": {
+     "kind": "vector3",
+     "default": [
+      0,
+      0,
+      0
+     ]
+    },
+    "B": {
+     "kind": "vector3",
+     "default": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "cross({A}, {B})"
+   }
+  },
+  "Vector4": {
+   "title": "Vector 4",
+   "category": "input",
+   "description": "Constant 4-component vector",
+   "sockets": {
+    "out": [
+     {
+      "name": "Out",
+      "type": "vector4"
+     }
+    ],
+    "in": []
+   },
+   "widgets": {
+    "X": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 0.0
+    },
+    "Y": {
+     "kind": "number",
+     "min": -100,
+     "default": 0.0,
+     "max": 100
+    },
+    "Z": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 0.0
+    },
+    "W": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 0.0
+    }
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "vec4({X}, {Y}, {Z}, {W})"
+   }
+  },
+  "ViewDirection": {
+   "title": "View Direction",
+   "category": "input",
+   "description": "Normalized direction from the fragment to the camera (world space)",
+   "sockets": {
+    "in": [],
+    "out": [
+     {
+      "name": "Out",
+      "type": "vector3"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "normalize(spx_V - vPosW)"
+   }
+  },
+  "Bitangent": {
+   "title": "Bitangent",
+   "category": "input",
+   "description": "Bitangent (cross of normal and tangent)",
+   "sockets": {
+    "in": [],
+    "out": [
+     {
+      "name": "Out",
+      "type": "vector3"
+     }
+    ]
+   },
+   "emit": {
+    "kind": "expr",
+    "glsl": "normalize(cross(vNormalW, normalize(cross(vNormalW, vec3(0.0,1.0,0.0)) + vec3(0.0001))))"
    }
   }
  }

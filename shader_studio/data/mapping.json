@@ -212,36 +212,14 @@
    }
   },
   "ShaderNodeMath": {
-   "unity": "Multiply",
-   "strategy": "direct",
-   "socketMap": {
-    "Value": "A",
-    "Value_001": "B"
-   },
-   "typeByOperation": {
-    "ADD": "Add",
-    "SUBTRACT": "Subtract",
-    "MULTIPLY": "Multiply",
-    "DIVIDE": "Divide",
-    "POWER": "Power",
-    "ABSOLUTE": "Absolute",
-    "FLOOR": "Floor",
-    "FRACTION": "Fraction"
-   },
-   "unsupportedOperations": [
-    "SINE",
-    "COSINE",
-    "MINIMUM",
-    "MAXIMUM",
-    "CEIL",
-    "SQRT"
-   ],
-   "notes": "Common operations map 1:1; the rest are reported as unsupported."
+   "unity": null,
+   "strategy": "approximate",
+   "notes": "Blender Math node with dropdown ops converts to the matching Unity math node when the operation is one of Add/Subtract/Multiply/Divide/Power; other operations are flagged."
   },
   "ShaderNodeVectorMath": {
    "unity": null,
    "strategy": "approximate",
-   "notes": "ADD/SUBTRACT/MULTIPLY map to component math; others reported."
+   "notes": "Blender Vector Math converts per-operation: ADD/SUBTRACT/MULTIPLY/DIVIDE/CROSS/DOT/DISTANCE/LENGTH/NORMALIZE map to Unity nodes; other ops flagged."
   },
   "ShaderNodeMapRange": {
    "unity": "Remap",
@@ -281,6 +259,30 @@
    "propMap": {},
    "widgetMap": {},
    "notes": "Variable reference passes through; the variable itself lives in graph.variables."
+  },
+  "ShaderNodeTexChecker": {
+   "unity": "SampleTexture2D",
+   "strategy": "approximate",
+   "socketMap": {
+    "Fac": "R",
+    "Color": "RGBA"
+   },
+   "notes": "Checker Texture becomes the CHECKER source of Sample Texture 2D; Scale folds into UV scale, Color1/Color2 are dropped (procedural checker)."
+  },
+  "ShaderNodeTexBrick": {
+   "unity": null,
+   "strategy": "approximate",
+   "notes": "Brick Texture has no Unity counterpart; approximated with a procedural stripe pattern only in the preview, flagged on convert."
+  },
+  "ShaderNodeTexMagic": {
+   "unity": null,
+   "strategy": "approximate",
+   "notes": "Magic Texture has no Unity counterpart; flagged on convert."
+  },
+  "ShaderNodeTexWhiteNoise": {
+   "unity": null,
+   "strategy": "approximate",
+   "notes": "White Noise Texture has no Unity counterpart; flagged on convert."
   }
  },
  "unityToBlender": {
@@ -628,6 +630,183 @@
    "propMap": {},
    "widgetMap": {},
    "notes": "Variable reference passes through; the variable itself lives in graph.variables."
+  },
+  "SquareRoot": {
+   "blender": "ShaderNodeMath",
+   "strategy": "equivalent",
+   "socketMap": {
+    "In": "Value",
+    "Out": "Value"
+   },
+   "notes": "Unity Square Root becomes Blender Math SQRT."
+  },
+  "Ceiling": {
+   "blender": "ShaderNodeMath",
+   "strategy": "equivalent",
+   "socketMap": {
+    "In": "Value",
+    "Out": "Value"
+   },
+   "notes": "Unity Ceiling becomes Blender Math CEIL."
+  },
+  "Sine": {
+   "blender": "ShaderNodeMath",
+   "strategy": "equivalent",
+   "socketMap": {
+    "A": "Value",
+    "B": "Value_001",
+    "In": "Value",
+    "Out": "Value"
+   },
+   "notes": "Unity Sine becomes Blender Math SINE."
+  },
+  "Cosine": {
+   "blender": "ShaderNodeMath",
+   "strategy": "equivalent",
+   "socketMap": {
+    "A": "Value",
+    "B": "Value_001",
+    "In": "Value",
+    "Out": "Value"
+   },
+   "notes": "Unity Cosine becomes Blender Math COSINE."
+  },
+  "Tangent": {
+   "blender": "ShaderNodeMath",
+   "strategy": "equivalent",
+   "socketMap": {
+    "A": "Value",
+    "B": "Value_001",
+    "In": "Value",
+    "Out": "Value"
+   },
+   "notes": "Unity Tangent becomes Blender Math TANGENT."
+  },
+  "Arcsine": {
+   "blender": "ShaderNodeMath",
+   "strategy": "equivalent",
+   "socketMap": {
+    "A": "Value",
+    "B": "Value_001",
+    "In": "Value",
+    "Out": "Value"
+   },
+   "notes": "Unity Arcsine becomes Blender Math ARCSINE."
+  },
+  "Arccosine": {
+   "blender": "ShaderNodeMath",
+   "strategy": "equivalent",
+   "socketMap": {
+    "A": "Value",
+    "B": "Value_001",
+    "In": "Value",
+    "Out": "Value"
+   },
+   "notes": "Unity Arccosine becomes Blender Math ARCCOSINE."
+  },
+  "Arctangent": {
+   "blender": "ShaderNodeMath",
+   "strategy": "equivalent",
+   "socketMap": {
+    "A": "Value",
+    "B": "Value_001",
+    "In": "Value",
+    "Out": "Value"
+   },
+   "notes": "Unity Arctangent becomes Blender Math ARCTANGENT."
+  },
+  "Minimum": {
+   "blender": "ShaderNodeMath",
+   "strategy": "equivalent",
+   "socketMap": {
+    "A": "Value",
+    "B": "Value_001",
+    "In": "Value",
+    "Out": "Value"
+   },
+   "notes": "Unity Minimum becomes Blender Math MINIMUM."
+  },
+  "Maximum": {
+   "blender": "ShaderNodeMath",
+   "strategy": "equivalent",
+   "socketMap": {
+    "A": "Value",
+    "B": "Value_001",
+    "In": "Value",
+    "Out": "Value"
+   },
+   "notes": "Unity Maximum becomes Blender Math MAXIMUM."
+  },
+  "Modulo": {
+   "blender": "ShaderNodeMath",
+   "strategy": "equivalent",
+   "socketMap": {
+    "A": "Value",
+    "B": "Value_001",
+    "In": "Value",
+    "Out": "Value"
+   },
+   "notes": "Unity Modulo becomes Blender Math MODULO."
+  },
+  "Clamp": {
+   "blender": "ShaderNodeClamp",
+   "strategy": "direct",
+   "socketMap": {
+    "In": "Value",
+    "Min": "Min",
+    "Max": "Max",
+    "Out": "Result"
+   }
+  },
+  "Length": {
+   "blender": "ShaderNodeVectorMath",
+   "strategy": "equivalent",
+   "socketMap": {
+    "In": "Vector",
+    "Out": "Value"
+   },
+   "notes": "Unity Length becomes Blender Vector Math LENGTH."
+  },
+  "Distance": {
+   "blender": "ShaderNodeVectorMath",
+   "strategy": "equivalent",
+   "socketMap": {
+    "A": "Vector",
+    "B": "Vector_001",
+    "Out": "Value"
+   },
+   "notes": "Unity Distance becomes Blender Vector Math DISTANCE."
+  },
+  "CrossProduct": {
+   "blender": "ShaderNodeVectorMath",
+   "strategy": "equivalent",
+   "socketMap": {
+    "A": "Vector",
+    "B": "Vector_001",
+    "Out": "Vector"
+   },
+   "notes": "Unity Cross Product becomes Blender Vector Math CROSS_PRODUCT."
+  },
+  "Vector4": {
+   "blender": null,
+   "strategy": "approximate",
+   "notes": "Unity Vector 4 has no Blender counterpart; flagged."
+  },
+  "ViewDirection": {
+   "blender": "ShaderNodeNewGeometry",
+   "strategy": "equivalent",
+   "socketMap": {
+    "Out": "Incoming"
+   },
+   "notes": "Unity View Direction approximated with Geometry Incoming; flagged."
+  },
+  "Bitangent": {
+   "blender": "ShaderNodeNewGeometry",
+   "strategy": "equivalent",
+   "socketMap": {
+    "Out": "Normal"
+   },
+   "notes": "Unity Bitangent approximated from Geometry Normal (cross of normal and tangent); flagged."
   }
  }
 }

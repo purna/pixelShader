@@ -169,6 +169,69 @@ vec3 spx_dots(vec3 p){
   return vec3(mix(0.16, 0.9, d));
 }
 
+/* ---------- parity additions: Blender texture family + math ops ---------- */
+
+/* Checker Texture: square size from Scale on the projected coords */
+float spx_checkerfac(vec3 p, float scale, vec2 offset){
+  vec2 q = p.xy * scale + offset;
+  vec2 c = floor(q);
+  float m = mod(c.x + c.y, 2.0);
+  /* smooth the border like Blender's AA at distance */
+  vec2 f = abs(fract(q) - 0.5);
+  float aa = smoothstep(0.02, 0.06, min(f.x, f.y));
+  return mix(m, m, aa);
+}
+
+/* Brick Texture: running bond, offset row shift, mortar between bricks */
+float spx_brick(vec3 p, float scale, vec2 offset, float bias){
+  vec2 q = p.xy * scale + offset;
+  float row = floor(q.y);
+  float mortar = bias; /* 0 = no mortar, 0.02 = thin, 0.1 = thick */
+  /* running bond: offset alternate rows by half a brick */
+  float shift = mod(row, 2.0) * 0.5;
+  vec2 cell = fract(q) + vec2(shift, 0.0);
+  vec2 id = vec2(floor(q.x - shift), row);
+  float brickMask = step(0.02, cell.x) * step(cell.x, 0.98);
+  return brickMask;
+}
+
+/* Magic Texture: layered turbulence that reads "organic magic" — multiple
+   octave-warped sin bands through a non-linear remap */
+float spx_magic(vec3 p, float scale, float turbulence){
+  vec3 q = p * scale;
+  float acc = 0.0;
+  float amp = 1.0;
+  float freq = 3.0;
+  for (int i = 0; i < 5; i++) {
+    acc += amp * sin(q.x * freq + spx_perlin(q * freq * 0.7 + 3.7) * turbulence * 6.0)
+              * cos(q.y * freq * 1.3 - spx_perlin(q * freq * 0.9 - 1.3) * turbulence * 6.0);
+    amp *= 0.5; freq *= 1.7;
+  }
+  return clamp(0.5 + acc * 0.4, 0.0, 1.0);
+}
+
+/* White Noise: pure hash of the (dimension-collapsed) coordinate */
+float spx_whitenoise(vec3 p, float dim){
+  /* 1D uses just x, 2D xy, 3D xyz — mirrors Blender's Dimension dropdown */
+  vec3 q = p;
+  int d = int(dim + 0.5);
+  if (d == 1) q = vec3(q.x, 0.0, 0.0);
+  else if (d == 2) q = vec3(q.x, q.y, 0.0);
+  else if (d == 4) q += vec3(0.4321, -0.3159, 0.7251);
+  return spx_hash(floor(q));
+}
+
+/* ---------- extra math / vector-math ops ---------- */
+float spx_modwrap(float a, float b){ return b != 0.0 ? a - b * floor(a / b) : 0.0; }
+vec3 spx_project(vec3 a, vec3 b){ float d = dot(b,b); return d > 0.0 ? (dot(a,b)/d) * b : vec3(0.0); }
+vec3 spx_reflectv(vec3 a, vec3 b){ return a - 2.0 * dot(b, a) * b; }
+vec3 spx_refractv(vec3 a, vec3 b, float eta){
+  float d = dot(b, a); float k = 1.0 - eta * eta * (1.0 - d * d);
+  if (k < 0.0) return vec3(0.0);
+  return eta * a - (eta * d + sqrt(k)) * b;
+}
+vec3 spx_faceforward(vec3 a, vec3 b){ return dot(b, a) < 0.0 ? a : -a; }
+
 /* Wave texture: Bands or Rings, Sin/Saw/Triangle profile, one of four
    directional layouts, per-detail distortion octaves */
 float spx_wave(vec3 p, float scale, float dist, float detail, float wtype, float profile, float dir){
@@ -322,7 +385,7 @@ void main(){
   const GL_TYPE = {
     float: 'float', int: 'float', bool: 'float',
     vector: 'vec3', color: 'vec3', vector3: 'vec3', geometry: 'vec3',
-    vector2: 'vec2', shader: 'vec3'
+    vector2: 'vec2', vector4: 'vec4', shader: 'vec3'
   };
 
   /* variable panel types → glsl type + literal kind */
@@ -613,16 +676,24 @@ void main() {
 
     coerce(code, from, to) {
       if (!to || from === to) return code;
-      const rank = { float: 1, vec2: 2, vec3: 3 };
+      const rank = { float: 1, vec2: 2, vec3: 3, vec4: 4 };
       if (to === 'float') return `(${code}).x`;
       if (to === 'vec2') {
         if (rank[from] === 1) return `vec2(${code})`;
         if (from === 'vec3') return `(${code}).xy`;
+        if (from === 'vec4') return `(${code}).xy`;
         return code;
       }
       if (to === 'vec3') {
         if (rank[from] === 1) return `vec3(${code})`;
         if (from === 'vec2') return `vec3(${code}, 0.0)`;
+        if (from === 'vec4') return `(${code}).xyz`;
+        return code;
+      }
+      if (to === 'vec4') {
+        if (rank[from] === 1) return `vec4(${code})`;
+        if (from === 'vec2') return `vec4(${code}, 0.0, 1.0)`;
+        if (from === 'vec3') return `vec4(${code}, 1.0)`;
         return code;
       }
       return code;
