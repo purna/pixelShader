@@ -54,7 +54,7 @@
       N('ShaderNodeOutputMaterial', 160, 20)
     ], (n) => [
       L(n[0], 'Generated', n[1], 'Vector'),
-      L(n[1], 'Fac', n[2], 'Fac'),
+      L(n[1], 'Factor', n[2], 'Fac'),
       L(n[2], 'Color', n[3], 'Color'),
       L(n[3], 'Emission', n[4], 'Surface')
     ]),
@@ -125,7 +125,7 @@
     ], (n) => [
       L(n[0], 'Generated', n[1], 'Vector'),
       L(n[1], 'Vector', n[2], 'Vector'),
-      L(n[2], 'Fac', n[3], 'Fac'),
+      L(n[2], 'Factor', n[3], 'Fac'),
       L(n[3], 'Color', n[4], 'Base Color'),
       L(n[4], 'BSDF', n[5], 'Surface')
     ]),
@@ -141,7 +141,7 @@
     ], (n) => [
       L(n[0], 'Generated', n[1], 'Vector'),
       L(n[1], 'Vector', n[2], 'Vector'),
-      L(n[2], 'Fac', n[3], 'Fac'),
+      L(n[2], 'Factor', n[3], 'Fac'),
       L(n[3], 'Color', n[4], 'Base Color'),
       L(n[4], 'BSDF', n[5], 'Surface')
     ]),
@@ -160,8 +160,8 @@
     ], (n) => [
       L(n[0], 'Generated', n[1], 'Vector'),
       L(n[1], 'Vector', n[2], 'Vector'),
-      L(n[2], 'Fac', n[3], 'Fac'),
-      L(n[2], 'Fac', n[4], 'Fac'),
+      L(n[2], 'Factor', n[3], 'Fac'),
+      L(n[2], 'Factor', n[4], 'Fac'),
       L(n[3], 'Color', n[6], 'Color'),
       L(n[4], 'Color', n[5], 'Value'),
       L(n[5], 'Value', n[6], 'Strength'),
@@ -215,7 +215,7 @@
       Out(280, 60)
     ], (n) => [
       L(n[0], 'Generated', n[1], 'Vector'),
-      L(n[1], 'Fac', n[2], 'Height'),
+      L(n[1], 'Factor', n[2], 'Height'),
       L(n[0], 'Normal', n[3], 'Normal'),
       L(n[3], 'Fac', n[6], 'Fac'),
       L(n[4], 'Color', n[6], 'Color1'),
@@ -234,7 +234,7 @@
       Out(280, 20)
     ], (n) => [
       L(n[0], 'Generated', n[1], 'Vector'),
-      L(n[1], 'Fac', n[2], 'Fac'),
+      L(n[1], 'Factor', n[2], 'Fac'),
       L(n[2], 'Color', n[3], 'Roughness'),
       L(n[3], 'BSDF', n[4], 'Surface')
     ]),
@@ -248,7 +248,7 @@
       Out(280, 20)
     ], (n) => [
       L(n[0], 'Generated', n[1], 'Vector'),
-      L(n[1], 'Fac', n[2], 'Fac'),
+      L(n[1], 'Factor', n[2], 'Fac'),
       L(n[2], 'Color', n[3], 'Base Color'),
       L(n[3], 'BSDF', n[4], 'Surface')
     ]),
@@ -265,7 +265,7 @@
       Out(280, 100)
     ], (n) => [
       L(n[0], 'Generated', n[1], 'Vector'),
-      L(n[1], 'Fac', n[2], 'Fac'),
+      L(n[1], 'Factor', n[2], 'Fac'),
       L(n[2], 'Color', n[5], 'Fac'),
       L(n[3], 'Color', n[5], 'Color1'),
       L(n[4], 'Color', n[5], 'Color2'),
@@ -299,7 +299,7 @@
       Out(280, 20)
     ], (n) => [
       L(n[0], 'Generated', n[1], 'Vector'),
-      L(n[1], 'Fac', n[2], 'Fac'),
+      L(n[1], 'Factor', n[2], 'Fac'),
       L(n[2], 'Color', n[3], 'Base Color'),
       L(n[3], 'BSDF', n[4], 'Surface')
     ]),
@@ -327,7 +327,7 @@
       Out(280, 60)
     ], (n) => [
       L(n[0], 'Generated', n[1], 'Vector'),
-      L(n[1], 'Fac', n[2], 'Fac'),
+      L(n[1], 'Factor', n[2], 'Fac'),
       L(n[2], 'Color', n[3], 'Base Color'),
       L(n[2], 'Color', n[3], 'Emission'),
       L(n[3], 'BSDF', n[4], 'Surface')
@@ -345,7 +345,7 @@
       Out(280, 200)
     ], (n) => [
       L(n[0], 'Generated', n[1], 'Vector'),
-      L(n[1], 'Fac', n[2], 'Fac'),
+      L(n[1], 'Factor', n[2], 'Fac'),
       L(n[2], 'Color', n[5], 'Fac'),
       L(n[3], 'Color', n[5], 'Color1'),
       L(n[4], 'Color', n[5], 'Color2'),
@@ -380,7 +380,7 @@
       L(n[0], 'Generated', n[1], 'Vector'),
       L(n[0], 'Generated', n[2], 'Vector'),
       L(n[1], 'Fac', n[3], 'Value'),
-      L(n[2], 'Fac', n[3], 'Value_001'),
+      L(n[2], 'Factor', n[3], 'Value_001'),
       L(n[3], 'Value', n[4], 'Fac'),
       L(n[4], 'Color', n[5], 'Color'),
       L(n[5], 'Emission', n[6], 'Surface')
@@ -427,7 +427,7 @@
       Out(280, 60)
     ], (n) => [
       L(n[0], 'Generated', n[1], 'Vector'),
-      L(n[1], 'Fac', n[2], 'Height'),
+      L(n[1], 'Factor', n[2], 'Height'),
       L(n[2], 'Normal', n[3], 'Normal'),
       L(n[3], 'Fac', n[5], 'Fac'),
       L(n[4], 'Color', n[5], 'Color1'),
@@ -446,7 +446,7 @@
     ], (n) => [
       L(n[0], 'Generated', n[1], 'Vector'),
       L(n[1], 'Vector', n[2], 'Vector'),
-      L(n[2], 'Fac', n[3], 'Fac'),
+      L(n[2], 'Factor', n[3], 'Fac'),
       L(n[3], 'Color', n[4], 'Base Color'),
       L(n[4], 'BSDF', n[5], 'Surface')
     ]),
@@ -512,7 +512,7 @@
       Out(280, 20)
     ], (n) => [
       L(n[0], 'Generated', n[1], 'Vector'),
-      L(n[1], 'Fac', n[2], 'Fac'),
+      L(n[1], 'Factor', n[2], 'Fac'),
       L(n[2], 'Color', n[3], 'Base Color'),
       L(n[3], 'BSDF', n[4], 'Surface')
     ]),
@@ -526,7 +526,7 @@
       Out(280, 20)
     ], (n) => [
       L(n[0], 'Generated', n[1], 'Vector'),
-      L(n[1], 'Fac', n[2], 'Fac'),
+      L(n[1], 'Factor', n[2], 'Fac'),
       L(n[2], 'Color', n[3], 'Base Color'),
       L(n[3], 'BSDF', n[4], 'Surface')
     ]),
@@ -540,7 +540,7 @@
       Out(280, 20)
     ], (n) => [
       L(n[0], 'Generated', n[1], 'Vector'),
-      L(n[1], 'Fac', n[2], 'Fac'),
+      L(n[1], 'Factor', n[2], 'Fac'),
       L(n[2], 'Color', n[3], 'Base Color'),
       L(n[3], 'BSDF', n[4], 'Surface')
     ]),
@@ -554,7 +554,7 @@
       Out(280, 20)
     ], (n) => [
       L(n[0], 'Generated', n[1], 'Vector'),
-      L(n[1], 'Fac', n[2], 'Fac'),
+      L(n[1], 'Factor', n[2], 'Fac'),
       L(n[2], 'Color', n[3], 'Base Color'),
       L(n[3], 'BSDF', n[4], 'Surface')
     ]),
@@ -644,7 +644,7 @@
       Out(400, 20)
     ], (n) => [
       L(n[0], 'Generated', n[1], 'Vector'),
-      L(n[1], 'Fac', n[2], 'Fac'),
+      L(n[1], 'Factor', n[2], 'Fac'),
       L(n[2], 'Color', n[3], 'Color'),
       L(n[3], 'Color', n[4], 'Base Color'),
       L(n[4], 'BSDF', n[5], 'Surface')

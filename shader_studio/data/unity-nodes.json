@@ -460,9 +460,9 @@
     "cases": {
      "RGBA": {
       "kind": "expr",
-      "glsl": "spx_checker({UV})",
+      "glsl": "spx_checker(vec3({UV}, 0.0))",
       "source.CHECKER": "spx_checker(vec3({UV}, 0.0))",
-      "source.NOISE": "vec3(spx_noise(vec3({UV}, 0.0), 3.0, 0.5))",
+      "source.NOISE": "vec3(clamp((spx_noise(vec3({UV}, 0.0), 3.0, 0.5) - 0.5) * 1.9 + 0.5, 0.0, 1.0))",
       "source.STRIPES": "spx_stripes(vec3({UV}, 0.0))",
       "source.DOTS": "spx_dots(vec3({UV}, 0.0))"
      },
@@ -470,7 +470,7 @@
       "kind": "expr",
       "glsl": "spx_checker(vec3({UV}, 0.0)).r",
       "source.CHECKER": "spx_checker(vec3({UV}, 0.0)).r",
-      "source.NOISE": "spx_noise(vec3({UV}, 0.0), 3.0, 0.5)",
+      "source.NOISE": "clamp((spx_noise(vec3({UV}, 0.0), 3.0, 0.5) - 0.5) * 1.9 + 0.5, 0.0, 1.0)",
       "source.STRIPES": "spx_stripes(vec3({UV}, 0.0)).r",
       "source.DOTS": "spx_dots(vec3({UV}, 0.0)).r"
      },
@@ -478,7 +478,7 @@
       "kind": "expr",
       "glsl": "spx_checker(vec3({UV}, 0.0)).g",
       "source.CHECKER": "spx_checker(vec3({UV}, 0.0)).g",
-      "source.NOISE": "spx_noise(vec3({UV}, 0.0), 3.0, 0.5)",
+      "source.NOISE": "clamp((spx_noise(vec3({UV}, 0.0), 3.0, 0.5) - 0.5) * 1.9 + 0.5, 0.0, 1.0)",
       "source.STRIPES": "spx_stripes(vec3({UV}, 0.0)).g",
       "source.DOTS": "spx_dots(vec3({UV}, 0.0)).g"
      },
@@ -486,15 +486,18 @@
       "kind": "expr",
       "glsl": "spx_checker(vec3({UV}, 0.0)).b",
       "source.CHECKER": "spx_checker(vec3({UV}, 0.0)).b",
-      "source.NOISE": "spx_noise(vec3({UV}, 0.0), 3.0, 0.5)",
+      "source.NOISE": "clamp((spx_noise(vec3({UV}, 0.0), 3.0, 0.5) - 0.5) * 1.9 + 0.5, 0.0, 1.0)",
       "source.STRIPES": "spx_stripes(vec3({UV}, 0.0)).b",
       "source.DOTS": "spx_dots(vec3({UV}, 0.0)).b"
      },
      "A": {
       "kind": "expr",
-      "glsl": "1.0"
-     },
-     "source.NOISE": "vec3(clamp((spx_noise(vec3({UV}, 0.0), 3.0, 0.5) - 0.5) * 1.9 + 0.5, 0.0, 1.0))"
+      "glsl": "1.0",
+      "source.NOISE": "1.0",
+      "source.STRIPES": "1.0",
+      "source.DOTS": "1.0",
+      "source.CHECKER": "1.0"
+     }
     }
    }
   },
@@ -633,7 +636,7 @@
    },
    "emit": {
     "kind": "expr",
-    "glsl": "spx_voronoi(vec3({UV}, 0.0) * {Scale}).x"
+    "glsl": "spx_voronoi(vec3({UV}, 0.0) * {Scale}, 0.0, 0.0, 1.0).x"
    }
   },
   "Multiply": {

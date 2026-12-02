@@ -171,6 +171,13 @@
       } else if (def.kind === 'color') {
         wrap.innerHTML = `<input type="color" value="${esc(val || '#000000')}">`;
         wrap.querySelector('input').addEventListener('input', (e) => commit(e.target.value));
+      } else if (def.kind === 'select') {
+        wrap.innerHTML = `<select title="">${(def.options || []).map((o) =>
+          `<option value="${esc(o)}" ${val === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+        wrap.querySelector('select').addEventListener('change', (e) => commit(e.target.value));
+      } else if (def.kind === 'checkbox') {
+        wrap.innerHTML = `<input type="checkbox" ${val ? 'checked' : ''}>`;
+        wrap.querySelector('input').addEventListener('change', (e) => commit(e.target.checked));
       } else if (def.kind === 'vector2' || def.kind === 'vector3') {
         const dims = def.kind === 'vector2' ? 2 : 3;
         const labels = ['x', 'y', 'z'].slice(0, dims);
@@ -238,6 +245,9 @@
       } else if (kind === 'select') {
         const s = wrap.querySelector('select');
         if (s && s.value !== val) s.value = val;
+      } else if (kind === 'checkbox') {
+        const c = wrap.querySelector('input[type="checkbox"]');
+        if (c && c.checked !== !!val) c.checked = !!val;
       } else {
         const v = typeof val === 'number' ? val : (parseFloat(val) || 0);
         wrap.querySelectorAll('input[type="number"], input[type="range"]').forEach((inp) => {

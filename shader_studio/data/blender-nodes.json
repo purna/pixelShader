@@ -845,7 +845,7 @@
   "ShaderNodeTexNoise": {
    "title": "Noise Texture",
    "category": "texture",
-   "description": "Blender's fractal Perlin noise \u2014 detail octaves with roughness persistence and lacunarity, optional distortion warp",
+   "description": "Blender's fractal Perlin noise \u2014 1D\u20134D, fBM/Multifractal/Hetero Terrain/Ridged Multifractal with Normalize, detail octaves, roughness/lacunarity, optional distortion warp",
    "sockets": {
     "in": [
      {
@@ -875,7 +875,7 @@
     ],
     "out": [
      {
-      "name": "Fac",
+      "name": "Factor",
       "type": "float"
      },
      {
@@ -922,20 +922,45 @@
      "min": 0,
      "max": 10,
      "default": 0.0
+    },
+    "Dimension": {
+     "kind": "select",
+     "label": "Dimension",
+     "options": [
+      "1D",
+      "2D",
+      "3D",
+      "4D"
+     ],
+     "default": "3D"
+    },
+    "NoiseType": {
+     "kind": "select",
+     "label": "Type",
+     "options": [
+      "fBM",
+      "Multifractal",
+      "Hetero Terrain",
+      "Ridged Multifractal"
+     ],
+     "default": "fBM"
+    },
+    "Normalize": {
+     "kind": "checkbox",
+     "default": true
     }
    },
    "emit": {
     "kind": "switch",
     "by": "socket",
     "cases": {
-     "Fac": {
+     "Factor": {
       "kind": "expr",
-      "glsl": "spx_noisetex({Vector}, {Scale}, {Detail}, {Roughness}, {Lacunarity}, {Distortion})"
+      "glsl": "spx_noisetex({Vector}, {Scale}, {Detail}, {Roughness}, {Lacunarity}, {Distortion}, {NoiseType}, {Normalize}, {Dimension})"
      },
      "Color": {
       "kind": "expr",
-      "glsl": "vec3(spx_noisetex({Vector}, {Scale}, {Detail}, {Roughness}, {Lacunarity}, {Distortion}))"
-
+      "glsl": "vec3(spx_noisetex({Vector}, {Scale}, {Detail}, {Roughness}, {Lacunarity}, {Distortion}, {NoiseType}, {Normalize}, {Dimension}))"
      }
     }
    }
@@ -943,7 +968,7 @@
   "ShaderNodeTexVoronoi": {
    "title": "Voronoi Texture",
    "category": "texture",
-   "description": "Cellular Voronoi pattern",
+   "description": "Cellular Voronoi pattern \u2014 F1/F2/Smooth F1/Distance-to-Edge, Euclidean/Manhattan/Chebyshev metrics, adjustable randomness",
    "sockets": {
     "in": [
      {
@@ -952,6 +977,10 @@
      },
      {
       "name": "Scale",
+      "type": "float"
+     },
+     {
+      "name": "Randomness",
       "type": "float"
      }
     ],
@@ -980,6 +1009,33 @@
      "min": 0.1,
      "max": 24,
      "default": 5.0
+    },
+    "Randomness": {
+     "kind": "slider",
+     "min": 0,
+     "max": 1,
+     "default": 1.0
+    },
+    "Feature": {
+     "kind": "select",
+     "label": "Feature",
+     "options": [
+      "F1",
+      "F2",
+      "Smooth F1",
+      "Distance to Edge"
+     ],
+     "default": "F1"
+    },
+    "DistanceMetric": {
+     "kind": "select",
+     "label": "Distance Metric",
+     "options": [
+      "Euclidean",
+      "Manhattan",
+      "Chebychev"
+     ],
+     "default": "Euclidean"
     }
    },
    "emit": {
@@ -988,11 +1044,11 @@
     "cases": {
      "Distance": {
       "kind": "expr",
-      "glsl": "spx_voronoi({Vector} * {Scale}).x"
+      "glsl": "spx_voronoi({Vector} * {Scale}, {Feature}, {DistanceMetric}, {Randomness}).x"
      },
      "Color": {
       "kind": "expr",
-      "glsl": "vec3(spx_voronoi({Vector} * {Scale}).y)"
+      "glsl": "vec3(spx_voronoi({Vector} * {Scale}, {Feature}, {DistanceMetric}, {Randomness}).y)"
      }
     }
    }
@@ -1000,7 +1056,7 @@
   "ShaderNodeTexWave": {
    "title": "Wave Texture",
    "category": "texture",
-   "description": "Bands or rings with distortion",
+   "description": "Bands or Rings with Sin/Saw/Triangle profile, distortion and detail octaves",
    "sockets": {
     "in": [
      {
@@ -1038,6 +1094,25 @@
       "DIAGONAL"
      ],
      "default": "X"
+    },
+    "wave_type": {
+     "type": "enum",
+     "label": "Type",
+     "options": [
+      "Bands",
+      "Rings"
+     ],
+     "default": "Bands"
+    },
+    "wave_profile": {
+     "type": "enum",
+     "label": "Wave Profile",
+     "options": [
+      "Sin",
+      "Saw",
+      "Triangle"
+     ],
+     "default": "Sin"
     }
    },
    "widgets": {
@@ -1070,13 +1145,13 @@
    },
    "emit": {
     "kind": "expr",
-    "glsl": "spx_wave({Vector} * {Scale}, {Distortion}, {Detail})"
+    "glsl": "spx_wave({Vector}, {Scale}, {Distortion}, {Detail}, {wave_type}, {wave_profile}, {bands_direction})"
    }
   },
   "ShaderNodeTexGradient": {
    "title": "Gradient Texture",
    "category": "texture",
-   "description": "Linear gradient along a vector",
+   "description": "Linear/Quadratic/Ease/Diagonal/Spherical/Quadratic Sphere/Radial gradient",
    "sockets": {
     "in": [
      {
@@ -1111,12 +1186,28 @@
     "cases": {
      "Fac": {
       "kind": "expr",
-      "glsl": "spx_gradient({Vector})"
+      "glsl": "spx_gradient({Vector}, {gradient_type})"
      },
      "Color": {
       "kind": "expr",
-      "glsl": "vec3(spx_gradient({Vector}))"
+      "glsl": "vec3(spx_gradient({Vector}, {gradient_type}))"
      }
+    }
+   },
+   "props": {
+    "gradient_type": {
+     "type": "enum",
+     "label": "Type",
+     "options": [
+      "Linear",
+      "Quadratic",
+      "Ease",
+      "Diagonal",
+      "Spherical",
+      "Quadratic Sphere",
+      "Radial"
+     ],
+     "default": "Linear"
     }
    }
   },

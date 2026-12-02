@@ -114,10 +114,12 @@
       /* Blender 4/5 renamed some sockets (Fac → Factor); older files use
          different defaults. Resolve against the studio schema with fallbacks
          so wires survive the rename. */
-      const portAlias = { 'Factor': 'Fac', 'Object': 'Generated', 'Generated': 'Generated' };
+      const portAlias = { 'Object': 'Generated', 'Generated': 'Generated' };
       const resolvePort = (nodeId, port, dir) => {
         const node = nodes.find((n) => n.id === nodeId);
         if (!node) return null;
+        /* Noise Texture Factor output was called Fac in older exports */
+        if (node.type === 'ShaderNodeTexNoise' && port === 'Fac') port = 'Factor';
         const s = schema[node.type];
         const names = new Set(((s && s.sockets[dir]) || []).map((p) => p.name));
         if (names.has(port)) return port;

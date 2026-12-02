@@ -48,7 +48,7 @@ float spx_perlin(vec3 p){
 
 /* multi-octave FBM — Blender's fractal noise: 'detail' octaves, 'roughness'
    persistence, 'lacunarity' frequency growth; output centred on 0.5 like the
-   real Noise Texture Fac */
+   real Noise Texture Factor */
 float spx_fbm(vec3 p, float detail, float rough, float lac){
   float sum = 0.0, amp = 1.0, norm = 0.0, freq = 1.0;
   for (int i = 0; i < 15; i++) {
@@ -61,33 +61,89 @@ float spx_fbm(vec3 p, float detail, float rough, float lac){
   return norm > 0.0 ? sum / norm : 0.5;
 }
 
-/* the full Noise Texture: Blender-style distortion warp then FBM.
-   The raw FBM is contrast-calibrated against Blender's real Noise Texture
-   Fac distribution (measured via EEVEE render probe: mean 0.5, σ ≈ 0.10,
+/* the full Noise Texture (Blender 4.x): dimension 1D-4D, one of the four
+   fractal types (fBM / Multifractal / Hetero Terrain / Ridged Multifractal),
+   the Normalize toggle and the distortion warp.
+   ntype: 0 fBM, 1 Multifractal, 2 Hetero Terrain, 3 Ridged Multifractal */
+float spx_noiseoct(vec3 q, float detail, float rough, float lac, float ntype){
+  int t = int(ntype + 0.5);
+  float sum = 0.0, amp = 1.0, norm = 0.0, freq = 1.0, prev = 1.0;
+  for (int i = 0; i < 15; i++) {
+    if (float(i) >= detail) break;
+    float n = spx_perlin(q * freq) * 0.5 + 0.5;
+    if (t == 0) {                 /* fBM */
+      sum += amp * n; norm += amp;
+    } else if (t == 1) {          /* Multifractal — variance-weighted sum */
+      sum += amp * n * n; norm += amp;
+    } else if (t == 2) {          /* Hetero Terrain — successive products */
+      sum += amp * n * prev; norm += amp; prev = n;
+    } else {                      /* Ridged Multifractal */
+      sum += amp * (1.0 - abs(spx_perlin(q * freq))); norm += amp;
+    }
+    amp *= clamp(rough, 0.0, 1.0);
+    freq *= max(lac, 1.0);
+  }
+  return norm > 0.0 ? sum / norm : 0.5;
+}
+
+/* dimension selection: 1D/2D collapse onto x (+y); 4D uses an independent
+   spatial offset so it reads differently from plain 3D */
+vec3 spx_noisedim(vec3 p, float dim){
+  int d = int(dim + 0.5);
+  if (d == 1) return vec3(p.x, 0.0, 0.0);
+  if (d == 2) return vec3(p.x, p.y, 0.0);
+  if (d == 4) return p + vec3(0.4321, -0.3159, 0.7251);
+  return p;
+}
+
+/* the full Noise Texture: Blender-style distortion warp then fractal octaves.
+   The fBM result is contrast-calibrated against Blender's real Noise Texture
+   Factor distribution (measured via EEVEE render probe: mean 0.5, σ ≈ 0.10,
    detail 2) — our hash gradients come out flatter, so widen to match. */
-float spx_noisetex(vec3 p, float scale, float detail, float rough, float lac, float dist){
+float spx_noisetex(vec3 p, float scale, float detail, float rough, float lac, float dist,
+                   float ntype, float nnormalize, float dim){
+  int nn = int(nnormalize + 0.5);
   p *= scale;
   if (dist > 0.0001) {
     p += dist * vec3(spx_perlin(p), spx_perlin(p + 19.19), spx_perlin(p + 7.7));
   }
-  float f = spx_fbm(p, detail, rough, lac);
-  /* contrast boost 2.2: measured on the sphere against EEVEE's Fac
-     distribution (Blender fac.exr sd 0.076 vs our raw fbm sd 0.034) */
-  return clamp(0.5 + (f - 0.5) * 2.2, 0.0, 1.0);
+  vec3 q = spx_noisedim(p, dim);
+  float f = spx_noiseoct(q, detail, rough, lac, ntype);
+  if (nn == 1) {
+    /* contrast boost 2.2: measured on the sphere against EEVEE's Factor
+       distribution (Blender fac.exr sd 0.076 vs our raw fbm sd 0.034) */
+    return clamp(0.5 + (f - 0.5) * 2.2, 0.0, 1.0);
+  }
+  return clamp(f, 0.0, 1.0);
 }
 
-vec2 spx_voronoi(vec3 x){
-  vec3 n = floor(x); vec3 f = fract(x);
-  float md = 8.0; float id = 0.0;
+/* Voronoi with feature selection (F1/F2/Smooth F1/Distance to Edge),
+   Euclidean/Manhattan/Chebyshev metrics, per-cell randomness.
+   return: x = feature value, y = cell colour hash */
+vec2 spx_voronoi(vec3 x, float feature, float metric, float randomness){
+  int f = int(feature + 0.5);
+  int m = int(metric + 0.5);
+  vec3 n = floor(x); vec3 fp = fract(x);
+  float md = 8.0; float md2 = 8.0; vec3 bestg = vec3(0.0);
   for (int i = -1; i <= 1; i++)
   for (int j = -1; j <= 1; j++)
   for (int k = -1; k <= 1; k++) {
     vec3 g = vec3(float(i), float(j), float(k));
     vec3 o = vec3(spx_hash(n + g), spx_hash(n + g + 19.19), spx_hash(n + g + 7.7));
-    float d = length(g + o - f);
-    if (d < md) { md = d; id = spx_hash(n + g); }
+    if (randomness < 1.0) o *= clamp(randomness, 0.0, 1.0);
+    vec3 d3 = abs(g + o - fp);
+    float d = m == 1 ? (d3.x + d3.y + d3.z)
+            : m == 2 ? max(d3.x, max(d3.y, d3.z))
+            : length(d3);
+    if (d < md) { md2 = md; md = d; bestg = n + g; }
+    else if (d < md2) { md2 = d; }
   }
-  return vec2(md, id);
+  float sel;
+  if (f == 1)      sel = md2;                        /* F2 */
+  else if (f == 2) sel = md * 0.5 + md2 * 0.5;       /* Smooth F1 — soften cell edges */
+  else if (f == 3) sel = 0.5 * (md2 - md);           /* Distance to Edge (half-distance to neighbour feature) */
+  else             sel = md;                         /* F1 */
+  return vec2(sel, spx_hash(bestg));
 }
 
 vec3 spx_ramp(float t, vec3 a, vec3 b, float mode){
@@ -113,12 +169,41 @@ vec3 spx_dots(vec3 p){
   return vec3(mix(0.16, 0.9, d));
 }
 
-float spx_wave(vec3 p, float dist, float detail){
-  p.x += spx_noise(p, detail, 0.5) * dist;
-  return sin(p.x * 6.2831853) * 0.5 + 0.5;
+/* Wave texture: Bands or Rings, Sin/Saw/Triangle profile, one of four
+   directional layouts, per-detail distortion octaves */
+float spx_wave(vec3 p, float scale, float dist, float detail, float wtype, float profile, float dir){
+  int ty = int(wtype + 0.5);
+  int pf = int(profile + 0.5);
+  int dr = int(dir + 0.5);
+  p *= scale;
+  if (dist > 0.0001) {
+    p += dist * vec3(spx_fbm(p, detail, 0.5, 2.0));
+  }
+  vec2 rp = p.xy;
+  if (dr == 1)      { rp = vec2(p.y, 0.0); }
+  else if (dr == 2) { rp = vec2(p.z, 0.0); }
+  else if (dr == 3) { rp = vec2((p.x + p.y) * 0.7071068, 0.0); }
+  float x = ty == 1 ? length(p.xy) : rp.x;   /* Bands = projected coord, Rings = radial */
+  float fr = fract(x);
+  float v;
+  if (pf == 1)      v = fr;                          /* Saw */
+  else if (pf == 2) v = 1.0 - abs(fr * 2.0 - 1.0);     /* Triangle */
+  else              v = 0.5 + 0.5 * sin(x * 6.2831853); /* Sin */
+  return v;
 }
 
-float spx_gradient(vec3 p){ /* Blender gradient runs over x in [0,1] for UV/generated coords */ return clamp(p.x, 0.0, 1.0); }
+/* Gradient texture: linear/quadratic/ease/diagonal/spherical/quadratic-sphere/
+   radial, matching Blender's Gradient dropdown ordering */
+float spx_gradient(vec3 p, float gtype){
+  int t = int(gtype + 0.5);
+  if (t == 0) return clamp(p.x, 0.0, 1.0);
+  if (t == 1) return 1.0 - pow(1.0 - clamp(p.x, 0.0, 1.0), 2.0);
+  if (t == 2) return clamp(p.x, 0.0, 1.0) * clamp(p.x, 0.0, 1.0) * (3.0 - 2.0 * clamp(p.x, 0.0, 1.0));
+  if (t == 3) return clamp((p.x + p.y) * 0.5, 0.0, 1.0);
+  if (t == 4) return max(0.0, 1.0 - length(p) * 2.0);
+  if (t == 5) { float l = min(length(p) * 2.0, 1.0); return 1.0 - (1.0 - l) * (1.0 - l); }
+  return 1.0 - min(length(p.xy), 1.0);
+}
 
 vec3 spx_map(vec3 v, vec3 loc, vec3 rot, vec3 sc){
   v = (v - loc) * sc;
@@ -213,6 +298,7 @@ vec3 spx_principled(vec3 n, float r, float m){
   return mix(dielectric, metal, smoothstep(0.0, 1.0, mm));
 }
 
+float spx_ch(float v, int i){ return v; }
 float spx_ch(vec2 v, int i){ return i == 0 ? v.x : v.y; }
 float spx_ch(vec3 v, int i){ return i == 0 ? v.x : (i == 1 ? v.y : v.z); }
 float spx_ch(vec4 v, int i){ return i == 0 ? v.x : (i == 1 ? v.y : (i == 2 ? v.z : v.w)); }
@@ -265,7 +351,7 @@ void main(){
         if (st.graph.meta.mode === 'blender') {
           this._glassAlpha = null;
           const s = this.evalInput(outNode, 'Surface');
-          body = { expr: s ? s.code : 'vec3(0.32, 0.34, 0.4) * spx_diffuse(normalize(vNormalW))', alpha: this._glassAlpha || '1.0' };
+          body = { expr: s ? (this.coerce(s.code, s.type, 'vec3') || s.code) : 'vec3(0.32, 0.34, 0.4) * spx_diffuse(normalize(vNormalW))', alpha: this._glassAlpha || '1.0' };
         } else {
           /* unconnected sockets fall back to the master node's INPUT DEFAULTS
              (Base Color / Emission / Alpha widgets) so they have a visible effect */
@@ -479,22 +565,39 @@ void main() {
           }
           return this.coerce(ev.code, ev.type, target);
         }
-        // widget value? — fall back to the widget's schema default first so a
+        // widget value — fall back to the widget's schema default first so a
         // missing vector prop still emits vec3(...), never a bare scalar
         const wid = (schema.widgets || {})[name];
+        // a select widget emits the index of its chosen option (GLSL switch input)
+        if (wid && wid.kind === 'select') {
+          const chosen = node.props[name] !== undefined ? node.props[name] : wid.default;
+          return fmtNum(Math.max(0, (wid.options || []).indexOf(chosen)));
+        }
         if (node.props[name] !== undefined) {
           return this.literal(node.props[name], wid ? wid.kind : 'number');
         }
         if (wid && wid.kind !== undefined && wid.default !== undefined) {
           return this.literal(wid.default, wid.kind);
         }
-        // property value?
+        // property value? enum props emit their option index
         const p = (schema.props || {})[name];
         if (p) {
+          if (p.type === 'enum') {
+            return fmtNum(Math.max(0, p.options.indexOf(node.props[name] ?? p.default)));
+          }
           const v = node.props[name];
           return typeof v === 'number' ? fmtNum(v) : fmtNum(parseFloat(v) || 0);
         }
+        // missing input — emit a zero of the socket's declared type so vec3
+        // inputs (shader/vector/vector2) never collapse to a bare float
         warnings.push(`Missing input "${name}" on node ${node.id} — using 0`);
+        const inSocket = (schema.sockets.in || []).find((s) => s.name === name);
+        const it = inSocket ? GL_TYPE[inSocket.type] : null;
+        if (it === 'vec3') return 'vec3(0.0)';
+        if (it === 'vec2') return 'vec2(0.0)';
+        /* dynamic sockets: a bare float literal works for every consumer — a
+           float overload of spx_ch covers Split, and scalar arithmetic
+           promotes on use (Remap, SampleTexture source variants, etc.) */
         return '0.0';
       });
     },

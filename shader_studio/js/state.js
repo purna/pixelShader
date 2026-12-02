@@ -175,6 +175,7 @@
 
     loadGraph(graph) {
       this.graph = graph;
+      this.migrateGraph(this.graph);
       if (!Array.isArray(this.graph.variables)) this.graph.variables = [];
       this.selection.clear();
       this.selectedLink = null;
@@ -182,6 +183,30 @@
       this.emit('graph:reloaded');
       this.emit('variables:changed');
       this.emit('graph:changed');
+    },
+
+    /* schema migrations for graphs saved by older versions */
+    migrateGraph(graph) {
+      /* Blender 4.x Noise Texture renamed its Factor output (was "Fac") */
+      const ren = (graph.links || graph.connections || []);
+      ren.forEach((c) => {
+        if (c.from && c.from.port === 'Fac') {
+          const n = (graph.nodes || []).find((x) => x.id === c.from.node);
+          if (n && n.type === 'ShaderNodeTexNoise') c.from.port = 'Factor';
+        }
+        if (c.to && c.to.port === 'Fac') {
+          const n = (graph.nodes || []).find((x) => x.id === c.to.node);
+          if (n && n.type === 'ShaderNodeTexNoise') c.to.port = 'Factor';
+        }
+      });
+      /* older saved graphs lack the new blender-mode widget props */
+      (graph.nodes || []).forEach((n) => {
+        if (n.type === 'ShaderNodeTexNoise' && n.props) {
+          if (n.props.Dimension === undefined) n.props.Dimension = '3D';
+          if (n.props.NoiseType === undefined) n.props.NoiseType = 'fBM';
+          if (n.props.Normalize === undefined) n.props.Normalize = true;
+        }
+      });
     },
 
     /* ---------- variables ---------- */

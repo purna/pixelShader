@@ -136,7 +136,7 @@
    "unity": "FresnelEffect",
    "strategy": "equivalent",
    "socketMap": {
-    "Fac": "Out"
+    "Factor": "Out"
    },
    "notes": "Blender uses IOR; Unity uses Power \u2014 the converter converts IOR to an equivalent Power."
   },
@@ -145,9 +145,9 @@
    "strategy": "equivalent",
    "socketMap": {
     "Vector": "UV",
-    "Fac": "Out"
+    "Factor": "Out"
    },
-   "notes": "Blender 3D noise vs Unity 2D gradient noise; Detail/Roughness are folded into Scale."
+   "notes": "Blender 4.x Noise Texture vs Unity Gradient Noise; only Scale survives (Detail/Roughness/Lacunarity/Distortion have no Unity counterpart)."
   },
   "ShaderNodeTexVoronoi": {
    "unity": "Voronoi",
@@ -386,7 +386,7 @@
    "strategy": "equivalent",
    "socketMap": {
     "UV": "Vector",
-    "Out": "Fac"
+    "Out": "Factor"
    }
   },
   "Voronoi": {

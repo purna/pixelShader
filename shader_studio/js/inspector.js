@@ -276,6 +276,13 @@
           holder.innerHTML = `<input type="number" step="0.01" min="${w.min ?? ''}" max="${w.max ?? ''}" value="${num(val)}">`;
           holder.querySelector('input').addEventListener('change', (e) => commit(parseFloat(e.target.value)));
         }
+      } else if (w.kind === 'select') {
+        holder.innerHTML = `<select>${(w.options || []).map((o) =>
+          `<option value="${esc(o)}" ${val === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+        holder.querySelector('select').addEventListener('change', (e) => commit(e.target.value));
+      } else if (w.kind === 'checkbox') {
+        holder.innerHTML = `<input type="checkbox" ${val ? 'checked' : ''}>`;
+        holder.querySelector('input').addEventListener('change', (e) => commit(e.target.checked));
       } else if (w.kind === 'color') {
         holder.innerHTML = `<input type="color" value="${esc(val || '#000000')}">`;
         holder.querySelector('input').addEventListener('input', (e) => commit(e.target.value));
