@@ -258,7 +258,7 @@
       const row = document.createElement('div');
       row.className = 'prop-row';
       const label = document.createElement('label');
-      label.textContent = key;
+      label.textContent = w.label || key;
       row.appendChild(label);
       const holder = document.createElement('span');
       holder.className = 'prop-widget';

@@ -62,7 +62,7 @@
           row.className = 'socket-row prop-widget-row';
           const label = document.createElement('span');
           label.className = 's-name';
-          label.textContent = key;
+          label.textContent = w.label || key;
           row.appendChild(label);
           const widget = this.widgetFor(node, { name: key, type: w.kind === 'color' ? 'Color' : 'Value' });
           if (widget) { widget.classList.add('inline-widget'); row.appendChild(widget); }

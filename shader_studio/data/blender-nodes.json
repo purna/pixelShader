@@ -442,6 +442,18 @@
     }
    },
    "widgets": {
+ "blend_type": {
+  "kind": "select",
+  "label": "Blend",
+  "options": [
+   "MIX",
+   "ADD",
+   "MULTIPLY",
+   "SCREEN",
+   "OVERLAY"
+  ],
+  "default": "MIX"
+ },
     "Fac": {
      "kind": "slider",
      "min": 0,
