@@ -536,6 +536,11 @@ void main() {
 
         const rule = this.pickRule(schema, node, portName);
         const result = this.evalRule(node, schema, rule, outSocket);
+        /* Math node "Clamp" checkbox (Blender use_clamp) — clamps the result
+           to 0..1 like Blender's Math node does */
+        if (node.type === 'ShaderNodeMath' && node.props.use_clamp) {
+          result.code = `clamp(${result.code}, 0.0, 1.0)`;
+        }
         /* a node whose emit is scalar but whose socket is vector-typed
            (VectorMath LENGTH/DISTANCE/DOT_PRODUCT, Split, etc.) must report
            the socket's type so downstream coercions don't mislabel it */

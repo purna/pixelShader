@@ -203,3 +203,8 @@
 
 .socket.socket-hover { transform: scale(1.45); box-shadow: 0 0 0 3px var(--accent-soft); }
 .socket.socket-invalid { filter: grayscale(1); opacity: 0.5; }
+/* inputs the active operation does not use (Blender hides them too) */
+.socket-row.socket-unused .socket { visibility: hidden; }
+.socket-row.socket-unused .s-name,
+.socket-row.socket-unused .iw { display: none; }
+.socket-row.socket-unused { min-height: 0; height: 5px; opacity: 0.35; }

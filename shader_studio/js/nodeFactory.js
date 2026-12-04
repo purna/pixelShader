@@ -44,7 +44,12 @@
       el.appendChild(body);
 
       if (schema) {
-        (schema.sockets.in || []).forEach((s) => body.appendChild(this.socketRow(node, s, 'in')));
+        const needed = this.activeInputs(node, schema);
+        (schema.sockets.in || []).forEach((s) => {
+          const row = this.socketRow(node, s, 'in');
+          body.appendChild(row);
+          if (needed && !needed.has(s.name)) row.classList.add('socket-unused');
+        });
         /* Blender-style gradient strip sits between the Fac input and Color output */
         if (node.type === 'ShaderNodeValToRGB') {
           this.ensureStops(node);
@@ -256,6 +261,22 @@
       }
     },
 
+    /* names of input sockets the ACTIVE emit template actually references
+       (Math/VectorMath: Blender only reveals Value_002 / Scale for certain
+       operations) — null when the node doesn't switch by prop */
+    activeInputs(node, schema) {
+      const emit = schema.emit || {};
+      const hasVariants = Object.keys(emit).some((k) => /^[a-z_]+\./.test(k));
+      if (!hasVariants || !window.GlslGen) return null;
+      const rule = window.GlslGen.pickRule(schema, node, (schema.sockets.out[0] || {}).name); // active variant
+      const refs = new Set();
+      const scan = (g) => { String(g || '').replace(/\{([^}]+)\}/g, (_, n) => refs.add(n)); };
+      if (rule.kind === 'switch') {
+        Object.values(rule.cases || {}).forEach((c) => scan(c.glsl));
+      } else scan(rule.glsl);
+      return refs;
+    },
+
     update(node) {
       const el = this.el(node.id);
       if (!el) return;
@@ -263,6 +284,15 @@
       const schema = window.State.nodeSchema(node.type);
       if (title && schema) title.textContent = node.props.__title || schema.title;
       this.position(el, node);
+      /* re-evaluate which inputs the active operation shows */
+      const needed = this.activeInputs(node, schema);
+      if (needed) {
+        el.querySelectorAll('.socket-row[data-dir="in"]').forEach((row) => {
+          const name = row.dataset.port;
+          const connected = !!window.State.linkTo(node.id, name);
+          row.classList.toggle('socket-unused', !connected && name && !needed.has(name));
+        });
+      }
       this.refreshWidgets(node.id);
       el.querySelectorAll('.ramp-strip').forEach((s) => s._redraw && s._redraw());
       const chip = el.querySelector('.var-chip');

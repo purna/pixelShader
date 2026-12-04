@@ -442,18 +442,18 @@
     }
    },
    "widgets": {
- "blend_type": {
-  "kind": "select",
-  "label": "Blend",
-  "options": [
-   "MIX",
-   "ADD",
-   "MULTIPLY",
-   "SCREEN",
-   "OVERLAY"
-  ],
-  "default": "MIX"
- },
+    "blend_type": {
+     "kind": "select",
+     "label": "Blend",
+     "options": [
+      "MIX",
+      "ADD",
+      "MULTIPLY",
+      "SCREEN",
+      "OVERLAY"
+     ],
+     "default": "MIX"
+    },
     "Fac": {
      "kind": "slider",
      "min": 0,
@@ -1492,9 +1492,17 @@
       "SQRT",
       "PINGPONG",
       "RADIANS",
-      "DEGREES"
+      "DEGREES",
+      "MULTIPLY_ADD",
+      "WRAP",
+      "SNAP"
      ],
      "default": "ADD"
+    },
+    "use_clamp": {
+     "type": "boolean",
+     "label": "Clamp",
+     "default": false
     }
    },
    "widgets": {
@@ -1509,6 +1517,17 @@
      "min": -100,
      "max": 100,
      "default": 0.5
+    },
+    "Value_002": {
+     "kind": "number",
+     "min": -100,
+     "max": 100,
+     "default": 0.0
+    },
+    "use_clamp": {
+     "kind": "checkbox",
+     "label": "Clamp",
+     "default": false
     }
    },
    "emit": {
@@ -1566,6 +1585,14 @@
      {
       "name": "Vector_001",
       "type": "vector"
+     },
+     {
+      "name": "Vector_002",
+      "type": "vector"
+     },
+     {
+      "name": "Scale",
+      "type": "float"
      }
     ],
     "out": [
@@ -1638,6 +1665,22 @@
     "operation.FACEFORWARD": "spx_faceforward(({Vector}), ({Vector_001}))",
     "operation.PROJECT": "spx_project(({Vector}), ({Vector_001}))",
     "operation.REFLECT": "spx_reflectv(({Vector}), ({Vector_001}))"
+   },
+   "widgets": {
+    "Vector_002": {
+     "kind": "vector3",
+     "default": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Scale": {
+     "kind": "number",
+     "min": 0.001,
+     "max": 100,
+     "default": 1.0
+    }
    }
   },
   "ShaderNodeMapRange": {
@@ -2122,11 +2165,11 @@
     "cases": {
      "Fac": {
       "kind": "expr",
-      "glsl": "spx_brick({Vector}, {Scale}, vec2(0.0), {Mortar_Size})"
+      "glsl": "spx_brick({Vector}, {Scale}, vec2(0.0), {Mortar Size})"
      },
      "Color": {
       "kind": "expr",
-      "glsl": "mix(mix({Color1}, {Color2}, spx_hash(vec3(floor({Vector}.xy * {Scale} * vec2(2.0,4.0)) , 0.0))), {Mortar}, 1.0 - spx_brick({Vector}, {Scale}, vec2(0.0), {Mortar_Size}))"
+      "glsl": "mix(mix({Color1}, {Color2}, spx_hash(vec3(floor({Vector}.xy * {Scale} * vec2(2.0,4.0)) , 0.0))), {Mortar}, 1.0 - spx_brick({Vector}, {Scale}, vec2(0.0), {Mortar Size}))"
      }
     }
    }
