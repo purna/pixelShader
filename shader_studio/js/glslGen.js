@@ -318,6 +318,11 @@ vec3 spx_bump(vec3 n, float h, float s){
   return normalize(n + t * (h - 0.5) * s * 0.8 + cross(t, n) * (h - 0.5) * s * 0.4);
 }
 
+/* spx_bumpG (the derivative-based gradient bump used by the Bump node) is
+   injected by compile() — it needs the OES_standard_derivatives extension,
+   which ANGLE only accepts when '#extension … : enable' appears in the same
+   shader, so it cannot live in the static preamble. */
+
 vec3 spx_diffuse(vec3 n){
   /* calibrated against the EEVEE reference renders (Filmic view transform
      applied): world is a single HDRI at strength 1 — the display profiles
@@ -352,11 +357,14 @@ vec3 spx_principled(vec3 n, float r, float m){
   float mm = clamp(m, 0.0, 1.0);
   vec3 dielectric = spx_diffuse(n) * (1.0 - mm * 0.55)
        + spx_glossy(n, r) * (0.3 + mm * 0.7);
-  /* metals reflect the (blurred) environment instead of shading it:
-     solved jointly on experimental 1/25/75 — metallic best-L ≈ 0.9–1.05,
-     i.e. the studio environment's average radiance, not the full light */
-  float sky = clamp(dot(n, spx_L1) * 0.5 + 0.5, 0.0, 1.0);
-  vec3 metal = vec3(0.66 + 0.256 * sky)
+  /* metals reflect the (blurred) environment instead of shading it.
+     The studio environment is a bright softbox overhead and a dark floor,
+     sampled along the actual reflection vector so curved surfaces pick up
+     the vertical falloff the EEVEE references show (dark bottom 0.46,
+     bright top 0.85 display) */
+  vec3 rd = reflect(-spx_V, n);
+  float up = smoothstep(-0.25, 0.55, rd.y);
+  vec3 metal = vec3(mix(0.42, 1.75, up))
              + spx_glossy(n, r) * (0.15 + 0.25 * (1.0 - r));
   return mix(dielectric, metal, smoothstep(0.0, 1.0, mm));
 }
@@ -433,12 +441,30 @@ void main(){
         return { error: String(err.message || err), shader: null, code: '' };
       }
 
-      const shader = `precision highp float;
+      /* derivative-based bump: enable the extension and inject the gradient
+         helper; without the extension fall back to the cheap tilt */
+      const usesBump = st.graph.nodes.some((n) => n.type === 'ShaderNodeBump');
+      const derivExt = !!(window.Preview && window.Preview.gl && window.Preview.gl.getExtension('OES_standard_derivatives'));
+      const needsDeriv = usesBump && derivExt;
+      const extLine = needsDeriv ? '#extension GL_OES_standard_derivatives : enable\n' : '';
+      const bumpGL = needsDeriv
+        ? `vec3 spx_bumpG(vec3 n, float h, float s){
+  vec3 dx = dFdx(vPosW), dy = dFdy(vPosW);
+  float hx = dFdx(h), hy = dFdy(h);
+  float lx = max(length(dx), 1e-5), ly = max(length(dy), 1e-5);
+  vec3 t1 = normalize(dx - n * dot(dx, n));
+  vec3 t2 = normalize(dy - n * dot(dy, n));
+  return normalize(n - s * 2.0 * (hx / lx * t1 + hy / ly * t2));
+}`
+        : `vec3 spx_bumpG(vec3 n, float h, float s){ return spx_bump(n, h, s); }`;
+
+      const shader = `${extLine}precision highp float;
 varying vec2 vUv;
 varying vec3 vNormalW;
 varying vec3 vPosW;
 uniform float uTime;
 ${PREAMBLE.trim()}
+${bumpGL}
 void main() {
   vec3 c = spx_filmic(${body.expr});
   gl_FragColor = vec4(clamp(c, 0.0, 1.0), ${body.alpha});
@@ -492,13 +518,17 @@ void main() {
         /* Glass BSDF — fresnel-weighted tint; also reports an alpha channel so
            the checkerboard shows through the transparent centre */
         if (node.type === 'ShaderNodeBsdfGlass') {
+          /* Absorbing glass on the white studio backdrop: transmission is the
+             tint over a dimmed white environment — this is what the EEVEE
+             reference spheres show (colored glass reads dark and saturated,
+             like glass 1/5/23), with fresnel edges and a specular streak */
           const edge = '(1.0 - abs(dot(normalize(vNormalW), spx_V)))';
           const expr = '(' + this.substitute(node, schema,
-            '({Color} * mix(spx_diffuse(normalize(vNormalW)), vec3(1.0), pow(' + edge + ', 2.0)) + spx_glossy(normalize(vNormalW), {Roughness}) * (0.6 + pow(' + edge + ', 3.0)))',
+            '({Color} * (0.2 + 0.3 * pow(' + edge + ', 4.0)) + spx_glossy(normalize(vNormalW), {Roughness}) * (0.35 + 0.8 * pow(' + edge + ', 6.0)))',
             outSocket) + ')';
           const ior = typeof node.props.IOR === 'number' ? node.props.IOR : 1.45;
           const rough = typeof node.props.Roughness === 'number' ? node.props.Roughness : 0.0;
-          this._glassAlpha = `clamp(0.2 + ${Math.min(1, Math.max(0, 1 - 1 / ior)).toFixed(3)} * pow(${edge}, 3.0) + ${fmtNum(rough)} * 0.4, 0.0, 1.0)`;
+          this._glassAlpha = `clamp(0.9 + 0.1 * pow(${edge}, 6.0), 0.0, 1.0)`;
           codeLines.push({ id: node.id, title: node.props.__title || schema.title, type: node.type, line: expr });
           return this.remember(key, { code: expr, type: 'vec3' });
         }

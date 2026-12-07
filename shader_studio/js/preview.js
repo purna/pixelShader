@@ -15,6 +15,7 @@
       const gl = canvas.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: true });
       if (!gl) { this.error = 'WebGL not available'; return; }
       this.gl = gl;
+      gl.getExtension('OES_standard_derivatives');
       gl.enable(gl.DEPTH_TEST);
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);

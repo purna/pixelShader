@@ -1860,7 +1860,7 @@
    },
    "emit": {
     "kind": "expr",
-    "glsl": "spx_bump(normalize(vNormalW), {Height}, {Strength})"
+    "glsl": "spx_bumpG(normalize(vNormalW), {Height}, {Strength})"
    }
   },
   "ShaderNodeNormalMap": {
