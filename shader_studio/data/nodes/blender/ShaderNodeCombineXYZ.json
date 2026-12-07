@@ -1,0 +1,65 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeCombineXYZ",
+  "title": "Combine XYZ",
+  "category": "converter",
+  "description": "Combines X, Y and Z into a vector",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Converter"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "X",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Y",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Z",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Vector",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "vec3({X}, {Y}, {Z})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "unityEquivalent": "Combine",
+    "strategy": "direct",
+    "socketMap": {
+      "X": "R",
+      "Y": "G",
+      "Z": "B"
+    },
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": null
+  },
+  "instructions": "Node: Combine XYZ\n\nWhat it does: Combines X, Y and Z into a vector\n\nInputs:\n  - X \u2014 Float (Value)\n  - Y \u2014 Float (Value)\n  - Z \u2014 Float (Value)\n\nOutputs:\n  - Vector \u2014 Vector (vec3)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

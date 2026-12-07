@@ -1,0 +1,56 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeValue",
+  "title": "Value",
+  "category": "input",
+  "description": "A single floating-point value",
+  "categoriesColor": {
+    "color": "#8b5cf6",
+    "label": "Input"
+  },
+  "sockets": {
+    "in": [],
+    "out": [
+      {
+        "name": "Value",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Value",
+      "kind": "number",
+      "label": "Value",
+      "default": 0.5,
+      "min": -100,
+      "max": 100
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "{Value}"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "unityEquivalent": "Float",
+    "strategy": "direct",
+    "socketMap": {
+      "Value": "Out"
+    },
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": null
+  },
+  "instructions": "Node: Value\n\nWhat it does: A single floating-point value\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Value \u2014 number, default 0.5, range -100..100\n\nOutputs:\n  - Value \u2014 Float (Value)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

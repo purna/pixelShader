@@ -1,0 +1,43 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "ViewDirection",
+  "title": "View Direction",
+  "category": "input",
+  "description": "Normalized direction from the fragment to the camera (world space)",
+  "categoriesColor": {
+    "color": "#8b5cf6",
+    "label": "Input"
+  },
+  "sockets": {
+    "in": [],
+    "out": [
+      {
+        "name": "Out",
+        "type": "vector3",
+        "typeLabel": "vector3"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "normalize(spx_V - vPosW)"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeNewGeometry",
+    "strategy": "equivalent",
+    "socketMap": {
+      "Out": "Incoming"
+    },
+    "notes": "Unity View Direction approximated with Geometry Incoming; flagged."
+  },
+  "instructions": "Node: View Direction\n\nWhat it does: Normalized direction from the fragment to the camera (world space)\n\nOutputs:\n  - Out \u2014 vector3",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

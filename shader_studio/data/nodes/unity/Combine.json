@@ -1,0 +1,66 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Combine",
+  "title": "Combine",
+  "category": "utility",
+  "description": "Combines R, G, B and A into a vector",
+  "categoriesColor": {
+    "color": "#64748b",
+    "label": "Utility"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "R",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "G",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "B",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "A",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Out",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "vec4({R}, {G}, {B}, {A})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeCombineXYZ",
+    "strategy": "equivalent",
+    "socketMap": {
+      "R": "X",
+      "G": "Y",
+      "B": "Z"
+    },
+    "notes": "Alpha channel is dropped."
+  },
+  "instructions": "Node: Combine\n\nWhat it does: Combines R, G, B and A into a vector\n\nInputs:\n  - R \u2014 Float (Value)\n  - G \u2014 Float (Value)\n  - B \u2014 Float (Value)\n  - A \u2014 Float (Value)\n\nOutputs:\n  - Out \u2014 Dynamic (Float/Vector/Color)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

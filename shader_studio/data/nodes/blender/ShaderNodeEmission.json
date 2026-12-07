@@ -1,0 +1,71 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeEmission",
+  "title": "Emission",
+  "category": "shader",
+  "description": "Self-illuminated light emission",
+  "categoriesColor": {
+    "color": "#2f9e6e",
+    "label": "Shader"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Color",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      },
+      {
+        "name": "Strength",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Emission",
+        "type": "shader",
+        "typeLabel": "Shader"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Color",
+      "kind": "color",
+      "label": "Color",
+      "default": "#ff7a3c"
+    },
+    {
+      "name": "Strength",
+      "kind": "slider",
+      "label": "Strength",
+      "default": 1.0,
+      "min": 0,
+      "max": 10
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "({Color} * {Strength})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "unityEquivalent": null,
+    "strategy": "aggregated",
+    "socketMap": null,
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": "Emission node folded into Fragment Emission port."
+  },
+  "instructions": "Node: Emission\n\nWhat it does: Self-illuminated light emission\n\nInputs:\n  - Color \u2014 Color (vec3)\n  - Strength \u2014 Float (Value)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Color \u2014 color, default \"#ff7a3c\"\n  - Strength \u2014 slider, default 1.0, range 0..10\n\nOutputs:\n  - Emission \u2014 Shader",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

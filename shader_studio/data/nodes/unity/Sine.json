@@ -1,0 +1,52 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Sine",
+  "title": "Sine",
+  "category": "math",
+  "description": "Sine of In (radians)",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Math"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "In",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Out",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "sin({In})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeMath",
+    "strategy": "equivalent",
+    "socketMap": {
+      "A": "Value",
+      "B": "Value_001",
+      "In": "Value",
+      "Out": "Value"
+    },
+    "notes": "Unity Sine becomes Blender Math SINE."
+  },
+  "instructions": "Node: Sine\n\nWhat it does: Sine of In (radians)\n\nInputs:\n  - In \u2014 Dynamic (Float/Vector/Color)\n\nOutputs:\n  - Out \u2014 Dynamic (Float/Vector/Color)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

@@ -1,0 +1,106 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Remap",
+  "title": "Remap",
+  "category": "math",
+  "description": "Remaps input from one range to another",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Math"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "In",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      },
+      {
+        "name": "In Min",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "In Max",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Out Min",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Out Max",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Out",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "In Min",
+      "kind": "number",
+      "label": "In Min",
+      "default": 0.0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "In Max",
+      "kind": "number",
+      "label": "In Max",
+      "default": 1.0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "Out Min",
+      "kind": "number",
+      "label": "Out Min",
+      "default": 0.0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "Out Max",
+      "kind": "number",
+      "label": "Out Max",
+      "default": 1.0,
+      "min": -100,
+      "max": 100
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "spx_remap(({In}), {In Min}, {In Max}, {Out Min}, {Out Max})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeMapRange",
+    "strategy": "direct",
+    "socketMap": {
+      "In": "Value",
+      "In Min": "From Min",
+      "In Max": "From Max",
+      "Out Min": "To Min",
+      "Out Max": "To Max"
+    },
+    "notes": null
+  },
+  "instructions": "Node: Remap\n\nWhat it does: Remaps input from one range to another\n\nInputs:\n  - In \u2014 Dynamic (Float/Vector/Color)\n  - In Min \u2014 Float (Value)\n  - In Max \u2014 Float (Value)\n  - Out Min \u2014 Float (Value)\n  - Out Max \u2014 Float (Value)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - In Min \u2014 number, default 0.0, range -100..100\n  - In Max \u2014 number, default 1.0, range -100..100\n  - Out Min \u2014 number, default 0.0, range -100..100\n  - Out Max \u2014 number, default 1.0, range -100..100\n\nOutputs:\n  - Out \u2014 Dynamic (Float/Vector/Color)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

@@ -1,0 +1,94 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeValToRGB",
+  "title": "Color Ramp",
+  "category": "color",
+  "description": "Maps a value through a gradient of colors",
+  "categoriesColor": {
+    "color": "#d97706",
+    "label": "Color"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Fac",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Color",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      }
+    ]
+  },
+  "properties": [
+    {
+      "name": "interpolation",
+      "type": "enum",
+      "label": "Interpolation",
+      "default": "LINEAR",
+      "options": [
+        "LINEAR",
+        "EASE",
+        "CONSTANT"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "name": "Color1",
+      "kind": "color",
+      "label": "Color1",
+      "default": "#0b0d12"
+    },
+    {
+      "name": "Color2",
+      "kind": "color",
+      "label": "Color2",
+      "default": "#818cf8"
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "spx_ramp({Fac}, {Color1}, {Color2}, 1.0)"
+    ],
+    "variants": [
+      {
+        "property": "interpolation",
+        "value": "LINEAR",
+        "glsl": "spx_ramp({Fac}, {Color1}, {Color2}, 1.0)"
+      },
+      {
+        "property": "interpolation",
+        "value": "EASE",
+        "glsl": "spx_ramp({Fac}, {Color1}, {Color2}, 2.0)"
+      },
+      {
+        "property": "interpolation",
+        "value": "CONSTANT",
+        "glsl": "mix({Color1}, {Color2}, step(0.5, {Fac}))"
+      }
+    ]
+  },
+  "conversion": {
+    "unityEquivalent": "SampleGradient",
+    "strategy": "direct",
+    "socketMap": {
+      "Fac": "Time"
+    },
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": "Color Ramp becomes Sample Gradient."
+  },
+  "instructions": "Node: Color Ramp\n\nWhat it does: Maps a value through a gradient of colors\n\nInputs:\n  - Fac \u2014 Float (Value)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Color1 \u2014 color, default \"#0b0d12\"\n  - Color2 \u2014 color, default \"#818cf8\"\n\nProperties:\n  - Interpolation = \"LINEAR\" (LINEAR, EASE, CONSTANT)\n\nOutputs:\n  - Color \u2014 Color (vec3)",
+  "notes": "Full multi-stop ramp; piecewise mix chain; LINEAR/EASE/CONSTANT. Unity side becomes a 2-color SampleGradient (endpoints only).",
+  "preview": "color",
+  "sourceSchema": "data/blender-nodes.json"
+}

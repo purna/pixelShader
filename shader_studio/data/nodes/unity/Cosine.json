@@ -1,0 +1,52 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Cosine",
+  "title": "Cosine",
+  "category": "math",
+  "description": "Cosine of In (radians)",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Math"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "In",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Out",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "cos({In})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeMath",
+    "strategy": "equivalent",
+    "socketMap": {
+      "A": "Value",
+      "B": "Value_001",
+      "In": "Value",
+      "Out": "Value"
+    },
+    "notes": "Unity Cosine becomes Blender Math COSINE."
+  },
+  "instructions": "Node: Cosine\n\nWhat it does: Cosine of In (radians)\n\nInputs:\n  - In \u2014 Dynamic (Float/Vector/Color)\n\nOutputs:\n  - Out \u2014 Dynamic (Float/Vector/Color)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

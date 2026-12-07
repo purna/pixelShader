@@ -1,0 +1,86 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeBump",
+  "title": "Bump",
+  "category": "vector",
+  "description": "Generates a bump normal from a height value",
+  "categoriesColor": {
+    "color": "#0ea5e9",
+    "label": "Vector"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Strength",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Distance",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Height",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Normal",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Strength",
+      "kind": "slider",
+      "label": "Strength",
+      "default": 1.0,
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "Distance",
+      "kind": "number",
+      "label": "Distance",
+      "default": 1.0,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "name": "Height",
+      "kind": "slider",
+      "label": "Height",
+      "default": 0.5,
+      "min": 0,
+      "max": 1
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "spx_bump(normalize(vNormalW), {Height}, {Strength})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "unityEquivalent": null,
+    "strategy": "approximate",
+    "socketMap": null,
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": "Unity uses Normal From Height; approximated with a stub."
+  },
+  "instructions": "Node: Bump\n\nWhat it does: Generates a bump normal from a height value\n\nInputs:\n  - Strength \u2014 Float (Value)\n  - Distance \u2014 Float (Value)\n  - Height \u2014 Float (Value)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Strength \u2014 slider, default 1.0, range 0..2\n  - Distance \u2014 number, default 1.0, range 0..10\n  - Height \u2014 slider, default 0.5, range 0..1\n\nOutputs:\n  - Normal \u2014 Vector (vec3)",
+  "notes": "Screen-space bump via Strength/Distance from Height.",
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

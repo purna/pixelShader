@@ -1,0 +1,111 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeMapping",
+  "title": "Mapping",
+  "category": "converter",
+  "description": "Transforms coordinates with location, rotation and scale",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Converter"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Vector",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      },
+      {
+        "name": "Location",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      },
+      {
+        "name": "Rotation",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      },
+      {
+        "name": "Scale",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Vector",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Vector",
+      "kind": "vector3",
+      "label": "Vector",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Location",
+      "kind": "vector3",
+      "label": "Location",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Rotation",
+      "kind": "vector3",
+      "label": "Rotation",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Scale",
+      "kind": "vector3",
+      "label": "Scale",
+      "default": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "spx_map({Vector}, {Location}, {Rotation}, {Scale})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "unityEquivalent": "TilingAndOffset",
+    "strategy": "equivalent",
+    "socketMap": {
+      "Vector": "UV",
+      "Location": "Offset",
+      "Scale": "Tiling"
+    },
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": "Rotation component is dropped (reported)."
+  },
+  "instructions": "Node: Mapping\n\nWhat it does: Transforms coordinates with location, rotation and scale\n\nInputs:\n  - Vector \u2014 Vector (vec3)\n  - Location \u2014 Vector (vec3)\n  - Rotation \u2014 Vector (vec3)\n  - Scale \u2014 Vector (vec3)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Vector \u2014 vector3, default [0, 0, 0]\n  - Location \u2014 vector3, default [0, 0, 0]\n  - Rotation \u2014 vector3, default [0, 0, 0]\n  - Scale \u2014 vector3, default [1, 1, 1]\n\nOutputs:\n  - Vector \u2014 Vector (vec3)",
+  "notes": "Location\u2192Rotation(XYZ Euler deg)\u2192Scale, Blender order.",
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

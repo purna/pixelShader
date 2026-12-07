@@ -1,0 +1,50 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Length",
+  "title": "Length",
+  "category": "math",
+  "description": "Euclidean length of a vector",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Math"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "In",
+        "type": "vector3",
+        "typeLabel": "vector3"
+      }
+    ],
+    "out": [
+      {
+        "name": "Out",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "length({In})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeVectorMath",
+    "strategy": "equivalent",
+    "socketMap": {
+      "In": "Vector",
+      "Out": "Value"
+    },
+    "notes": "Unity Length becomes Blender Vector Math LENGTH."
+  },
+  "instructions": "Node: Length\n\nWhat it does: Euclidean length of a vector\n\nInputs:\n  - In \u2014 vector3\n\nOutputs:\n  - Out \u2014 Float (Value)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

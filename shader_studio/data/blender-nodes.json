@@ -1445,6 +1445,10 @@
      {
       "name": "Value_001",
       "type": "float"
+     },
+     {
+      "name": "Value_002",
+      "type": "float"
      }
     ],
     "out": [
@@ -1630,7 +1634,10 @@
       "REFRACT",
       "FACEFORWARD",
       "PROJECT",
-      "REFLECT"
+      "REFLECT",
+      "MULTIPLY_ADD",
+      "WRAP",
+      "SNAP"
      ],
      "default": "ADD"
     }

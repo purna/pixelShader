@@ -1,0 +1,50 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "SquareRoot",
+  "title": "Square Root",
+  "category": "math",
+  "description": "Square root of In",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Math"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "In",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Out",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "sqrt(max({In}, 0.0))"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeMath",
+    "strategy": "equivalent",
+    "socketMap": {
+      "In": "Value",
+      "Out": "Value"
+    },
+    "notes": "Unity Square Root becomes Blender Math SQRT."
+  },
+  "instructions": "Node: Square Root\n\nWhat it does: Square root of In\n\nInputs:\n  - In \u2014 Dynamic (Float/Vector/Color)\n\nOutputs:\n  - Out \u2014 Dynamic (Float/Vector/Color)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

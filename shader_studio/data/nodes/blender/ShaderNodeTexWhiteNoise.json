@@ -1,0 +1,81 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeTexWhiteNoise",
+  "title": "White Noise Texture",
+  "category": "texture",
+  "description": "Random value for each cell of a hash grid (1D/2D/3D/4D)",
+  "categoriesColor": {
+    "color": "#ec4899",
+    "label": "Texture"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Vector",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Value",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Color",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Vector",
+      "kind": "vector3",
+      "label": "Vector",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Dimension",
+      "kind": "select",
+      "label": "Dimension",
+      "default": "3D",
+      "options": [
+        "1D",
+        "2D",
+        "3D",
+        "4D"
+      ]
+    }
+  ],
+  "behavior": {
+    "kind": "switch (per output port)",
+    "templates": [],
+    "variants": [],
+    "cases": {
+      "Value": "spx_whitenoise({Vector}, {Dimension})",
+      "Color": "vec3(spx_hash(floor({Vector})), spx_hash(floor({Vector}) + 19.19), spx_hash(floor({Vector}) + 7.7))"
+    }
+  },
+  "conversion": {
+    "unityEquivalent": null,
+    "strategy": "approximate",
+    "socketMap": null,
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": "White Noise Texture has no Unity counterpart; flagged on convert."
+  },
+  "instructions": "Node: White Noise Texture\n\nWhat it does: Random value for each cell of a hash grid (1D/2D/3D/4D)\n\nInputs:\n  - Vector \u2014 Vector (vec3)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Vector \u2014 vector3, default [0, 0, 0]\n  - Dimension \u2014 select, default \"3D\"\n\nOutputs:\n  - Value \u2014 Float (Value)\n  - Color \u2014 Color (vec3)",
+  "notes": "Hash white noise, 1D-4D via Dimension widget. No Unity node equivalent (unsupported).",
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

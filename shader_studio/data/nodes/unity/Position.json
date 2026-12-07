@@ -1,0 +1,43 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Position",
+  "title": "Position",
+  "category": "input",
+  "description": "Vertex or fragment position",
+  "categoriesColor": {
+    "color": "#8b5cf6",
+    "label": "Input"
+  },
+  "sockets": {
+    "in": [],
+    "out": [
+      {
+        "name": "Out",
+        "type": "vector3",
+        "typeLabel": "vector3"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "vPosW"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeNewGeometry",
+    "strategy": "equivalent",
+    "socketMap": {
+      "Out": "Position"
+    },
+    "notes": null
+  },
+  "instructions": "Node: Position\n\nWhat it does: Vertex or fragment position\n\nOutputs:\n  - Out \u2014 vector3",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

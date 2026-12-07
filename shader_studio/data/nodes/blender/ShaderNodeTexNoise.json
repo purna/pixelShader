@@ -1,0 +1,167 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeTexNoise",
+  "title": "Noise Texture",
+  "category": "texture",
+  "description": "Blender's fractal Perlin noise \u2014 1D\u20134D, fBM/Multifractal/Hetero Terrain/Ridged Multifractal with Normalize, detail octaves, roughness/lacunarity, optional distortion warp",
+  "categoriesColor": {
+    "color": "#ec4899",
+    "label": "Texture"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Vector",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      },
+      {
+        "name": "Scale",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Detail",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Roughness",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Lacunarity",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Distortion",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Factor",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Color",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Vector",
+      "kind": "vector3",
+      "label": "Vector",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Scale",
+      "kind": "slider",
+      "label": "Scale",
+      "default": 5.0,
+      "min": 0.1,
+      "max": 24
+    },
+    {
+      "name": "Detail",
+      "kind": "slider",
+      "label": "Detail",
+      "default": 2.0,
+      "min": 0,
+      "max": 15
+    },
+    {
+      "name": "Roughness",
+      "kind": "slider",
+      "label": "Roughness",
+      "default": 0.5,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "Lacunarity",
+      "kind": "slider",
+      "label": "Lacunarity",
+      "default": 2.0,
+      "min": 1,
+      "max": 8
+    },
+    {
+      "name": "Distortion",
+      "kind": "slider",
+      "label": "Distortion",
+      "default": 0.0,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "name": "Dimension",
+      "kind": "select",
+      "label": "Dimension",
+      "default": "3D",
+      "options": [
+        "1D",
+        "2D",
+        "3D",
+        "4D"
+      ]
+    },
+    {
+      "name": "NoiseType",
+      "kind": "select",
+      "label": "Type",
+      "default": "fBM",
+      "options": [
+        "fBM",
+        "Multifractal",
+        "Hetero Terrain",
+        "Ridged Multifractal"
+      ]
+    },
+    {
+      "name": "Normalize",
+      "kind": "checkbox",
+      "label": "Normalize",
+      "default": true
+    }
+  ],
+  "behavior": {
+    "kind": "switch (per output port)",
+    "templates": [],
+    "variants": [],
+    "cases": {
+      "Factor": "spx_noisetex({Vector}, {Scale}, {Detail}, {Roughness}, {Lacunarity}, {Distortion}, {NoiseType}, {Normalize}, {Dimension})",
+      "Color": "vec3(spx_noisetex({Vector}, {Scale}, {Detail}, {Roughness}, {Lacunarity}, {Distortion}, {NoiseType}, {Normalize}, {Dimension}))"
+    }
+  },
+  "conversion": {
+    "unityEquivalent": "GradientNoise",
+    "strategy": "equivalent",
+    "socketMap": {
+      "Vector": "UV",
+      "Factor": "Out"
+    },
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": "Blender 4.x Noise Texture vs Unity Gradient Noise; only Scale survives (Detail/Roughness/Lacunarity/Distortion have no Unity counterpart)."
+  },
+  "instructions": "Node: Noise Texture\n\nWhat it does: Blender's fractal Perlin noise \u2014 1D\u20134D, fBM/Multifractal/Hetero Terrain/Ridged Multifractal with Normalize, detail octaves, roughness/lacunarity, optional distortion warp\n\nInputs:\n  - Vector \u2014 Vector (vec3)\n  - Scale \u2014 Float (Value)\n  - Detail \u2014 Float (Value)\n  - Roughness \u2014 Float (Value)\n  - Lacunarity \u2014 Float (Value)\n  - Distortion \u2014 Float (Value)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Vector \u2014 vector3, default [0, 0, 0]\n  - Scale \u2014 slider, default 5.0, range 0.1..24\n  - Detail \u2014 slider, default 2.0, range 0..15\n  - Roughness \u2014 slider, default 0.5, range 0..1\n  - Lacunarity \u2014 slider, default 2.0, range 1..8\n  - Distortion \u2014 slider, default 0.0, range 0..10\n  - Dimension \u2014 select, default \"3D\"\n  - Type \u2014 select, default \"fBM\"\n  - Normalize \u2014 checkbox, default true\n\nOutputs:\n  - Factor \u2014 Float (Value)\n  - Color \u2014 Color (vec3)",
+  "notes": "Blender 4.x parity: 1D-4D, noise types, normalize; calibrated against EEVEE probe.",
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

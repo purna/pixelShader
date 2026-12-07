@@ -1,0 +1,310 @@
+{
+  "engine": "blender",
+  "count": 38,
+  "nodes": [
+    {
+      "id": "ShaderNodeAddShader",
+      "title": "Add Shader",
+      "category": "shader",
+      "strategy": "approximate",
+      "equivalent": "Add",
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeBrightContrast",
+      "title": "Bright/Contrast",
+      "category": "color",
+      "strategy": "recipe",
+      "equivalent": null,
+      "hasRecipe": true
+    },
+    {
+      "id": "ShaderNodeBsdfDiffuse",
+      "title": "Diffuse BSDF",
+      "category": "shader",
+      "strategy": "aggregated",
+      "equivalent": null,
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeBsdfGlass",
+      "title": "Glass BSDF",
+      "category": "shader",
+      "strategy": "aggregated",
+      "equivalent": null,
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeBsdfGlossy",
+      "title": "Glossy BSDF",
+      "category": "shader",
+      "strategy": "aggregated",
+      "equivalent": null,
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeBsdfPrincipled",
+      "title": "Principled BSDF",
+      "category": "shader",
+      "strategy": "aggregated",
+      "equivalent": null,
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeBump",
+      "title": "Bump",
+      "category": "vector",
+      "strategy": "approximate",
+      "equivalent": null,
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeClamp",
+      "title": "Clamp",
+      "category": "converter",
+      "strategy": "equivalent",
+      "equivalent": "Clamp",
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeCombineXYZ",
+      "title": "Combine XYZ",
+      "category": "converter",
+      "strategy": "direct",
+      "equivalent": "Combine",
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeEmission",
+      "title": "Emission",
+      "category": "shader",
+      "strategy": "aggregated",
+      "equivalent": null,
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeFresnel",
+      "title": "Fresnel",
+      "category": "input",
+      "strategy": "equivalent",
+      "equivalent": "FresnelEffect",
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeGamma",
+      "title": "Gamma",
+      "category": "color",
+      "strategy": "recipe",
+      "equivalent": null,
+      "hasRecipe": true
+    },
+    {
+      "id": "ShaderNodeHueSaturation",
+      "title": "Hue/Saturation",
+      "category": "color",
+      "strategy": "recipe",
+      "equivalent": null,
+      "hasRecipe": true
+    },
+    {
+      "id": "ShaderNodeInvert",
+      "title": "Invert",
+      "category": "color",
+      "strategy": "recipe",
+      "equivalent": null,
+      "hasRecipe": true
+    },
+    {
+      "id": "ShaderNodeMapRange",
+      "title": "Map Range",
+      "category": "converter",
+      "strategy": "direct",
+      "equivalent": "Remap",
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeMapping",
+      "title": "Mapping",
+      "category": "converter",
+      "strategy": "equivalent",
+      "equivalent": "TilingAndOffset",
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeMath",
+      "title": "Math",
+      "category": "converter",
+      "strategy": "recipe",
+      "equivalent": null,
+      "hasRecipe": true
+    },
+    {
+      "id": "ShaderNodeMixRGB",
+      "title": "Mix Color",
+      "category": "color",
+      "strategy": "direct",
+      "equivalent": "Lerp",
+      "hasRecipe": true
+    },
+    {
+      "id": "ShaderNodeMixShader",
+      "title": "Mix Shader",
+      "category": "shader",
+      "strategy": "approximate",
+      "equivalent": "Lerp",
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeNewGeometry",
+      "title": "Geometry",
+      "category": "input",
+      "strategy": "equivalent",
+      "equivalent": "Position",
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeNormalMap",
+      "title": "Normal Map",
+      "category": "vector",
+      "strategy": "approximate",
+      "equivalent": null,
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeOutputMaterial",
+      "title": "Material Output",
+      "category": "output",
+      "strategy": "direct",
+      "equivalent": "FragmentOutput",
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeRGB",
+      "title": "RGB",
+      "category": "input",
+      "strategy": "direct",
+      "equivalent": "Color",
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeSeparateXYZ",
+      "title": "Separate XYZ",
+      "category": "converter",
+      "strategy": "direct",
+      "equivalent": "Split",
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeTexBrick",
+      "title": "Brick Texture",
+      "category": "texture",
+      "strategy": "approximate",
+      "equivalent": null,
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeTexChecker",
+      "title": "Checker Texture",
+      "category": "texture",
+      "strategy": "approximate",
+      "equivalent": "SampleTexture2D",
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeTexCoord",
+      "title": "Texture Coordinate",
+      "category": "input",
+      "strategy": "equivalent",
+      "equivalent": "UV",
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeTexGradient",
+      "title": "Gradient Texture",
+      "category": "texture",
+      "strategy": "equivalent",
+      "equivalent": "UV",
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeTexImage",
+      "title": "Image Texture",
+      "category": "texture",
+      "strategy": "direct",
+      "equivalent": "SampleTexture2D",
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeTexMagic",
+      "title": "Magic Texture",
+      "category": "texture",
+      "strategy": "approximate",
+      "equivalent": null,
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeTexNoise",
+      "title": "Noise Texture",
+      "category": "texture",
+      "strategy": "equivalent",
+      "equivalent": "GradientNoise",
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeTexVoronoi",
+      "title": "Voronoi Texture",
+      "category": "texture",
+      "strategy": "direct",
+      "equivalent": "Voronoi",
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeTexWave",
+      "title": "Wave Texture",
+      "category": "texture",
+      "strategy": "approximate",
+      "equivalent": null,
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeTexWhiteNoise",
+      "title": "White Noise Texture",
+      "category": "texture",
+      "strategy": "approximate",
+      "equivalent": null,
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeValToRGB",
+      "title": "Color Ramp",
+      "category": "color",
+      "strategy": "direct",
+      "equivalent": "SampleGradient",
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeValue",
+      "title": "Value",
+      "category": "input",
+      "strategy": "direct",
+      "equivalent": "Float",
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeVariable",
+      "title": "Variable",
+      "category": "input",
+      "strategy": "direct",
+      "equivalent": "Variable",
+      "hasRecipe": false
+    },
+    {
+      "id": "ShaderNodeVectorMath",
+      "title": "Vector Math",
+      "category": "converter",
+      "strategy": "recipe",
+      "equivalent": null,
+      "hasRecipe": true
+    }
+  ]
+}

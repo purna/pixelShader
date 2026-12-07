@@ -1,0 +1,85 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeTexImage",
+  "title": "Image Texture",
+  "category": "texture",
+  "description": "Samples a texture (procedural stand-in in the preview)",
+  "categoriesColor": {
+    "color": "#ec4899",
+    "label": "Texture"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Vector",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Color",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      },
+      {
+        "name": "Alpha",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ]
+  },
+  "properties": [
+    {
+      "name": "source",
+      "type": "enum",
+      "label": "Pattern",
+      "default": "CHECKER",
+      "options": [
+        "CHECKER",
+        "NOISE",
+        "STRIPES",
+        "DOTS"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "name": "Vector",
+      "kind": "vector3",
+      "label": "Vector",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "behavior": {
+    "kind": "switch (per output port)",
+    "templates": [],
+    "variants": [],
+    "cases": {
+      "Color": "spx_checker({Vector})",
+      "Alpha": "1.0"
+    }
+  },
+  "conversion": {
+    "unityEquivalent": "SampleTexture2D",
+    "strategy": "direct",
+    "socketMap": {
+      "Vector": "UV",
+      "Color": "RGBA"
+    },
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": null
+  },
+  "instructions": "Node: Image Texture\n\nWhat it does: Samples a texture (procedural stand-in in the preview)\n\nInputs:\n  - Vector \u2014 Vector (vec3)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Vector \u2014 vector3, default [0, 0, 0]\n\nProperties:\n  - Pattern = \"CHECKER\" (CHECKER, NOISE, STRIPES, DOTS)\n\nOutputs:\n  - Color \u2014 Color (vec3)\n  - Alpha \u2014 Float (Value)",
+  "notes": "Image files emulate procedurally; source property generates CHECKER/DOTS/NOISE/STRIPES patterns.",
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

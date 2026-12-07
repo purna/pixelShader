@@ -1,0 +1,43 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeOutputMaterial",
+  "title": "Material Output",
+  "category": "output",
+  "description": "Final output of the material graph",
+  "categoriesColor": {
+    "color": "#ef4444",
+    "label": "Output"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Surface",
+        "type": "shader",
+        "typeLabel": "Shader"
+      }
+    ],
+    "out": []
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "output",
+    "templates": [],
+    "variants": []
+  },
+  "conversion": {
+    "unityEquivalent": "FragmentOutput",
+    "strategy": "direct",
+    "socketMap": {},
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": "Material Output becomes the Fragment master node."
+  },
+  "instructions": "Node: Material Output\n\nWhat it does: Final output of the material graph\n\nInputs:\n  - Surface \u2014 Shader\n",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

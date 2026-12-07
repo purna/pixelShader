@@ -1,0 +1,89 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "TilingAndOffset",
+  "title": "Tiling And Offset",
+  "category": "uv",
+  "description": "Tiles and offsets UV coordinates",
+  "categoriesColor": {
+    "color": "#0ea5e9",
+    "label": "UV"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "UV",
+        "type": "vector2",
+        "typeLabel": "Vector 2"
+      },
+      {
+        "name": "Tiling",
+        "type": "vector2",
+        "typeLabel": "Vector 2"
+      },
+      {
+        "name": "Offset",
+        "type": "vector2",
+        "typeLabel": "Vector 2"
+      }
+    ],
+    "out": [
+      {
+        "name": "Out",
+        "type": "vector2",
+        "typeLabel": "Vector 2"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "UV",
+      "kind": "vector2",
+      "label": "UV",
+      "default": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Tiling",
+      "kind": "vector2",
+      "label": "Tiling",
+      "default": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Offset",
+      "kind": "vector2",
+      "label": "Offset",
+      "default": [
+        0,
+        0
+      ]
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "(({UV}) * ({Tiling}) + ({Offset}))"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeMapping",
+    "strategy": "direct",
+    "socketMap": {
+      "UV": "Vector",
+      "Tiling": "Scale",
+      "Offset": "Location"
+    },
+    "notes": null
+  },
+  "instructions": "Node: Tiling And Offset\n\nWhat it does: Tiles and offsets UV coordinates\n\nInputs:\n  - UV \u2014 Vector 2\n  - Tiling \u2014 Vector 2\n  - Offset \u2014 Vector 2\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - UV \u2014 vector2, default [0, 0]\n  - Tiling \u2014 vector2, default [1, 1]\n  - Offset \u2014 vector2, default [0, 0]\n\nOutputs:\n  - Out \u2014 Vector 2",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

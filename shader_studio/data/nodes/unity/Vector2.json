@@ -1,0 +1,60 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Vector2",
+  "title": "Vector 2",
+  "category": "input",
+  "description": "Constant 2D vector",
+  "categoriesColor": {
+    "color": "#8b5cf6",
+    "label": "Input"
+  },
+  "sockets": {
+    "in": [],
+    "out": [
+      {
+        "name": "Out",
+        "type": "vector2",
+        "typeLabel": "Vector 2"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "X",
+      "kind": "number",
+      "label": "X",
+      "default": 1.0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "Y",
+      "kind": "number",
+      "label": "Y",
+      "default": 1.0,
+      "min": -100,
+      "max": 100
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "vec2({X}, {Y})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeCombineXYZ",
+    "strategy": "equivalent",
+    "socketMap": {
+      "Out": "Vector"
+    },
+    "notes": "Z stays 0."
+  },
+  "instructions": "Node: Vector 2\n\nWhat it does: Constant 2D vector\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - X \u2014 number, default 1.0, range -100..100\n  - Y \u2014 number, default 1.0, range -100..100\n\nOutputs:\n  - Out \u2014 Vector 2",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

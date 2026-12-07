@@ -1,0 +1,59 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeAddShader",
+  "title": "Add Shader",
+  "category": "shader",
+  "description": "Adds two shaders together",
+  "categoriesColor": {
+    "color": "#2f9e6e",
+    "label": "Shader"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Shader1",
+        "type": "shader",
+        "typeLabel": "Shader"
+      },
+      {
+        "name": "Shader2",
+        "type": "shader",
+        "typeLabel": "Shader"
+      }
+    ],
+    "out": [
+      {
+        "name": "Shader",
+        "type": "shader",
+        "typeLabel": "Shader"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "({Shader1} + {Shader2})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "unityEquivalent": "Add",
+    "strategy": "approximate",
+    "socketMap": {
+      "Shader1": "A",
+      "Shader2": "B"
+    },
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": "Add Shader becomes Add; shader inputs resolve to their color sources."
+  },
+  "instructions": "Node: Add Shader\n\nWhat it does: Adds two shaders together\n\nInputs:\n  - Shader1 \u2014 Shader\n  - Shader2 \u2014 Shader\n\nOutputs:\n  - Shader \u2014 Shader",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

@@ -1,0 +1,62 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Smoothstep",
+  "title": "Smoothstep",
+  "category": "math",
+  "description": "Smooth interpolation between two edges",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Math"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Edge1",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      },
+      {
+        "name": "Edge2",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      },
+      {
+        "name": "In",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Out",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "smoothstep(({Edge1}), ({Edge2}), ({In}))"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeMapRange",
+    "strategy": "approximate",
+    "socketMap": {
+      "Edge1": "From Min",
+      "Edge2": "From Max",
+      "In": "Value",
+      "Out": "Result"
+    },
+    "notes": "Map Range with EASE interpolation approximates smoothstep."
+  },
+  "instructions": "Node: Smoothstep\n\nWhat it does: Smooth interpolation between two edges\n\nInputs:\n  - Edge1 \u2014 Dynamic (Float/Vector/Color)\n  - Edge2 \u2014 Dynamic (Float/Vector/Color)\n  - In \u2014 Dynamic (Float/Vector/Color)\n\nOutputs:\n  - Out \u2014 Dynamic (Float/Vector/Color)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

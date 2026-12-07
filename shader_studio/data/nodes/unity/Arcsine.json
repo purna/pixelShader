@@ -1,0 +1,52 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Arcsine",
+  "title": "Arcsine",
+  "category": "math",
+  "description": "Arcsine of In",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Math"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "In",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Out",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "asin(clamp({In}, -1.0, 1.0))"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeMath",
+    "strategy": "equivalent",
+    "socketMap": {
+      "A": "Value",
+      "B": "Value_001",
+      "In": "Value",
+      "Out": "Value"
+    },
+    "notes": "Unity Arcsine becomes Blender Math ARCSINE."
+  },
+  "instructions": "Node: Arcsine\n\nWhat it does: Arcsine of In\n\nInputs:\n  - In \u2014 Dynamic (Float/Vector/Color)\n\nOutputs:\n  - Out \u2014 Dynamic (Float/Vector/Color)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

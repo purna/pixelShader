@@ -1,0 +1,54 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeRGB",
+  "title": "RGB",
+  "category": "input",
+  "description": "A single color value",
+  "categoriesColor": {
+    "color": "#8b5cf6",
+    "label": "Input"
+  },
+  "sockets": {
+    "in": [],
+    "out": [
+      {
+        "name": "Color",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Color",
+      "kind": "color",
+      "label": "Color",
+      "default": "#818cf8"
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "{Color}"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "unityEquivalent": "Color",
+    "strategy": "direct",
+    "socketMap": {
+      "Color": "Out"
+    },
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": null
+  },
+  "instructions": "Node: RGB\n\nWhat it does: A single color value\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Color \u2014 color, default \"#818cf8\"\n\nOutputs:\n  - Color \u2014 Color (vec3)",
+  "notes": null,
+  "preview": "color",
+  "sourceSchema": "data/blender-nodes.json"
+}

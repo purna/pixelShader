@@ -1,0 +1,67 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeFresnel",
+  "title": "Fresnel",
+  "category": "input",
+  "description": "Dielectric fresnel \u2014 1 at grazing angles",
+  "categoriesColor": {
+    "color": "#8b5cf6",
+    "label": "Input"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "IOR",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Normal",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Fac",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "IOR",
+      "kind": "slider",
+      "label": "IOR",
+      "default": 1.45,
+      "min": 0.1,
+      "max": 4
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "spx_fresnel(normalize(vNormalW), {IOR})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "unityEquivalent": "FresnelEffect",
+    "strategy": "equivalent",
+    "socketMap": {
+      "Factor": "Out"
+    },
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": "Blender uses IOR; Unity uses Power \u2014 the converter converts IOR to an equivalent Power."
+  },
+  "instructions": "Node: Fresnel\n\nWhat it does: Dielectric fresnel \u2014 1 at grazing angles\n\nInputs:\n  - IOR \u2014 Float (Value)\n  - Normal \u2014 Vector (vec3)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - IOR \u2014 slider, default 1.45, range 0.1..4\n\nOutputs:\n  - Fac \u2014 Float (Value)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

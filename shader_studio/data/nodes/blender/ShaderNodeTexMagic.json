@@ -1,0 +1,95 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeTexMagic",
+  "title": "Magic Texture",
+  "category": "texture",
+  "description": "Psychedelic colour texture \u2014 layered warped sine turbulence",
+  "categoriesColor": {
+    "color": "#ec4899",
+    "label": "Texture"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Vector",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      },
+      {
+        "name": "Scale",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Distortion",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Fac",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Color",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Vector",
+      "kind": "vector3",
+      "label": "Vector",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Scale",
+      "kind": "slider",
+      "label": "Scale",
+      "default": 5.0,
+      "min": 0.1,
+      "max": 24
+    },
+    {
+      "name": "Distortion",
+      "kind": "slider",
+      "label": "Distortion",
+      "default": 2.0,
+      "min": 0,
+      "max": 10
+    }
+  ],
+  "behavior": {
+    "kind": "switch (per output port)",
+    "templates": [],
+    "variants": [],
+    "cases": {
+      "Fac": "spx_magic({Vector}, {Scale}, {Distortion})",
+      "Color": "spx_hsv2rgb(vec3(spx_magic({Vector}, {Scale}, {Distortion}), 1.0, 1.0))"
+    }
+  },
+  "conversion": {
+    "unityEquivalent": null,
+    "strategy": "approximate",
+    "socketMap": null,
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": "Magic Texture has no Unity counterpart; flagged on convert."
+  },
+  "instructions": "Node: Magic Texture\n\nWhat it does: Psychedelic colour texture \u2014 layered warped sine turbulence\n\nInputs:\n  - Vector \u2014 Vector (vec3)\n  - Scale \u2014 Float (Value)\n  - Distortion \u2014 Float (Value)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Vector \u2014 vector3, default [0, 0, 0]\n  - Scale \u2014 slider, default 5.0, range 0.1..24\n  - Distortion \u2014 slider, default 2.0, range 0..10\n\nOutputs:\n  - Fac \u2014 Float (Value)\n  - Color \u2014 Color (vec3)",
+  "notes": "Warped colour panels. No Unity node decomposition (unsupported).",
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

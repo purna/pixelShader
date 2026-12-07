@@ -1,0 +1,149 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeBrightContrast",
+  "title": "Bright/Contrast",
+  "category": "color",
+  "description": "Adjusts brightness and contrast of a color",
+  "categoriesColor": {
+    "color": "#d97706",
+    "label": "Color"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Color",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      },
+      {
+        "name": "Bright",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Contrast",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Color",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Color",
+      "kind": "color",
+      "label": "Color",
+      "default": "#c8ccd4"
+    },
+    {
+      "name": "Bright",
+      "kind": "number",
+      "label": "Bright",
+      "default": 0.0,
+      "min": -10,
+      "max": 10
+    },
+    {
+      "name": "Contrast",
+      "kind": "number",
+      "label": "Contrast",
+      "default": 0.0,
+      "min": -10,
+      "max": 10
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "spx_brightcontrast({Color}, {Bright}, {Contrast})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "unityEquivalent": null,
+    "strategy": "recipe",
+    "socketMap": null,
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": [
+      {
+        "nodes": [
+          {
+            "key": "sub",
+            "type": "Subtract",
+            "props": {
+              "B": 0.5
+            }
+          },
+          {
+            "key": "mul",
+            "type": "Multiply"
+          },
+          {
+            "key": "add",
+            "type": "Add",
+            "props": {
+              "B": 0.5
+            }
+          },
+          {
+            "key": "br",
+            "type": "Add"
+          }
+        ],
+        "internal": [
+          [
+            "sub",
+            "Out",
+            "mul",
+            "A"
+          ],
+          [
+            "mul",
+            "Out",
+            "add",
+            "A"
+          ],
+          [
+            "add",
+            "Out",
+            "br",
+            "A"
+          ]
+        ],
+        "inputs": {
+          "Color": [
+            "sub",
+            "A"
+          ]
+        },
+        "bakedProps": {
+          "mul.B": "Contrast",
+          "add.B": null,
+          "br.B": "Bright"
+        },
+        "outputs": {
+          "Color": [
+            "br",
+            "Out"
+          ]
+        },
+        "notes": "Blender's Bright/Contrast formula ((c-0.5)*contrast + 0.5) + bright rebuilt from Subtract + Multiply + Add + Add. Contrast/Bright are baked as constants at conversion time."
+      }
+    ],
+    "notes": "Blender's Bright/Contrast formula ((c-0.5)*contrast + 0.5) + bright rebuilt from Subtract + Multiply + Add + Add. Contrast/Bright are baked as constants at conversion time."
+  },
+  "instructions": "Node: Bright/Contrast\n\nWhat it does: Adjusts brightness and contrast of a color\n\nInputs:\n  - Color \u2014 Color (vec3)\n  - Bright \u2014 Float (Value)\n  - Contrast \u2014 Float (Value)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Color \u2014 color, default \"#c8ccd4\"\n  - Bright \u2014 number, default 0.0, range -10..10\n  - Contrast \u2014 number, default 0.0, range -10..10\n\nOutputs:\n  - Color \u2014 Color (vec3)",
+  "notes": "((c-0.5)*contrast+0.5)+bright \u2014 Blender formula. Converts to Subtract+Multiply+Add+Add with the two values baked.",
+  "preview": "color",
+  "sourceSchema": "data/blender-nodes.json"
+}

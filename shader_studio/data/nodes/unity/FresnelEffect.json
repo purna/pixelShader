@@ -1,0 +1,73 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "FresnelEffect",
+  "title": "Fresnel Effect",
+  "category": "artistic",
+  "description": "Reflectance increases at grazing angles",
+  "categoriesColor": {
+    "color": "#d97706",
+    "label": "Artistic"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Normal",
+        "type": "vector3",
+        "typeLabel": "vector3"
+      },
+      {
+        "name": "Power",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Out",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Normal",
+      "kind": "vector3",
+      "label": "Normal",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Power",
+      "kind": "slider",
+      "label": "Power",
+      "default": 3.0,
+      "min": 0.1,
+      "max": 12
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "pow(1.0 - clamp(dot(normalize(vNormalW), normalize(vec3(0.0, 0.6, 0.8))), 0.0, 1.0), {Power})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeFresnel",
+    "strategy": "equivalent",
+    "socketMap": {
+      "Out": "Fac"
+    },
+    "notes": "Unity Power converted to an equivalent Blender IOR."
+  },
+  "instructions": "Node: Fresnel Effect\n\nWhat it does: Reflectance increases at grazing angles\n\nInputs:\n  - Normal \u2014 vector3\n  - Power \u2014 Float (Value)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Normal \u2014 vector3, default [0, 0, 0]\n  - Power \u2014 slider, default 3.0, range 0.1..12\n\nOutputs:\n  - Out \u2014 Float (Value)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

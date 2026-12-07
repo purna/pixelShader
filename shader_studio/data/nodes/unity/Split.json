@@ -1,0 +1,71 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Split",
+  "title": "Split",
+  "category": "utility",
+  "description": "Splits a vector into R, G, B and A channels",
+  "categoriesColor": {
+    "color": "#64748b",
+    "label": "Utility"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "In",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ],
+    "out": [
+      {
+        "name": "R",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "G",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "B",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "A",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "switch (per output port)",
+    "templates": [],
+    "variants": [],
+    "cases": {
+      "R": "spx_ch(({In}), 0)",
+      "G": "spx_ch(({In}), 1)",
+      "B": "spx_ch(({In}), 2)",
+      "A": "spx_ch(({In}), 3)"
+    }
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeSeparateXYZ",
+    "strategy": "direct",
+    "socketMap": {
+      "In": "Vector",
+      "R": "X",
+      "G": "Y",
+      "B": "Z"
+    },
+    "notes": null
+  },
+  "instructions": "Node: Split\n\nWhat it does: Splits a vector into R, G, B and A channels\n\nInputs:\n  - In \u2014 Dynamic (Float/Vector/Color)\n\nOutputs:\n  - R \u2014 Float (Value)\n  - G \u2014 Float (Value)\n  - B \u2014 Float (Value)\n  - A \u2014 Float (Value)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

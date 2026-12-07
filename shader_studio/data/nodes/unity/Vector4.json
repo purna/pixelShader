@@ -1,0 +1,74 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Vector4",
+  "title": "Vector 4",
+  "category": "input",
+  "description": "Constant 4-component vector",
+  "categoriesColor": {
+    "color": "#8b5cf6",
+    "label": "Input"
+  },
+  "sockets": {
+    "in": [],
+    "out": [
+      {
+        "name": "Out",
+        "type": "vector4",
+        "typeLabel": "vector4"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "X",
+      "kind": "number",
+      "label": "X",
+      "default": 0.0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "Y",
+      "kind": "number",
+      "label": "Y",
+      "default": 0.0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "Z",
+      "kind": "number",
+      "label": "Z",
+      "default": 0.0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "W",
+      "kind": "number",
+      "label": "W",
+      "default": 0.0,
+      "min": -100,
+      "max": 100
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "vec4({X}, {Y}, {Z}, {W})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": null,
+    "strategy": "approximate",
+    "socketMap": null,
+    "notes": "Unity Vector 4 has no Blender counterpart; flagged."
+  },
+  "instructions": "Node: Vector 4\n\nWhat it does: Constant 4-component vector\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - X \u2014 number, default 0.0, range -100..100\n  - Y \u2014 number, default 0.0, range -100..100\n  - Z \u2014 number, default 0.0, range -100..100\n  - W \u2014 number, default 0.0, range -100..100\n\nOutputs:\n  - Out \u2014 vector4",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

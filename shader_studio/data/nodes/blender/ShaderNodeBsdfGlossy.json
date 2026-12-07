@@ -1,0 +1,71 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeBsdfGlossy",
+  "title": "Glossy BSDF",
+  "category": "shader",
+  "description": "Specular reflection with roughness control",
+  "categoriesColor": {
+    "color": "#2f9e6e",
+    "label": "Shader"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Color",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      },
+      {
+        "name": "Roughness",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "BSDF",
+        "type": "shader",
+        "typeLabel": "Shader"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Color",
+      "kind": "color",
+      "label": "Color",
+      "default": "#ffffff"
+    },
+    {
+      "name": "Roughness",
+      "kind": "slider",
+      "label": "Roughness",
+      "default": 0.2,
+      "min": 0,
+      "max": 1
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "({Color} * spx_glossy(normalize(vNormalW), {Roughness}))"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "unityEquivalent": null,
+    "strategy": "aggregated",
+    "socketMap": null,
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": "Glossy BSDF folded into Fragment Base Color (specular approximation)."
+  },
+  "instructions": "Node: Glossy BSDF\n\nWhat it does: Specular reflection with roughness control\n\nInputs:\n  - Color \u2014 Color (vec3)\n  - Roughness \u2014 Float (Value)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Color \u2014 color, default \"#ffffff\"\n  - Roughness \u2014 slider, default 0.2, range 0..1\n\nOutputs:\n  - BSDF \u2014 Shader",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

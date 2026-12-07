@@ -1,0 +1,63 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "SampleGradient",
+  "title": "Sample Gradient",
+  "category": "artistic",
+  "description": "Samples a color gradient at a time value",
+  "categoriesColor": {
+    "color": "#d97706",
+    "label": "Artistic"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Time",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Out",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "ColorA",
+      "kind": "color",
+      "label": "ColorA",
+      "default": "#0b0d12"
+    },
+    {
+      "name": "ColorB",
+      "kind": "color",
+      "label": "ColorB",
+      "default": "#818cf8"
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "spx_ramp(clamp({Time}, 0.0, 1.0), {ColorA}, {ColorB}, 1.0)"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeValToRGB",
+    "strategy": "direct",
+    "socketMap": {
+      "Time": "Fac",
+      "Out": "Color"
+    },
+    "notes": null
+  },
+  "instructions": "Node: Sample Gradient\n\nWhat it does: Samples a color gradient at a time value\n\nInputs:\n  - Time \u2014 Float (Value)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - ColorA \u2014 color, default \"#0b0d12\"\n  - ColorB \u2014 color, default \"#818cf8\"\n\nOutputs:\n  - Out \u2014 Color (vec3)",
+  "notes": "Two-colour gradient only (ColorA\u2192ColorB); inverse-maps to a 2-stop Colour Ramp.",
+  "preview": "color",
+  "sourceSchema": "data/unity-nodes.json"
+}

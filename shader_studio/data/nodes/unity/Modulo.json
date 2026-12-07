@@ -1,0 +1,57 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Modulo",
+  "title": "Modulo",
+  "category": "math",
+  "description": "A modulo B",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Math"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "A",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      },
+      {
+        "name": "B",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Out",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "spx_modwrap({A}, max(abs({B}), 0.0001) * sign({B}))"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeMath",
+    "strategy": "equivalent",
+    "socketMap": {
+      "A": "Value",
+      "B": "Value_001",
+      "In": "Value",
+      "Out": "Value"
+    },
+    "notes": "Unity Modulo becomes Blender Math MODULO."
+  },
+  "instructions": "Node: Modulo\n\nWhat it does: A modulo B\n\nInputs:\n  - A \u2014 Dynamic (Float/Vector/Color)\n  - B \u2014 Dynamic (Float/Vector/Color)\n\nOutputs:\n  - Out \u2014 Dynamic (Float/Vector/Color)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

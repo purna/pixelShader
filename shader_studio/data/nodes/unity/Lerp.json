@@ -1,0 +1,86 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Lerp",
+  "title": "Lerp",
+  "category": "math",
+  "description": "Linearly interpolates between A and B by T",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Math"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "A",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      },
+      {
+        "name": "B",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      },
+      {
+        "name": "T",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Out",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "A",
+      "kind": "number",
+      "label": "A",
+      "default": 0.0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "B",
+      "kind": "number",
+      "label": "B",
+      "default": 1.0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "T",
+      "kind": "slider",
+      "label": "T",
+      "default": 0.5,
+      "min": 0,
+      "max": 1
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "mix(({A}), ({B}), clamp({T}, 0.0, 1.0))"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeMixRGB",
+    "strategy": "direct",
+    "socketMap": {
+      "A": "Color1",
+      "B": "Color2",
+      "T": "Fac"
+    },
+    "notes": null
+  },
+  "instructions": "Node: Lerp\n\nWhat it does: Linearly interpolates between A and B by T\n\nInputs:\n  - A \u2014 Dynamic (Float/Vector/Color)\n  - B \u2014 Dynamic (Float/Vector/Color)\n  - T \u2014 Float (Value)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - A \u2014 number, default 0.0, range -100..100\n  - B \u2014 number, default 1.0, range -100..100\n  - T \u2014 slider, default 0.5, range 0..1\n\nOutputs:\n  - Out \u2014 Dynamic (Float/Vector/Color)",
+  "notes": "GLSL mix; T is clamped 0..1. Inverse-maps to Blender Mix Color (MIX).",
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

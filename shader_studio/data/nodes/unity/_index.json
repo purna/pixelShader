@@ -1,0 +1,430 @@
+{
+  "engine": "unity",
+  "count": 53,
+  "nodes": [
+    {
+      "id": "Absolute",
+      "title": "Absolute",
+      "category": "math",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "Add",
+      "title": "Add",
+      "category": "math",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "Arccosine",
+      "title": "Arccosine",
+      "category": "math",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "Arcsine",
+      "title": "Arcsine",
+      "category": "math",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "Arctangent",
+      "title": "Arctangent",
+      "category": "math",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "Bitangent",
+      "title": "Bitangent",
+      "category": "input",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeNewGeometry",
+      "hasRecipe": false
+    },
+    {
+      "id": "Ceiling",
+      "title": "Ceiling",
+      "category": "math",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "Clamp",
+      "title": "Clamp",
+      "category": "math",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeClamp",
+      "hasRecipe": false
+    },
+    {
+      "id": "Color",
+      "title": "Color",
+      "category": "input",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeRGB",
+      "hasRecipe": false
+    },
+    {
+      "id": "Combine",
+      "title": "Combine",
+      "category": "utility",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeCombineXYZ",
+      "hasRecipe": false
+    },
+    {
+      "id": "Cosine",
+      "title": "Cosine",
+      "category": "math",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "CrossProduct",
+      "title": "Cross Product",
+      "category": "math",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeVectorMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "Distance",
+      "title": "Distance",
+      "category": "math",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeVectorMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "Divide",
+      "title": "Divide",
+      "category": "math",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "DotProduct",
+      "title": "Dot Product",
+      "category": "math",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeVectorMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "Float",
+      "title": "Float",
+      "category": "input",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeValue",
+      "hasRecipe": false
+    },
+    {
+      "id": "Floor",
+      "title": "Floor",
+      "category": "math",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "Fraction",
+      "title": "Fraction",
+      "category": "math",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "FragmentOutput",
+      "title": "Fragment (Unlit Master)",
+      "category": "output",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeOutputMaterial",
+      "hasRecipe": false
+    },
+    {
+      "id": "FresnelEffect",
+      "title": "Fresnel Effect",
+      "category": "artistic",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeFresnel",
+      "hasRecipe": false
+    },
+    {
+      "id": "GradientNoise",
+      "title": "Gradient Noise",
+      "category": "procedural",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeTexNoise",
+      "hasRecipe": false
+    },
+    {
+      "id": "Length",
+      "title": "Length",
+      "category": "math",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeVectorMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "Lerp",
+      "title": "Lerp",
+      "category": "math",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeMixRGB",
+      "hasRecipe": false
+    },
+    {
+      "id": "Maximum",
+      "title": "Maximum",
+      "category": "math",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "Minimum",
+      "title": "Minimum",
+      "category": "math",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "Modulo",
+      "title": "Modulo",
+      "category": "math",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "Multiply",
+      "title": "Multiply",
+      "category": "math",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "NormalVector",
+      "title": "Normal Vector",
+      "category": "input",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeNewGeometry",
+      "hasRecipe": false
+    },
+    {
+      "id": "Normalize",
+      "title": "Normalize",
+      "category": "math",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeVectorMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "OneMinus",
+      "title": "One Minus",
+      "category": "math",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeInvert",
+      "hasRecipe": false
+    },
+    {
+      "id": "Position",
+      "title": "Position",
+      "category": "input",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeNewGeometry",
+      "hasRecipe": false
+    },
+    {
+      "id": "Power",
+      "title": "Power",
+      "category": "math",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "Remap",
+      "title": "Remap",
+      "category": "math",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeMapRange",
+      "hasRecipe": false
+    },
+    {
+      "id": "SampleGradient",
+      "title": "Sample Gradient",
+      "category": "artistic",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeValToRGB",
+      "hasRecipe": false
+    },
+    {
+      "id": "SampleTexture2D",
+      "title": "Sample Texture 2D",
+      "category": "uv",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeTexImage",
+      "hasRecipe": false
+    },
+    {
+      "id": "Saturate",
+      "title": "Saturate",
+      "category": "math",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeClamp",
+      "hasRecipe": false
+    },
+    {
+      "id": "Sine",
+      "title": "Sine",
+      "category": "math",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "Slider",
+      "title": "Slider",
+      "category": "input",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeValue",
+      "hasRecipe": false
+    },
+    {
+      "id": "Smoothstep",
+      "title": "Smoothstep",
+      "category": "math",
+      "strategy": "approximate",
+      "equivalent": "ShaderNodeMapRange",
+      "hasRecipe": false
+    },
+    {
+      "id": "Split",
+      "title": "Split",
+      "category": "utility",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeSeparateXYZ",
+      "hasRecipe": false
+    },
+    {
+      "id": "SquareRoot",
+      "title": "Square Root",
+      "category": "math",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "Step",
+      "title": "Step",
+      "category": "math",
+      "strategy": "approximate",
+      "equivalent": "ShaderNodeMapRange",
+      "hasRecipe": false
+    },
+    {
+      "id": "Subtract",
+      "title": "Subtract",
+      "category": "math",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "Tangent",
+      "title": "Tangent",
+      "category": "input",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeMath",
+      "hasRecipe": false
+    },
+    {
+      "id": "TilingAndOffset",
+      "title": "Tiling And Offset",
+      "category": "uv",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeMapping",
+      "hasRecipe": false
+    },
+    {
+      "id": "Time",
+      "title": "Time",
+      "category": "input",
+      "strategy": "approximate",
+      "equivalent": "ShaderNodeValue",
+      "hasRecipe": false
+    },
+    {
+      "id": "UV",
+      "title": "UV",
+      "category": "uv",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeTexCoord",
+      "hasRecipe": false
+    },
+    {
+      "id": "Variable",
+      "title": "Variable",
+      "category": "input",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeVariable",
+      "hasRecipe": false
+    },
+    {
+      "id": "Vector2",
+      "title": "Vector 2",
+      "category": "input",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeCombineXYZ",
+      "hasRecipe": false
+    },
+    {
+      "id": "Vector3",
+      "title": "Vector 3",
+      "category": "input",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeCombineXYZ",
+      "hasRecipe": false
+    },
+    {
+      "id": "Vector4",
+      "title": "Vector 4",
+      "category": "input",
+      "strategy": "approximate",
+      "equivalent": null,
+      "hasRecipe": false
+    },
+    {
+      "id": "ViewDirection",
+      "title": "View Direction",
+      "category": "input",
+      "strategy": "equivalent",
+      "equivalent": "ShaderNodeNewGeometry",
+      "hasRecipe": false
+    },
+    {
+      "id": "Voronoi",
+      "title": "Voronoi",
+      "category": "procedural",
+      "strategy": "direct",
+      "equivalent": "ShaderNodeTexVoronoi",
+      "hasRecipe": false
+    }
+  ]
+}

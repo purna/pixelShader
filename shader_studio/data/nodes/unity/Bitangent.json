@@ -1,0 +1,43 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Bitangent",
+  "title": "Bitangent",
+  "category": "input",
+  "description": "Bitangent (cross of normal and tangent)",
+  "categoriesColor": {
+    "color": "#8b5cf6",
+    "label": "Input"
+  },
+  "sockets": {
+    "in": [],
+    "out": [
+      {
+        "name": "Out",
+        "type": "vector3",
+        "typeLabel": "vector3"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "normalize(cross(vNormalW, normalize(cross(vNormalW, vec3(0.0,1.0,0.0)) + vec3(0.0001))))"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeNewGeometry",
+    "strategy": "equivalent",
+    "socketMap": {
+      "Out": "Normal"
+    },
+    "notes": "Unity Bitangent approximated from Geometry Normal (cross of normal and tangent); flagged."
+  },
+  "instructions": "Node: Bitangent\n\nWhat it does: Bitangent (cross of normal and tangent)\n\nOutputs:\n  - Out \u2014 vector3",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

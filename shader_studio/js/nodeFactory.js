@@ -265,27 +265,31 @@
        (Math/VectorMath: Blender only reveals Value_002 / Scale for certain
        operations) — null when the node doesn't switch by prop */
     activeInputs(node, schema) {
+      try {
+      if (!schema) return null;
       const emit = schema.emit || {};
       const hasVariants = Object.keys(emit).some((k) => /^[a-z_]+\./.test(k));
       if (!hasVariants || !window.GlslGen) return null;
-      const rule = window.GlslGen.pickRule(schema, node, (schema.sockets.out[0] || {}).name); // active variant
+      const outName = ((schema.sockets || {}).out || [])[0];
+      const rule = window.GlslGen.pickRule(schema, node, (outName || {}).name); // active variant
       const refs = new Set();
       const scan = (g) => { String(g || '').replace(/\{([^}]+)\}/g, (_, n) => refs.add(n)); };
       if (rule.kind === 'switch') {
         Object.values(rule.cases || {}).forEach((c) => scan(c.glsl));
       } else scan(rule.glsl);
       return refs;
+      } catch (_) { return null; }
     },
 
     update(node) {
       const el = this.el(node.id);
-      if (!el) return;
+      if (!el || !node) return;
       const title = el.querySelector('.nh-title');
       const schema = window.State.nodeSchema(node.type);
       if (title && schema) title.textContent = node.props.__title || schema.title;
       this.position(el, node);
       /* re-evaluate which inputs the active operation shows */
-      const needed = this.activeInputs(node, schema);
+      const needed = schema ? this.activeInputs(node, schema) : null;
       if (needed) {
         el.querySelectorAll('.socket-row[data-dir="in"]').forEach((row) => {
           const name = row.dataset.port;

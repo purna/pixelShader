@@ -1,0 +1,123 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeBsdfPrincipled",
+  "title": "Principled BSDF",
+  "category": "shader",
+  "description": "Physically-based surface shader \u2014 the default Blender material",
+  "categoriesColor": {
+    "color": "#2f9e6e",
+    "label": "Shader"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Base Color",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      },
+      {
+        "name": "Roughness",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Metallic",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Emission",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      },
+      {
+        "name": "Emission Strength",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Normal",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      }
+    ],
+    "out": [
+      {
+        "name": "BSDF",
+        "type": "shader",
+        "typeLabel": "Shader"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Base Color",
+      "kind": "color",
+      "label": "Base Color",
+      "default": "#c8ccd4"
+    },
+    {
+      "name": "Roughness",
+      "kind": "slider",
+      "label": "Roughness",
+      "default": 0.5,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "Metallic",
+      "kind": "slider",
+      "label": "Metallic",
+      "default": 0.0,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "Emission",
+      "kind": "color",
+      "label": "Emission",
+      "default": "#000000"
+    },
+    {
+      "name": "Emission Strength",
+      "kind": "slider",
+      "label": "Emission Strength",
+      "default": 1.0,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "name": "Normal",
+      "kind": "vector3",
+      "label": "Normal",
+      "default": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "(({Base Color} * spx_principled(length({Normal}) > 0.001 ? normalize({Normal}) : normalize(vNormalW), {Roughness}, {Metallic})) + ({Emission} * {Emission Strength}))"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "unityEquivalent": null,
+    "strategy": "aggregated",
+    "socketMap": null,
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": "Principled BSDF is folded into the Fragment master: its Base Color feeds Base Color, its Emission feeds Emission."
+  },
+  "instructions": "Node: Principled BSDF\n\nWhat it does: Physically-based surface shader \u2014 the default Blender material\n\nInputs:\n  - Base Color \u2014 Color (vec3)\n  - Roughness \u2014 Float (Value)\n  - Metallic \u2014 Float (Value)\n  - Emission \u2014 Color (vec3)\n  - Emission Strength \u2014 Float (Value)\n  - Normal \u2014 Vector (vec3)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Base Color \u2014 color, default \"#c8ccd4\"\n  - Roughness \u2014 slider, default 0.5, range 0..1\n  - Metallic \u2014 slider, default 0.0, range 0..1\n  - Emission \u2014 color, default \"#000000\"\n  - Emission Strength \u2014 slider, default 1.0, range 0..10\n  - Normal \u2014 vector3, default [0.0, 0.0, 0.0]\n\nOutputs:\n  - BSDF \u2014 Shader",
+  "notes": "Simplified 4.x subset (Base Color/Rough/Metallic/Emission/Strength/Alpha/Normal). Aggregated into the Unity Fragment master on conversion.",
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

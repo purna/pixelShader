@@ -1,0 +1,73 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "GradientNoise",
+  "title": "Gradient Noise",
+  "category": "procedural",
+  "description": "Perlin-style gradient noise",
+  "categoriesColor": {
+    "color": "#ec4899",
+    "label": "Procedural"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "UV",
+        "type": "vector2",
+        "typeLabel": "Vector 2"
+      },
+      {
+        "name": "Scale",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Out",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "UV",
+      "kind": "vector2",
+      "label": "UV",
+      "default": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Scale",
+      "kind": "slider",
+      "label": "Scale",
+      "default": 5.0,
+      "min": 0.1,
+      "max": 24
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "clamp((spx_noise(vec3({UV}, 0.0) * {Scale}, 2.0, 0.5) - 0.5) * 1.9 + 0.5, 0.0, 1.0)"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeTexNoise",
+    "strategy": "equivalent",
+    "socketMap": {
+      "UV": "Vector",
+      "Out": "Factor"
+    },
+    "notes": null
+  },
+  "instructions": "Node: Gradient Noise\n\nWhat it does: Perlin-style gradient noise\n\nInputs:\n  - UV \u2014 Vector 2\n  - Scale \u2014 Float (Value)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - UV \u2014 vector2, default [0, 0]\n  - Scale \u2014 slider, default 5.0, range 0.1..24\n\nOutputs:\n  - Out \u2014 Float (Value)",
+  "notes": "Gradient (Perlin-style) noise on UV; inverse-maps to Noise Texture.",
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

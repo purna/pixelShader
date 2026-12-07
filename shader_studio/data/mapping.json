@@ -68,33 +68,451 @@
     "Color1": "A",
     "Color2": "B"
    },
-   "notes": "MIX blend maps to Lerp; other blend types are approximated with note."
+   "notes": "MIX blend maps to Lerp; other blend types are approximated with note.",
+   "recipes": [
+    {
+     "when": {
+      "prop": "blend_type",
+      "in": [
+       "MULTIPLY"
+      ]
+     },
+     "nodes": [
+      {
+       "key": "mul",
+       "type": "Multiply"
+      },
+      {
+       "key": "mix",
+       "type": "Lerp"
+      }
+     ],
+     "internal": [
+      [
+       "mul",
+       "Out",
+       "mix",
+       "B"
+      ]
+     ],
+     "inputs": {
+      "Color1": [
+       "mix",
+       "A"
+      ],
+      "Color2": [
+       "mul",
+       "A"
+      ],
+      "Fac": [
+       "mix",
+       "T"
+      ]
+     },
+     "outputs": {
+      "Color": [
+       "mix",
+       "Out"
+      ]
+     },
+     "extraInputs": {
+      "mul.B": [
+       "Color2"
+      ]
+     },
+     "notes": "MULTIPLY blend = mix(A, A*B, fac) from Multiply + Lerp."
+    },
+    {
+     "when": {
+      "prop": "blend_type",
+      "in": [
+       "ADD"
+      ]
+     },
+     "nodes": [
+      {
+       "key": "add",
+       "type": "Add"
+      },
+      {
+       "key": "mix",
+       "type": "Lerp"
+      }
+     ],
+     "internal": [
+      [
+       "add",
+       "Out",
+       "mix",
+       "B"
+      ]
+     ],
+     "inputs": {
+      "Color1": [
+       "mix",
+       "A"
+      ],
+      "Color2": [
+       "add",
+       "A"
+      ],
+      "Fac": [
+       "mix",
+       "T"
+      ]
+     },
+     "outputs": {
+      "Color": [
+       "mix",
+       "Out"
+      ]
+     },
+     "extraInputs": {
+      "add.B": [
+       "Color2"
+      ]
+     },
+     "notes": "ADD blend = mix(A, A+B, fac) from Add + Lerp (Blender's min() clamp omitted)."
+    },
+    {
+     "when": {
+      "prop": "blend_type",
+      "in": [
+       "SCREEN"
+      ]
+     },
+     "nodes": [
+      {
+       "key": "ia",
+       "type": "OneMinus"
+      },
+      {
+       "key": "ib",
+       "type": "OneMinus"
+      },
+      {
+       "key": "mul",
+       "type": "Multiply"
+      },
+      {
+       "key": "i3",
+       "type": "OneMinus"
+      },
+      {
+       "key": "mix",
+       "type": "Lerp"
+      }
+     ],
+     "internal": [
+      [
+       "ia",
+       "Out",
+       "mul",
+       "A"
+      ],
+      [
+       "ib",
+       "Out",
+       "mul",
+       "B"
+      ],
+      [
+       "mul",
+       "Out",
+       "i3",
+       "In"
+      ],
+      [
+       "i3",
+       "Out",
+       "mix",
+       "B"
+      ]
+     ],
+     "inputs": {
+      "Color1": [
+       "mix",
+       "A"
+      ],
+      "Color2": [
+       "ia",
+       "In"
+      ],
+      "Fac": [
+       "mix",
+       "T"
+      ]
+     },
+     "outputs": {
+      "Color": [
+       "mix",
+       "Out"
+      ]
+     },
+     "extraInputs": {
+      "ib.In": [
+       "Color2"
+      ]
+     },
+     "notes": "SCREEN blend = mix(A, 1-(1-A)(1-B), fac) from 2x OneMinus + Multiply + OneMinus + Lerp."
+    }
+   ],
+   "blendFallbackNotes": "OVERLAY blend has no faithful node decomposition \u2014 falls back to the plain MIX Lerp."
   },
   "ShaderNodeHueSaturation": {
-   "unity": null,
-   "strategy": "approximate",
-   "notes": "No direct Unity equivalent; represented with a comment stub."
+   "strategy": "recipe",
+   "nodes": [
+    {
+     "key": "split",
+     "type": "Split"
+    },
+    {
+     "key": "s1",
+     "type": "Add"
+    },
+    {
+     "key": "s2",
+     "type": "Add"
+    },
+    {
+     "key": "s3",
+     "type": "Divide",
+     "props": {
+      "B": 3.0
+     }
+    },
+    {
+     "key": "sat",
+     "type": "Lerp"
+    },
+    {
+     "key": "val",
+     "type": "Multiply"
+    },
+    {
+     "key": "fac",
+     "type": "Lerp"
+    }
+   ],
+   "internal": [
+    [
+     "split",
+     "R",
+     "s1",
+     "A"
+    ],
+    [
+     "split",
+     "G",
+     "s1",
+     "B"
+    ],
+    [
+     "s1",
+     "Out",
+     "s2",
+     "A"
+    ],
+    [
+     "split",
+     "B",
+     "s2",
+     "B"
+    ],
+    [
+     "s2",
+     "Out",
+     "s3",
+     "A"
+    ],
+    [
+     "s3",
+     "Out",
+     "sat",
+     "A"
+    ],
+    [
+     "sat",
+     "Out",
+     "val",
+     "A"
+    ],
+    [
+     "val",
+     "Out",
+     "fac",
+     "B"
+    ]
+   ],
+   "inputs": {
+    "Color": [
+     [
+      "split",
+      "In"
+     ],
+     [
+      "sat",
+      "B"
+     ],
+     [
+      "fac",
+      "A"
+     ]
+    ],
+    "Fac": [
+     "fac",
+     "T"
+    ]
+   },
+   "bakedProps": {
+    "sat.T": "Saturation",
+    "val.B": "Value"
+   },
+   "outputs": {
+    "Color": [
+     "fac",
+     "Out"
+    ]
+   },
+   "notes": "Rebuilt WITHOUT the hue rotation (no hue-shift node exists in Shader Graph): saturation = lerp(grey, color, Saturation), value = x * Value, Fac = lerp(original, result, Fac). Saturation/Value/Fac are baked when unwired."
   },
   "ShaderNodeBrightContrast": {
-   "unity": null,
-   "strategy": "approximate",
-   "notes": "No direct Unity equivalent; represented with a comment stub."
+   "strategy": "recipe",
+   "nodes": [
+    {
+     "key": "sub",
+     "type": "Subtract",
+     "props": {
+      "B": 0.5
+     }
+    },
+    {
+     "key": "mul",
+     "type": "Multiply"
+    },
+    {
+     "key": "add",
+     "type": "Add",
+     "props": {
+      "B": 0.5
+     }
+    },
+    {
+     "key": "br",
+     "type": "Add"
+    }
+   ],
+   "internal": [
+    [
+     "sub",
+     "Out",
+     "mul",
+     "A"
+    ],
+    [
+     "mul",
+     "Out",
+     "add",
+     "A"
+    ],
+    [
+     "add",
+     "Out",
+     "br",
+     "A"
+    ]
+   ],
+   "inputs": {
+    "Color": [
+     "sub",
+     "A"
+    ]
+   },
+   "bakedProps": {
+    "mul.B": "Contrast",
+    "add.B": null,
+    "br.B": "Bright"
+   },
+   "outputs": {
+    "Color": [
+     "br",
+     "Out"
+    ]
+   },
+   "notes": "Blender's Bright/Contrast formula ((c-0.5)*contrast + 0.5) + bright rebuilt from Subtract + Multiply + Add + Add. Contrast/Bright are baked as constants at conversion time."
   },
   "ShaderNodeInvert": {
-   "unity": "OneMinus",
-   "strategy": "equivalent",
-   "socketMap": {
-    "Color": "In"
+   "strategy": "recipe",
+   "nodes": [
+    {
+     "key": "inv",
+     "type": "OneMinus"
+    },
+    {
+     "key": "mix",
+     "type": "Lerp"
+    }
+   ],
+   "internal": [
+    [
+     "inv",
+     "Out",
+     "mix",
+     "B"
+    ]
+   ],
+   "inputs": {
+    "Color": [
+     [
+      "inv",
+      "In"
+     ],
+     [
+      "mix",
+      "A"
+     ]
+    ],
+    "Fac": [
+     "mix",
+     "T"
+    ]
    },
-   "notes": "Fac is assumed 1.0."
+   "outputs": {
+    "Color": [
+     "mix",
+     "Out"
+    ]
+   },
+   "notes": "Invert = mix(color, 1-color, Fac) \u2014 OneMinus + Lerp so the Fac input survives (plain OneMinus lost it)."
   },
   "ShaderNodeGamma": {
-   "unity": "Power",
-   "strategy": "equivalent",
-   "socketMap": {
-    "Color": "A"
+   "strategy": "recipe",
+   "nodes": [
+    {
+     "key": "p",
+     "type": "Power"
+    }
+   ],
+   "inputs": {
+    "Color": [
+     "p",
+     "A"
+    ]
    },
-   "notes": "Gamma becomes Power with exponent 1/Gamma (kept in stub comment)."
+   "bakedProps": {
+    "p.B": {
+     "fromProp": "Gamma",
+     "reciprocal": true
+    }
+   },
+   "outputs": {
+    "Color": [
+     "p",
+     "Out"
+    ]
+   },
+   "notes": "gamma(c) = pow(c, 1/gamma); the Power node's exponent is the reciprocal, baked at conversion time.",
+   "internal": []
   },
   "ShaderNodeTexCoord": {
    "unity": "UV",
@@ -160,7 +578,8 @@
   "ShaderNodeTexWave": {
    "unity": null,
    "strategy": "approximate",
-   "notes": "Wave texture approximated with stripes pattern; reported."
+   "notes": "Wave texture approximated with stripes pattern; reported.",
+   "unsupportedReason": "No faithful Unity node decomposition \u2014 texture pattern/bump requires a procedural helper. Listed as approximate; links re-routed to defaults."
   },
   "ShaderNodeTexGradient": {
    "unity": "UV",
@@ -212,14 +631,435 @@
    }
   },
   "ShaderNodeMath": {
-   "unity": null,
-   "strategy": "approximate",
-   "notes": "Blender Math node with dropdown ops converts to the matching Unity math node when the operation is one of Add/Subtract/Multiply/Divide/Power; other operations are flagged."
+   "strategy": "recipe",
+   "typeByOperation": {
+    "ADD": "Add",
+    "SUBTRACT": "Subtract",
+    "MULTIPLY": "Multiply",
+    "DIVIDE": "Divide",
+    "POWER": "Power",
+    "MINIMUM": "Minimum",
+    "MAXIMUM": "Maximum",
+    "MODULO": "Modulo",
+    "ABSOLUTE": "Absolute",
+    "FLOOR": "Floor",
+    "CEIL": "Ceiling",
+    "FRACTION": "Fraction",
+    "SQRT": "SquareRoot",
+    "SINE": "Sine",
+    "COSINE": "Cosine",
+    "TANGENT": "Tangent",
+    "ARCSINE": "Arcsine",
+    "ARCCOSINE": "Arccosine",
+    "ARCTANGENT": "Arctangent",
+    "LESS_THAN": "Step",
+    "GREATER_THAN": "Step"
+   },
+   "socketMap": {
+    "Value": "A",
+    "Value_001": "B"
+   },
+   "socketMapByOperation": {
+    "LESS_THAN": {
+     "Value": "Edge",
+     "Value_001": "In"
+    },
+    "GREATER_THAN": {
+     "Value": "Edge",
+     "Value_001": "In"
+    }
+   },
+   "unsupportedOperations": [
+    "LOGARITHM",
+    "SIGN",
+    "COMPARE",
+    "ROUND",
+    "TRUNC",
+    "PINGPONG",
+    "WRAP",
+    "SNAP",
+    "HYPERBOLIC_SINE",
+    "HYPERBOLIC_COSINE",
+    "HYPERBOLIC_TANGENT",
+    "INVERSE_SQRT",
+    "EXPONENT",
+    "MULTIPLY_ADD"
+   ],
+   "recipes": [
+    {
+     "when": {
+      "prop": "operation",
+      "in": [
+       "MULTIPLY_ADD"
+      ]
+     },
+     "nodes": [
+      {
+       "key": "m",
+       "type": "Multiply"
+      },
+      {
+       "key": "a",
+       "type": "Add"
+      }
+     ],
+     "internal": [
+      [
+       "m",
+       "Out",
+       "a",
+       "A"
+      ]
+     ],
+     "inputs": {
+      "Value": [
+       "m",
+       "A"
+      ],
+      "Value_001": [
+       "m",
+       "B"
+      ],
+      "Value_002": [
+       "a",
+       "B"
+      ]
+     },
+     "outputs": {
+      "Value": [
+       "a",
+       "Out"
+      ]
+     },
+     "notes": "Multiply-Add = (A*B) + C built from Multiply + Add. The Math 'Clamp' checkbox is not carried over."
+    },
+    {
+     "when": {
+      "prop": "operation",
+      "in": [
+       "INVERSE_SQRT"
+      ]
+     },
+     "nodes": [
+      {
+       "key": "p",
+       "type": "Power",
+       "props": {
+        "B": -0.5
+       }
+      }
+     ],
+     "inputs": {
+      "Value": [
+       "p",
+       "A"
+      ]
+     },
+     "outputs": {
+      "Value": [
+       "p",
+       "Out"
+      ]
+     },
+     "notes": "inversesqrt(x) = pow(x, -0.5). Exponent baked at conversion time."
+    },
+    {
+     "when": {
+      "prop": "operation",
+      "in": [
+       "ROUND"
+      ]
+     },
+     "nodes": [
+      {
+       "key": "a",
+       "type": "Add",
+       "props": {
+        "B": 0.5
+       }
+      },
+      {
+       "key": "f",
+       "type": "Floor"
+      }
+     ],
+     "internal": [
+      [
+       "a",
+       "Out",
+       "f",
+       "In"
+      ]
+     ],
+     "inputs": {
+      "Value": [
+       "a",
+       "A"
+      ]
+     },
+     "outputs": {
+      "Value": [
+       "f",
+       "Out"
+      ]
+     },
+     "notes": "round(x) = floor(x + 0.5)."
+    },
+    {
+     "when": {
+      "prop": "operation",
+      "in": [
+       "RADIANS"
+      ]
+     },
+     "nodes": [
+      {
+       "key": "m",
+       "type": "Multiply",
+       "props": {
+        "B": 0.0174533
+       }
+      }
+     ],
+     "inputs": {
+      "Value": [
+       "m",
+       "A"
+      ]
+     },
+     "outputs": {
+      "Value": [
+       "m",
+       "Out"
+      ]
+     },
+     "notes": "degrees \u2192 radians = x * pi/180 (0.0174533)."
+    },
+    {
+     "when": {
+      "prop": "operation",
+      "in": [
+       "DEGREES"
+      ]
+     },
+     "nodes": [
+      {
+       "key": "m",
+       "type": "Multiply",
+       "props": {
+        "B": 57.29578
+       }
+      }
+     ],
+     "inputs": {
+      "Value": [
+       "m",
+       "A"
+      ]
+     },
+     "outputs": {
+      "Value": [
+       "m",
+       "Out"
+      ]
+     },
+     "notes": "radians \u2192 degrees = x * 180/pi (57.29578)."
+    },
+    {
+     "when": {
+      "prop": "operation",
+      "in": [
+       "PINGPONG"
+      ]
+     },
+     "nodes": [
+      {
+       "key": "f",
+       "type": "Fraction"
+      },
+      {
+       "key": "a",
+       "type": "Absolute"
+      },
+      {
+       "key": "o",
+       "type": "OneMinus"
+      },
+      {
+       "key": "l",
+       "type": "Lerp"
+      }
+     ],
+     "internal": [
+      [
+       "f",
+       "Out",
+       "a",
+       "In"
+      ],
+      [
+       "a",
+       "Out",
+       "o",
+       "In"
+      ],
+      [
+       "o",
+       "Out",
+       "l",
+       "B"
+      ]
+     ],
+     "inputs": {
+      "Value": [
+       "f",
+       "In"
+      ]
+     },
+     "outputs": {
+      "Value": [
+       "l",
+       "Out"
+      ]
+     },
+     "notes": "Blender pingpong(x) = 1 - |2*fract(x/2) - 1| is approximated as mirror-triangle with the halved frequency folded into the Fraction behaviour (period 1 rather than 2)."
+    }
+   ],
+   "notes": "Each Math operation maps to its named Unity node (Add, Power, Step...) \u2014 value sockets A/B. Step maps LESS_THAN/GREATER_THAN with Edge=Edge, In=In. Ops without a Unity node (Logarithm, Sign, Compare, trig-hyperbolic, Wrap, Snap, Truncate, Exponent, PingPong...) are unsupported; MULTIPLY_ADD, ROUND, INVERSE_SQRT, RADIANS, DEGREES and PINGPONG are rebuilt from multiple Unity nodes. see recipes. Blender 'Clamp' toggle: only carried for direct ops via note."
   },
   "ShaderNodeVectorMath": {
-   "unity": null,
-   "strategy": "approximate",
-   "notes": "Blender Vector Math converts per-operation: ADD/SUBTRACT/MULTIPLY/DIVIDE/CROSS/DOT/DISTANCE/LENGTH/NORMALIZE map to Unity nodes; other ops flagged."
+   "strategy": "recipe",
+   "typeByOperation": {
+    "ADD": "Add",
+    "SUBTRACT": "Subtract",
+    "MULTIPLY": "Multiply",
+    "DIVIDE": "Divide",
+    "CROSS_PRODUCT": "CrossProduct",
+    "DOT_PRODUCT": "DotProduct",
+    "DISTANCE": "Distance",
+    "LENGTH": "Length",
+    "NORMALIZE": "Normalize",
+    "ABSOLUTE": "Absolute",
+    "MINIMUM": "Minimum",
+    "MAXIMUM": "Maximum",
+    "FLOOR": "Floor",
+    "CEIL": "Ceiling",
+    "FRACTION": "Fraction",
+    "MODULO": "Modulo",
+    "SINE": "Sine",
+    "COSINE": "Cosine",
+    "TANGENT": "Tangent"
+   },
+   "socketMap": {
+    "Vector": "A",
+    "Vector_001": "B",
+    "Vector_002": "B"
+   },
+   "unsupportedOperations": [
+    "REFLECT",
+    "REFRACT",
+    "FACEFORWARD",
+    "PROJECT",
+    "WRAP",
+    "SNAP"
+   ],
+   "recipes": [
+    {
+     "when": {
+      "prop": "operation",
+      "in": [
+       "SCALE"
+      ]
+     },
+     "nodes": [
+      {
+       "key": "s",
+       "type": "Vector3"
+      },
+      {
+       "key": "m",
+       "type": "Multiply"
+      }
+     ],
+     "internal": [
+      [
+       "s",
+       "Out",
+       "m",
+       "B"
+      ]
+     ],
+     "inputs": {
+      "Vector": [
+       "m",
+       "A"
+      ],
+      "Scale": [
+       "s",
+       "_x"
+      ]
+     },
+     "outputs": {
+      "Vector": [
+       "m",
+       "Out"
+      ]
+     },
+     "scaleProp": {
+      "node": "s",
+      "from": "Scale"
+     },
+     "notes": "Vector * scale = Multiply with a Vector3 constant (x=y=z=scale). Wired Scale becomes the constant's baked value; scale vector is reconstructed per-axis equal."
+    },
+    {
+     "when": {
+      "prop": "operation",
+      "in": [
+       "MULTIPLY_ADD"
+      ]
+     },
+     "nodes": [
+      {
+       "key": "m",
+       "type": "Multiply"
+      },
+      {
+       "key": "a",
+       "type": "Add"
+      }
+     ],
+     "internal": [
+      [
+       "m",
+       "Out",
+       "a",
+       "A"
+      ]
+     ],
+     "inputs": {
+      "Vector": [
+       "m",
+       "A"
+      ],
+      "Vector_001": [
+       "m",
+       "B"
+      ],
+      "Vector_002": [
+       "a",
+       "B"
+      ]
+     },
+     "outputs": {
+      "Vector": [
+       "a",
+       "Out"
+      ]
+     },
+     "notes": "(A*B) + C built from Multiply + Add."
+    }
+   ],
+   "notes": "Vector operations map to Unity's dynamic math nodes (Add/Multiply/Cross Product/Length/... operate on Vector3 directly). SCALE becomes Vector*Vector3Constant; REFLECT, REFRACT, FACEFORWARD, PROJECT, WRAP, SNAP have no node equivalent and are unsupported."
   },
   "ShaderNodeMapRange": {
    "unity": "Remap",
@@ -230,25 +1070,30 @@
     "From Max": "In Max",
     "To Min": "Out Min",
     "To Max": "Out Max"
-   }
+   },
+   "notes": "Map Range \u2192 Remap with socket-renamed min/max."
   },
   "ShaderNodeClamp": {
-   "unity": "Saturate",
+   "unity": "Clamp",
    "strategy": "equivalent",
    "socketMap": {
-    "Value": "In"
+    "Value": "In",
+    "Min": "Min",
+    "Max": "Max"
    },
-   "notes": "Saturate clamps to 0-1; custom Min/Max ranges use Remap instead."
+   "notes": "Blender Clamp \u2192 Unity Clamp node (Min/Max respected; Saturate only when min=0 and max=1)."
   },
   "ShaderNodeBump": {
    "unity": null,
    "strategy": "approximate",
-   "notes": "Unity uses Normal From Height; approximated with a stub."
+   "notes": "Unity uses Normal From Height; approximated with a stub.",
+   "unsupportedReason": "No faithful Unity node decomposition \u2014 texture pattern/bump requires a procedural helper. Listed as approximate; links re-routed to defaults."
   },
   "ShaderNodeNormalMap": {
    "unity": null,
    "strategy": "approximate",
-   "notes": "Unity connects tangent maps to the Normal port directly; stub kept."
+   "notes": "Unity connects tangent maps to the Normal port directly; stub kept.",
+   "unsupportedReason": "No faithful Unity node decomposition \u2014 texture pattern/bump requires a procedural helper. Listed as approximate; links re-routed to defaults."
   },
   "ShaderNodeVariable": {
    "unity": "Variable",
@@ -272,17 +1117,24 @@
   "ShaderNodeTexBrick": {
    "unity": null,
    "strategy": "approximate",
-   "notes": "Brick Texture has no Unity counterpart; approximated with a procedural stripe pattern only in the preview, flagged on convert."
+   "notes": "Brick Texture has no Unity counterpart; approximated with a procedural stripe pattern only in the preview, flagged on convert.",
+   "unsupportedReason": "No faithful Unity node decomposition \u2014 texture pattern/bump requires a procedural helper. Listed as approximate; links re-routed to defaults."
   },
   "ShaderNodeTexMagic": {
    "unity": null,
    "strategy": "approximate",
-   "notes": "Magic Texture has no Unity counterpart; flagged on convert."
+   "notes": "Magic Texture has no Unity counterpart; flagged on convert.",
+   "unsupportedReason": "No faithful Unity node decomposition \u2014 texture pattern/bump requires a procedural helper. Listed as approximate; links re-routed to defaults."
   },
   "ShaderNodeTexWhiteNoise": {
    "unity": null,
    "strategy": "approximate",
-   "notes": "White Noise Texture has no Unity counterpart; flagged on convert."
+   "notes": "White Noise Texture has no Unity counterpart; flagged on convert.",
+   "unsupportedReason": "No faithful Unity node decomposition \u2014 texture pattern/bump requires a procedural helper. Listed as approximate; links re-routed to defaults."
+  },
+  "ShaderNodeBsdfGlass": {
+   "strategy": "aggregated",
+   "notes": "Glass BSDF folded into the Fragment master: fresnel-weighted tint becomes Base Color; alpha carries the transmission look."
   }
  },
  "unityToBlender": {

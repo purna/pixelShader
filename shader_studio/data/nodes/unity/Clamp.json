@@ -1,0 +1,79 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Clamp",
+  "title": "Clamp",
+  "category": "math",
+  "description": "Constrain In between Min and Max",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Math"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "In",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      },
+      {
+        "name": "Min",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      },
+      {
+        "name": "Max",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Out",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Min",
+      "kind": "number",
+      "label": "Min",
+      "default": 0.0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "Max",
+      "kind": "number",
+      "label": "Max",
+      "default": 1.0,
+      "min": -100,
+      "max": 100
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "clamp({In}, {Min}, {Max})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeClamp",
+    "strategy": "direct",
+    "socketMap": {
+      "In": "Value",
+      "Min": "Min",
+      "Max": "Max",
+      "Out": "Result"
+    },
+    "notes": null
+  },
+  "instructions": "Node: Clamp\n\nWhat it does: Constrain In between Min and Max\n\nInputs:\n  - In \u2014 Dynamic (Float/Vector/Color)\n  - Min \u2014 Dynamic (Float/Vector/Color)\n  - Max \u2014 Dynamic (Float/Vector/Color)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Min \u2014 number, default 0.0, range -100..100\n  - Max \u2014 number, default 1.0, range -100..100\n\nOutputs:\n  - Out \u2014 Dynamic (Float/Vector/Color)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

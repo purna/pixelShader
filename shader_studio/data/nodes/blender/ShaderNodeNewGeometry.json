@@ -1,0 +1,60 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeNewGeometry",
+  "title": "Geometry",
+  "category": "input",
+  "description": "Position, normal and UV of the shading point",
+  "categoriesColor": {
+    "color": "#8b5cf6",
+    "label": "Input"
+  },
+  "sockets": {
+    "in": [],
+    "out": [
+      {
+        "name": "Position",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      },
+      {
+        "name": "Normal",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      },
+      {
+        "name": "UV",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "switch (per output port)",
+    "templates": [],
+    "variants": [],
+    "cases": {
+      "Position": "vPosW",
+      "Normal": "normalize(vNormalW)",
+      "UV": "vec3(vUv, 0.0)"
+    }
+  },
+  "conversion": {
+    "unityEquivalent": "Position",
+    "strategy": "equivalent",
+    "socketMap": {
+      "Position": "Out"
+    },
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": "Position maps directly; Normal maps to Normal Vector."
+  },
+  "instructions": "Node: Geometry\n\nWhat it does: Position, normal and UV of the shading point\n\nOutputs:\n  - Position \u2014 Vector (vec3)\n  - Normal \u2014 Vector (vec3)\n  - UV \u2014 Vector (vec3)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

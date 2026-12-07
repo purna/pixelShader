@@ -1,0 +1,121 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeTexVoronoi",
+  "title": "Voronoi Texture",
+  "category": "texture",
+  "description": "Cellular Voronoi pattern \u2014 F1/F2/Smooth F1/Distance-to-Edge, Euclidean/Manhattan/Chebyshev metrics, adjustable randomness",
+  "categoriesColor": {
+    "color": "#ec4899",
+    "label": "Texture"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Vector",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      },
+      {
+        "name": "Scale",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Randomness",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Distance",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Color",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Vector",
+      "kind": "vector3",
+      "label": "Vector",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Scale",
+      "kind": "slider",
+      "label": "Scale",
+      "default": 5.0,
+      "min": 0.1,
+      "max": 24
+    },
+    {
+      "name": "Randomness",
+      "kind": "slider",
+      "label": "Randomness",
+      "default": 1.0,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "Feature",
+      "kind": "select",
+      "label": "Feature",
+      "default": "F1",
+      "options": [
+        "F1",
+        "F2",
+        "Smooth F1",
+        "Distance to Edge"
+      ]
+    },
+    {
+      "name": "DistanceMetric",
+      "kind": "select",
+      "label": "Distance Metric",
+      "default": "Euclidean",
+      "options": [
+        "Euclidean",
+        "Manhattan",
+        "Chebychev"
+      ]
+    }
+  ],
+  "behavior": {
+    "kind": "switch (per output port)",
+    "templates": [],
+    "variants": [],
+    "cases": {
+      "Distance": "spx_voronoi({Vector} * {Scale}, {Feature}, {DistanceMetric}, {Randomness}).x",
+      "Color": "vec3(spx_voronoi({Vector} * {Scale}, {Feature}, {DistanceMetric}, {Randomness}).y)"
+    }
+  },
+  "conversion": {
+    "unityEquivalent": "Voronoi",
+    "strategy": "direct",
+    "socketMap": {
+      "Vector": "UV",
+      "Distance": "Out"
+    },
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": null
+  },
+  "instructions": "Node: Voronoi Texture\n\nWhat it does: Cellular Voronoi pattern \u2014 F1/F2/Smooth F1/Distance-to-Edge, Euclidean/Manhattan/Chebyshev metrics, adjustable randomness\n\nInputs:\n  - Vector \u2014 Vector (vec3)\n  - Scale \u2014 Float (Value)\n  - Randomness \u2014 Float (Value)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Vector \u2014 vector3, default [0, 0, 0]\n  - Scale \u2014 slider, default 5.0, range 0.1..24\n  - Randomness \u2014 slider, default 1.0, range 0..1\n  - Feature \u2014 select, default \"F1\"\n  - Distance Metric \u2014 select, default \"Euclidean\"\n\nOutputs:\n  - Distance \u2014 Float (Value)\n  - Color \u2014 Color (vec3)",
+  "notes": "F1/F2/Smooth-F1/Edge features, Euclidean/Manhattan/Chebychev; no Detail/Roughness/Lacunarity/Distortion octaves.",
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

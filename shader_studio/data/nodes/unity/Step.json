@@ -1,0 +1,56 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Step",
+  "title": "Step",
+  "category": "math",
+  "description": "Returns 0 or 1 depending on edge",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Math"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Edge",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      },
+      {
+        "name": "In",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Out",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "step(({Edge}), ({In}))"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeMapRange",
+    "strategy": "approximate",
+    "socketMap": {
+      "Edge": "From Min",
+      "In": "Value",
+      "Out": "Result"
+    },
+    "notes": "Map Range with CONSTANT interpolation equals step."
+  },
+  "instructions": "Node: Step\n\nWhat it does: Returns 0 or 1 depending on edge\n\nInputs:\n  - Edge \u2014 Dynamic (Float/Vector/Color)\n  - In \u2014 Dynamic (Float/Vector/Color)\n\nOutputs:\n  - Out \u2014 Dynamic (Float/Vector/Color)",
+  "notes": "Step(Edge, In): 1 when In>=Edge. Inverse-maps to Math LESS_THAN/GREATER_THAN.",
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

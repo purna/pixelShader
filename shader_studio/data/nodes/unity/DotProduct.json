@@ -1,0 +1,55 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "DotProduct",
+  "title": "Dot Product",
+  "category": "math",
+  "description": "Dot product of two vectors",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Math"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "A",
+        "type": "vector3",
+        "typeLabel": "vector3"
+      },
+      {
+        "name": "B",
+        "type": "vector3",
+        "typeLabel": "vector3"
+      }
+    ],
+    "out": [
+      {
+        "name": "Out",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "dot(({A}), ({B}))"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeVectorMath",
+    "strategy": "direct",
+    "socketMap": {
+      "A": "Vector",
+      "B": "Vector_001"
+    },
+    "notes": null
+  },
+  "instructions": "Node: Dot Product\n\nWhat it does: Dot product of two vectors\n\nInputs:\n  - A \u2014 vector3\n  - B \u2014 vector3\n\nOutputs:\n  - Out \u2014 Float (Value)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

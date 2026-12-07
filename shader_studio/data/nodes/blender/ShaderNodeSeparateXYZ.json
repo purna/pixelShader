@@ -1,0 +1,69 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeSeparateXYZ",
+  "title": "Separate XYZ",
+  "category": "converter",
+  "description": "Splits a vector into X, Y and Z",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Converter"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Vector",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      }
+    ],
+    "out": [
+      {
+        "name": "X",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Y",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Z",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "switch (per output port)",
+    "templates": [],
+    "variants": [],
+    "cases": {
+      "X": "({Vector}).x",
+      "Y": "({Vector}).y",
+      "Z": "({Vector}).z"
+    }
+  },
+  "conversion": {
+    "unityEquivalent": "Split",
+    "strategy": "direct",
+    "socketMap": {
+      "Vector": "In",
+      "X": "R",
+      "Y": "G",
+      "Z": "B"
+    },
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": null
+  },
+  "instructions": "Node: Separate XYZ\n\nWhat it does: Splits a vector into X, Y and Z\n\nInputs:\n  - Vector \u2014 Vector (vec3)\n\nOutputs:\n  - X \u2014 Float (Value)\n  - Y \u2014 Float (Value)\n  - Z \u2014 Float (Value)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

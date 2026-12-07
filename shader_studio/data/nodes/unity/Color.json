@@ -1,0 +1,57 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Color",
+  "title": "Color",
+  "category": "input",
+  "description": "Constant color (exposed as a property when exposed=true)",
+  "categoriesColor": {
+    "color": "#8b5cf6",
+    "label": "Input"
+  },
+  "sockets": {
+    "in": [],
+    "out": [
+      {
+        "name": "Out",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      }
+    ]
+  },
+  "properties": [
+    {
+      "name": "exposed",
+      "type": "bool",
+      "label": "Exposed",
+      "default": false
+    }
+  ],
+  "widgets": [
+    {
+      "name": "Default",
+      "kind": "color",
+      "label": "Default",
+      "default": "#818cf8"
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "{Default}"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeRGB",
+    "strategy": "direct",
+    "socketMap": {
+      "Out": "Color"
+    },
+    "notes": null
+  },
+  "instructions": "Node: Color\n\nWhat it does: Constant color (exposed as a property when exposed=true)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Default \u2014 color, default \"#818cf8\"\n\nProperties:\n  - Exposed = false\n\nOutputs:\n  - Out \u2014 Color (vec3)",
+  "notes": null,
+  "preview": "color",
+  "sourceSchema": "data/unity-nodes.json"
+}

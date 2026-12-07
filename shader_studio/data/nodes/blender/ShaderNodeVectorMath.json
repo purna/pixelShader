@@ -1,0 +1,383 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeVectorMath",
+  "title": "Vector Math",
+  "category": "converter",
+  "description": "Vector arithmetic operations",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Converter"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Vector",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      },
+      {
+        "name": "Vector_001",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      },
+      {
+        "name": "Vector_002",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      },
+      {
+        "name": "Scale",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Vector",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      }
+    ]
+  },
+  "properties": [
+    {
+      "name": "operation",
+      "type": "enum",
+      "label": "Operation",
+      "default": "ADD",
+      "options": [
+        "ADD",
+        "SUBTRACT",
+        "MULTIPLY",
+        "DIVIDE",
+        "CROSS_PRODUCT",
+        "DOT_PRODUCT",
+        "DISTANCE",
+        "LENGTH",
+        "SCALE",
+        "NORMALIZE",
+        "ABSOLUTE",
+        "MINIMUM",
+        "MAXIMUM",
+        "FLOOR",
+        "CEIL",
+        "FRACTION",
+        "MODULO",
+        "SINE",
+        "COSINE",
+        "TANGENT",
+        "REFRACT",
+        "FACEFORWARD",
+        "PROJECT",
+        "REFLECT",
+        "MULTIPLY_ADD",
+        "WRAP",
+        "SNAP"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "name": "Vector_002",
+      "kind": "vector3",
+      "label": "Vector_002",
+      "default": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Scale",
+      "kind": "number",
+      "label": "Scale",
+      "default": 1.0,
+      "min": 0.001,
+      "max": 100
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "(({Vector}) + ({Vector_001}))"
+    ],
+    "variants": [
+      {
+        "property": "operation",
+        "value": "ADD",
+        "glsl": "(({Vector}) + ({Vector_001}))"
+      },
+      {
+        "property": "operation",
+        "value": "SUBTRACT",
+        "glsl": "(({Vector}) - ({Vector_001}))"
+      },
+      {
+        "property": "operation",
+        "value": "MULTIPLY",
+        "glsl": "(({Vector}) * ({Vector_001}))"
+      },
+      {
+        "property": "operation",
+        "value": "DIVIDE",
+        "glsl": "(({Vector}) / max(abs({Vector_001}), vec3(0.0001)) * sign({Vector_001}))"
+      },
+      {
+        "property": "operation",
+        "value": "MULTIPLY_ADD",
+        "glsl": "(({Vector} * {Vector_001}) + {Vector_002})"
+      },
+      {
+        "property": "operation",
+        "value": "CROSS_PRODUCT",
+        "glsl": "cross(({Vector}), ({Vector_001}))"
+      },
+      {
+        "property": "operation",
+        "value": "DOT_PRODUCT",
+        "glsl": "dot(({Vector}), ({Vector_001}))"
+      },
+      {
+        "property": "operation",
+        "value": "DISTANCE",
+        "glsl": "distance(({Vector}), ({Vector_001}))"
+      },
+      {
+        "property": "operation",
+        "value": "LENGTH",
+        "glsl": "length({Vector})"
+      },
+      {
+        "property": "operation",
+        "value": "SCALE",
+        "glsl": "({Vector} * {Scale})"
+      },
+      {
+        "property": "operation",
+        "value": "NORMALIZE",
+        "glsl": "normalize({Vector})"
+      },
+      {
+        "property": "operation",
+        "value": "ABSOLUTE",
+        "glsl": "abs({Vector})"
+      },
+      {
+        "property": "operation",
+        "value": "MINIMUM",
+        "glsl": "min(({Vector}), ({Vector_001}))"
+      },
+      {
+        "property": "operation",
+        "value": "MAXIMUM",
+        "glsl": "max(({Vector}), ({Vector_001}))"
+      },
+      {
+        "property": "operation",
+        "value": "FLOOR",
+        "glsl": "floor({Vector})"
+      },
+      {
+        "property": "operation",
+        "value": "CEIL",
+        "glsl": "ceil({Vector})"
+      },
+      {
+        "property": "operation",
+        "value": "FRACTION",
+        "glsl": "fract({Vector})"
+      },
+      {
+        "property": "operation",
+        "value": "MODULO",
+        "glsl": "(mod(({Vector}), max(abs({Vector_001}), vec3(0.0001)) * sign({Vector_001})))"
+      },
+      {
+        "property": "operation",
+        "value": "WRAP",
+        "glsl": "(mod(({Vector} - {Vector_001}), max({Vector_002} - {Vector_001}, vec3(0.0001))) + {Vector_001})"
+      },
+      {
+        "property": "operation",
+        "value": "SNAP",
+        "glsl": "(floor((({Vector}) / max(abs({Vector_001}), vec3(0.0001))) + 0.5) * {Vector_001})"
+      },
+      {
+        "property": "operation",
+        "value": "SINE",
+        "glsl": "sin({Vector})"
+      },
+      {
+        "property": "operation",
+        "value": "COSINE",
+        "glsl": "cos({Vector})"
+      },
+      {
+        "property": "operation",
+        "value": "TANGENT",
+        "glsl": "tan({Vector})"
+      },
+      {
+        "property": "operation",
+        "value": "REFRACT",
+        "glsl": "refract(({Vector}), ({Vector_001}), {Scale})"
+      },
+      {
+        "property": "operation",
+        "value": "FACEFORWARD",
+        "glsl": "spx_faceforward(({Vector}), ({Vector_001}))"
+      },
+      {
+        "property": "operation",
+        "value": "PROJECT",
+        "glsl": "spx_project(({Vector}), ({Vector_001}))"
+      },
+      {
+        "property": "operation",
+        "value": "REFLECT",
+        "glsl": "spx_reflectv(({Vector}), ({Vector_001}))"
+      }
+    ]
+  },
+  "conversion": {
+    "unityEquivalent": null,
+    "strategy": "recipe",
+    "socketMap": {
+      "Vector": "A",
+      "Vector_001": "B",
+      "Vector_002": "B"
+    },
+    "socketMapByOperation": null,
+    "typeByOperation": {
+      "ADD": "Add",
+      "SUBTRACT": "Subtract",
+      "MULTIPLY": "Multiply",
+      "DIVIDE": "Divide",
+      "CROSS_PRODUCT": "CrossProduct",
+      "DOT_PRODUCT": "DotProduct",
+      "DISTANCE": "Distance",
+      "LENGTH": "Length",
+      "NORMALIZE": "Normalize",
+      "ABSOLUTE": "Absolute",
+      "MINIMUM": "Minimum",
+      "MAXIMUM": "Maximum",
+      "FLOOR": "Floor",
+      "CEIL": "Ceiling",
+      "FRACTION": "Fraction",
+      "MODULO": "Modulo",
+      "SINE": "Sine",
+      "COSINE": "Cosine",
+      "TANGENT": "Tangent"
+    },
+    "unsupportedOperations": [
+      "REFLECT",
+      "REFRACT",
+      "FACEFORWARD",
+      "PROJECT",
+      "WRAP",
+      "SNAP"
+    ],
+    "recipes": [
+      {
+        "when": {
+          "prop": "operation",
+          "in": [
+            "SCALE"
+          ]
+        },
+        "nodes": [
+          {
+            "key": "s",
+            "type": "Vector3"
+          },
+          {
+            "key": "m",
+            "type": "Multiply"
+          }
+        ],
+        "internal": [
+          [
+            "s",
+            "Out",
+            "m",
+            "B"
+          ]
+        ],
+        "inputs": {
+          "Vector": [
+            "m",
+            "A"
+          ],
+          "Scale": [
+            "s",
+            "_x"
+          ]
+        },
+        "outputs": {
+          "Vector": [
+            "m",
+            "Out"
+          ]
+        },
+        "scaleProp": {
+          "node": "s",
+          "from": "Scale"
+        },
+        "notes": "Vector * scale = Multiply with a Vector3 constant (x=y=z=scale). Wired Scale becomes the constant's baked value; scale vector is reconstructed per-axis equal."
+      },
+      {
+        "when": {
+          "prop": "operation",
+          "in": [
+            "MULTIPLY_ADD"
+          ]
+        },
+        "nodes": [
+          {
+            "key": "m",
+            "type": "Multiply"
+          },
+          {
+            "key": "a",
+            "type": "Add"
+          }
+        ],
+        "internal": [
+          [
+            "m",
+            "Out",
+            "a",
+            "A"
+          ]
+        ],
+        "inputs": {
+          "Vector": [
+            "m",
+            "A"
+          ],
+          "Vector_001": [
+            "m",
+            "B"
+          ],
+          "Vector_002": [
+            "a",
+            "B"
+          ]
+        },
+        "outputs": {
+          "Vector": [
+            "a",
+            "Out"
+          ]
+        },
+        "notes": "(A*B) + C built from Multiply + Add."
+      }
+    ],
+    "notes": "Vector operations map to Unity's dynamic math nodes (Add/Multiply/Cross Product/Length/... operate on Vector3 directly). SCALE becomes Vector*Vector3Constant; REFLECT, REFRACT, FACEFORWARD, PROJECT, WRAP, SNAP have no node equivalent and are unsupported."
+  },
+  "instructions": "Node: Vector Math\n\nWhat it does: Vector arithmetic operations\n\nInputs:\n  - Vector \u2014 Vector (vec3)\n  - Vector_001 \u2014 Vector (vec3)\n  - Vector_002 \u2014 Vector (vec3)\n  - Scale \u2014 Float (Value)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Vector_002 \u2014 vector3, default [0.0, 0.0, 0.0]\n  - Scale \u2014 number, default 1.0, range 0.001..100\n\nProperties:\n  - Operation = \"ADD\" (ADD, SUBTRACT, MULTIPLY, DIVIDE, CROSS_PRODUCT, DOT_PRODUCT, DISTANCE, LENGTH, SCALE, NORMALIZE, ABSOLUTE, MINIMUM, MAXIMUM, FLOOR, CEIL, FRACTION, MODULO, SINE, COSINE, TANGENT, REFRACT, FACEFORWARD, PROJECT, REFLECT, MULTIPLY_ADD, WRAP, SNAP)\n\nOutputs:\n  - Vector \u2014 Vector (vec3)",
+  "notes": "Second socket changes with operation (SCALE/REFRACT show float Scale, Blender behaviour). MULTIPLY_ADD/WRAP add Vector_002. On conversion each op maps to a Unity dynamic math node; SCALE becomes Multiply with a baked Vector3; REFLECT/REFRACT/FACEFORWARD/PROJECT/WRAP/SNAP unsupported.",
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

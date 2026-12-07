@@ -1,0 +1,618 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeMath",
+  "title": "Math",
+  "category": "converter",
+  "description": "Arithmetic and transcendental operations on values",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Converter"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Value",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Value_001",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Value_002",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Value",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ]
+  },
+  "properties": [
+    {
+      "name": "operation",
+      "type": "enum",
+      "label": "Operation",
+      "default": "ADD",
+      "options": [
+        "ADD",
+        "SUBTRACT",
+        "MULTIPLY",
+        "DIVIDE",
+        "POWER",
+        "LOGARITHM",
+        "MINIMUM",
+        "MAXIMUM",
+        "LESS_THAN",
+        "GREATER_THAN",
+        "SIGN",
+        "COMPARE",
+        "ROUND",
+        "FLOOR",
+        "CEIL",
+        "TRUNC",
+        "FRACTION",
+        "MODULO",
+        "ABSOLUTE",
+        "ARCTANGENT",
+        "ARCSINE",
+        "ARCCOSINE",
+        "TANGENT",
+        "SINE",
+        "COSINE",
+        "HYPERBOLIC_SINE",
+        "HYPERBOLIC_COSINE",
+        "HYPERBOLIC_TANGENT",
+        "INVERSE_SQRT",
+        "EXPONENT",
+        "SQRT",
+        "PINGPONG",
+        "RADIANS",
+        "DEGREES",
+        "MULTIPLY_ADD",
+        "WRAP",
+        "SNAP"
+      ]
+    },
+    {
+      "name": "use_clamp",
+      "type": "boolean",
+      "label": "Clamp",
+      "default": false
+    }
+  ],
+  "widgets": [
+    {
+      "name": "Value",
+      "kind": "number",
+      "label": "Value",
+      "default": 0.5,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "Value_001",
+      "kind": "number",
+      "label": "Value_001",
+      "default": 0.5,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "Value_002",
+      "kind": "number",
+      "label": "Value_002",
+      "default": 0.0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "use_clamp",
+      "kind": "checkbox",
+      "label": "Clamp",
+      "default": false
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "({Value} + {Value_001})"
+    ],
+    "variants": [
+      {
+        "property": "operation",
+        "value": "ADD",
+        "glsl": "({Value} + {Value_001})"
+      },
+      {
+        "property": "operation",
+        "value": "SUBTRACT",
+        "glsl": "({Value} - {Value_001})"
+      },
+      {
+        "property": "operation",
+        "value": "MULTIPLY",
+        "glsl": "({Value} * {Value_001})"
+      },
+      {
+        "property": "operation",
+        "value": "DIVIDE",
+        "glsl": "({Value} / max(abs({Value_001}), 0.0001) * sign({Value_001}))"
+      },
+      {
+        "property": "operation",
+        "value": "MULTIPLY_ADD",
+        "glsl": "(({Value} * {Value_001}) + {Value_002})"
+      },
+      {
+        "property": "operation",
+        "value": "POWER",
+        "glsl": "pow(max({Value}, 0.0), {Value_001})"
+      },
+      {
+        "property": "operation",
+        "value": "LOGARITHM",
+        "glsl": "(log(max({Value}, 0.0001)) / log(max(abs({Value_001}), 0.0001)))"
+      },
+      {
+        "property": "operation",
+        "value": "MINIMUM",
+        "glsl": "min({Value}, {Value_001})"
+      },
+      {
+        "property": "operation",
+        "value": "MAXIMUM",
+        "glsl": "max({Value}, {Value_001})"
+      },
+      {
+        "property": "operation",
+        "value": "LESS_THAN",
+        "glsl": "(({Value} < {Value_001}) ? 1.0 : 0.0)"
+      },
+      {
+        "property": "operation",
+        "value": "GREATER_THAN",
+        "glsl": "(({Value} > {Value_001}) ? 1.0 : 0.0)"
+      },
+      {
+        "property": "operation",
+        "value": "SIGN",
+        "glsl": "sign({Value})"
+      },
+      {
+        "property": "operation",
+        "value": "COMPARE",
+        "glsl": "((abs({Value} - {Value_001}) < 0.001) ? 1.0 : 0.0)"
+      },
+      {
+        "property": "operation",
+        "value": "ROUND",
+        "glsl": "floor({Value} + 0.5)"
+      },
+      {
+        "property": "operation",
+        "value": "FLOOR",
+        "glsl": "floor({Value})"
+      },
+      {
+        "property": "operation",
+        "value": "CEIL",
+        "glsl": "ceil({Value})"
+      },
+      {
+        "property": "operation",
+        "value": "TRUNC",
+        "glsl": "trunc({Value})"
+      },
+      {
+        "property": "operation",
+        "value": "FRACTION",
+        "glsl": "fract({Value})"
+      },
+      {
+        "property": "operation",
+        "value": "MODULO",
+        "glsl": "spx_modwrap({Value}, max(abs({Value_001}), 0.0001) * sign({Value_001}))"
+      },
+      {
+        "property": "operation",
+        "value": "ABSOLUTE",
+        "glsl": "abs({Value})"
+      },
+      {
+        "property": "operation",
+        "value": "ARCTANGENT",
+        "glsl": "atan({Value})"
+      },
+      {
+        "property": "operation",
+        "value": "ARCSINE",
+        "glsl": "asin(clamp({Value}, -1.0, 1.0))"
+      },
+      {
+        "property": "operation",
+        "value": "ARCCOSINE",
+        "glsl": "acos(clamp({Value}, -1.0, 1.0))"
+      },
+      {
+        "property": "operation",
+        "value": "TANGENT",
+        "glsl": "tan({Value})"
+      },
+      {
+        "property": "operation",
+        "value": "SINE",
+        "glsl": "sin({Value})"
+      },
+      {
+        "property": "operation",
+        "value": "COSINE",
+        "glsl": "cos({Value})"
+      },
+      {
+        "property": "operation",
+        "value": "HYPERBOLIC_SINE",
+        "glsl": "sinh({Value})"
+      },
+      {
+        "property": "operation",
+        "value": "HYPERBOLIC_COSINE",
+        "glsl": "cosh({Value})"
+      },
+      {
+        "property": "operation",
+        "value": "HYPERBOLIC_TANGENT",
+        "glsl": "tanh({Value})"
+      },
+      {
+        "property": "operation",
+        "value": "INVERSE_SQRT",
+        "glsl": "inversesqrt(max({Value}, 0.0001))"
+      },
+      {
+        "property": "operation",
+        "value": "EXPONENT",
+        "glsl": "exp({Value})"
+      },
+      {
+        "property": "operation",
+        "value": "SQRT",
+        "glsl": "sqrt(max({Value}, 0.0))"
+      },
+      {
+        "property": "operation",
+        "value": "WRAP",
+        "glsl": "spx_modwrap({Value} - {Value_001}, max({Value_002} - {Value_001}, 0.0001)) + {Value_001}"
+      },
+      {
+        "property": "operation",
+        "value": "PINGPONG",
+        "glsl": "(1.0 - abs(2.0 * fract({Value} * 0.5) - 1.0))"
+      },
+      {
+        "property": "operation",
+        "value": "SNAP",
+        "glsl": "(floor(({Value} / max(abs({Value_001}), 0.0001)) + 0.5) * {Value_001})"
+      },
+      {
+        "property": "operation",
+        "value": "RADIANS",
+        "glsl": "radians({Value})"
+      },
+      {
+        "property": "operation",
+        "value": "DEGREES",
+        "glsl": "degrees({Value})"
+      }
+    ]
+  },
+  "conversion": {
+    "unityEquivalent": null,
+    "strategy": "recipe",
+    "socketMap": {
+      "Value": "A",
+      "Value_001": "B"
+    },
+    "socketMapByOperation": {
+      "LESS_THAN": {
+        "Value": "Edge",
+        "Value_001": "In"
+      },
+      "GREATER_THAN": {
+        "Value": "Edge",
+        "Value_001": "In"
+      }
+    },
+    "typeByOperation": {
+      "ADD": "Add",
+      "SUBTRACT": "Subtract",
+      "MULTIPLY": "Multiply",
+      "DIVIDE": "Divide",
+      "POWER": "Power",
+      "MINIMUM": "Minimum",
+      "MAXIMUM": "Maximum",
+      "MODULO": "Modulo",
+      "ABSOLUTE": "Absolute",
+      "FLOOR": "Floor",
+      "CEIL": "Ceiling",
+      "FRACTION": "Fraction",
+      "SQRT": "SquareRoot",
+      "SINE": "Sine",
+      "COSINE": "Cosine",
+      "TANGENT": "Tangent",
+      "ARCSINE": "Arcsine",
+      "ARCCOSINE": "Arccosine",
+      "ARCTANGENT": "Arctangent",
+      "LESS_THAN": "Step",
+      "GREATER_THAN": "Step"
+    },
+    "unsupportedOperations": [
+      "LOGARITHM",
+      "SIGN",
+      "COMPARE",
+      "ROUND",
+      "TRUNC",
+      "PINGPONG",
+      "WRAP",
+      "SNAP",
+      "HYPERBOLIC_SINE",
+      "HYPERBOLIC_COSINE",
+      "HYPERBOLIC_TANGENT",
+      "INVERSE_SQRT",
+      "EXPONENT",
+      "MULTIPLY_ADD"
+    ],
+    "recipes": [
+      {
+        "when": {
+          "prop": "operation",
+          "in": [
+            "MULTIPLY_ADD"
+          ]
+        },
+        "nodes": [
+          {
+            "key": "m",
+            "type": "Multiply"
+          },
+          {
+            "key": "a",
+            "type": "Add"
+          }
+        ],
+        "internal": [
+          [
+            "m",
+            "Out",
+            "a",
+            "A"
+          ]
+        ],
+        "inputs": {
+          "Value": [
+            "m",
+            "A"
+          ],
+          "Value_001": [
+            "m",
+            "B"
+          ],
+          "Value_002": [
+            "a",
+            "B"
+          ]
+        },
+        "outputs": {
+          "Value": [
+            "a",
+            "Out"
+          ]
+        },
+        "notes": "Multiply-Add = (A*B) + C built from Multiply + Add. The Math 'Clamp' checkbox is not carried over."
+      },
+      {
+        "when": {
+          "prop": "operation",
+          "in": [
+            "INVERSE_SQRT"
+          ]
+        },
+        "nodes": [
+          {
+            "key": "p",
+            "type": "Power",
+            "props": {
+              "B": -0.5
+            }
+          }
+        ],
+        "inputs": {
+          "Value": [
+            "p",
+            "A"
+          ]
+        },
+        "outputs": {
+          "Value": [
+            "p",
+            "Out"
+          ]
+        },
+        "notes": "inversesqrt(x) = pow(x, -0.5). Exponent baked at conversion time."
+      },
+      {
+        "when": {
+          "prop": "operation",
+          "in": [
+            "ROUND"
+          ]
+        },
+        "nodes": [
+          {
+            "key": "a",
+            "type": "Add",
+            "props": {
+              "B": 0.5
+            }
+          },
+          {
+            "key": "f",
+            "type": "Floor"
+          }
+        ],
+        "internal": [
+          [
+            "a",
+            "Out",
+            "f",
+            "In"
+          ]
+        ],
+        "inputs": {
+          "Value": [
+            "a",
+            "A"
+          ]
+        },
+        "outputs": {
+          "Value": [
+            "f",
+            "Out"
+          ]
+        },
+        "notes": "round(x) = floor(x + 0.5)."
+      },
+      {
+        "when": {
+          "prop": "operation",
+          "in": [
+            "RADIANS"
+          ]
+        },
+        "nodes": [
+          {
+            "key": "m",
+            "type": "Multiply",
+            "props": {
+              "B": 0.0174533
+            }
+          }
+        ],
+        "inputs": {
+          "Value": [
+            "m",
+            "A"
+          ]
+        },
+        "outputs": {
+          "Value": [
+            "m",
+            "Out"
+          ]
+        },
+        "notes": "degrees \u2192 radians = x * pi/180 (0.0174533)."
+      },
+      {
+        "when": {
+          "prop": "operation",
+          "in": [
+            "DEGREES"
+          ]
+        },
+        "nodes": [
+          {
+            "key": "m",
+            "type": "Multiply",
+            "props": {
+              "B": 57.29578
+            }
+          }
+        ],
+        "inputs": {
+          "Value": [
+            "m",
+            "A"
+          ]
+        },
+        "outputs": {
+          "Value": [
+            "m",
+            "Out"
+          ]
+        },
+        "notes": "radians \u2192 degrees = x * 180/pi (57.29578)."
+      },
+      {
+        "when": {
+          "prop": "operation",
+          "in": [
+            "PINGPONG"
+          ]
+        },
+        "nodes": [
+          {
+            "key": "f",
+            "type": "Fraction"
+          },
+          {
+            "key": "a",
+            "type": "Absolute"
+          },
+          {
+            "key": "o",
+            "type": "OneMinus"
+          },
+          {
+            "key": "l",
+            "type": "Lerp"
+          }
+        ],
+        "internal": [
+          [
+            "f",
+            "Out",
+            "a",
+            "In"
+          ],
+          [
+            "a",
+            "Out",
+            "o",
+            "In"
+          ],
+          [
+            "o",
+            "Out",
+            "l",
+            "B"
+          ]
+        ],
+        "inputs": {
+          "Value": [
+            "f",
+            "In"
+          ]
+        },
+        "outputs": {
+          "Value": [
+            "l",
+            "Out"
+          ]
+        },
+        "notes": "Blender pingpong(x) = 1 - |2*fract(x/2) - 1| is approximated as mirror-triangle with the halved frequency folded into the Fraction behaviour (period 1 rather than 2)."
+      }
+    ],
+    "notes": "Each Math operation maps to its named Unity node (Add, Power, Step...) \u2014 value sockets A/B. Step maps LESS_THAN/GREATER_THAN with Edge=Edge, In=In. Ops without a Unity node (Logarithm, Sign, Compare, trig-hyperbolic, Wrap, Snap, Truncate, Exponent, PingPong...) are unsupported; MULTIPLY_ADD, ROUND, INVERSE_SQRT, RADIANS, DEGREES and PINGPONG are rebuilt from multiple Unity nodes. see recipes. Blender 'Clamp' toggle: only carried for direct ops via note."
+  },
+  "instructions": "Node: Math\n\nWhat it does: Arithmetic and transcendental operations on values\n\nInputs:\n  - Value \u2014 Float (Value)\n  - Value_001 \u2014 Float (Value)\n  - Value_002 \u2014 Float (Value)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Value \u2014 number, default 0.5, range -100..100\n  - Value_001 \u2014 number, default 0.5, range -100..100\n  - Value_002 \u2014 number, default 0.0, range -100..100\n  - Clamp \u2014 checkbox, default false\n\nProperties:\n  - Operation = \"ADD\" (ADD, SUBTRACT, MULTIPLY, DIVIDE, POWER, LOGARITHM, MINIMUM, MAXIMUM, LESS_THAN, GREATER_THAN, SIGN, COMPARE, ROUND, FLOOR, CEIL, TRUNC, FRACTION, MODULO, ABSOLUTE, ARCTANGENT, ARCSINE, ARCCOSINE, TANGENT, SINE, COSINE, HYPERBOLIC_SINE, HYPERBOLIC_COSINE, HYPERBOLIC_TANGENT, INVERSE_SQRT, EXPONENT, SQRT, PINGPONG, RADIANS, DEGREES, MULTIPLY_ADD, WRAP, SNAP)\n  - Clamp = false\n\nOutputs:\n  - Value \u2014 Float (Value)",
+  "notes": "Only the inputs the chosen operation uses are visible (Value_002 appears for MULTIPLY_ADD/WRAP/SNAP/COMPARE, like Blender). The \"Clamp\" checkbox clamps the result to 0..1 like Blender. MULTIPLY_ADD = A*B+C. On conversion, each op maps to its named Unity node; MULTIPLY_ADD/ROUND/INVERSE_SQRT/RADIANS/DEGREES/PINGPONG are rebuilt from multiple Unity nodes (recipes); LOGARITHM/SIGN/COMPARE/TRUNC/EXPONENT/hyperbolic trig/WRAP/SNAP have no Unity node and are unsupported.",
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

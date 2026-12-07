@@ -1,0 +1,74 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeMixShader",
+  "title": "Mix Shader",
+  "category": "shader",
+  "description": "Blends two shaders with a factor",
+  "categoriesColor": {
+    "color": "#2f9e6e",
+    "label": "Shader"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Fac",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Shader1",
+        "type": "shader",
+        "typeLabel": "Shader"
+      },
+      {
+        "name": "Shader2",
+        "type": "shader",
+        "typeLabel": "Shader"
+      }
+    ],
+    "out": [
+      {
+        "name": "Shader",
+        "type": "shader",
+        "typeLabel": "Shader"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Fac",
+      "kind": "slider",
+      "label": "Fac",
+      "default": 0.5,
+      "min": 0,
+      "max": 1
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "mix({Shader1}, {Shader2}, clamp({Fac}, 0.0, 1.0))"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "unityEquivalent": "Lerp",
+    "strategy": "approximate",
+    "socketMap": {
+      "Fac": "T",
+      "Shader1": "A",
+      "Shader2": "B"
+    },
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": "Mix Shader becomes Lerp; shader inputs resolve to their color sources."
+  },
+  "instructions": "Node: Mix Shader\n\nWhat it does: Blends two shaders with a factor\n\nInputs:\n  - Fac \u2014 Float (Value)\n  - Shader1 \u2014 Shader\n  - Shader2 \u2014 Shader\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Fac \u2014 slider, default 0.5, range 0..1\n\nOutputs:\n  - Shader \u2014 Shader",
+  "notes": "Fac lerps two shader chains (approximation of closure mixing).",
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

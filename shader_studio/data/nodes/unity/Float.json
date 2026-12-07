@@ -1,0 +1,59 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Float",
+  "title": "Float",
+  "category": "input",
+  "description": "Constant float (exposed as a property when exposed=true)",
+  "categoriesColor": {
+    "color": "#8b5cf6",
+    "label": "Input"
+  },
+  "sockets": {
+    "in": [],
+    "out": [
+      {
+        "name": "Out",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ]
+  },
+  "properties": [
+    {
+      "name": "exposed",
+      "type": "bool",
+      "label": "Exposed",
+      "default": false
+    }
+  ],
+  "widgets": [
+    {
+      "name": "Default",
+      "kind": "number",
+      "label": "Default",
+      "default": 0.5,
+      "min": -100,
+      "max": 100
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "{Default}"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeValue",
+    "strategy": "direct",
+    "socketMap": {
+      "Out": "Value"
+    },
+    "notes": null
+  },
+  "instructions": "Node: Float\n\nWhat it does: Constant float (exposed as a property when exposed=true)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Default \u2014 number, default 0.5, range -100..100\n\nProperties:\n  - Exposed = false\n\nOutputs:\n  - Out \u2014 Float (Value)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

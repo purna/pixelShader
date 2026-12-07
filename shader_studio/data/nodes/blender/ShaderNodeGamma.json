@@ -1,0 +1,100 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeGamma",
+  "title": "Gamma",
+  "category": "color",
+  "description": "Applies gamma correction to a color",
+  "categoriesColor": {
+    "color": "#d97706",
+    "label": "Color"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Color",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      },
+      {
+        "name": "Gamma",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Color",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Color",
+      "kind": "color",
+      "label": "Color",
+      "default": "#c8ccd4"
+    },
+    {
+      "name": "Gamma",
+      "kind": "slider",
+      "label": "Gamma",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 4
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "pow(max({Color}, vec3(0.0)), vec3(1.0 / max({Gamma}, 0.001)))"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "unityEquivalent": null,
+    "strategy": "recipe",
+    "socketMap": null,
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": [
+      {
+        "nodes": [
+          {
+            "key": "p",
+            "type": "Power"
+          }
+        ],
+        "inputs": {
+          "Color": [
+            "p",
+            "A"
+          ]
+        },
+        "bakedProps": {
+          "p.B": {
+            "fromProp": "Gamma",
+            "reciprocal": true
+          }
+        },
+        "outputs": {
+          "Color": [
+            "p",
+            "Out"
+          ]
+        },
+        "notes": "gamma(c) = pow(c, 1/gamma); the Power node's exponent is the reciprocal, baked at conversion time.",
+        "internal": []
+      }
+    ],
+    "notes": "gamma(c) = pow(c, 1/gamma); the Power node's exponent is the reciprocal, baked at conversion time."
+  },
+  "instructions": "Node: Gamma\n\nWhat it does: Applies gamma correction to a color\n\nInputs:\n  - Color \u2014 Color (vec3)\n  - Gamma \u2014 Float (Value)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Color \u2014 color, default \"#c8ccd4\"\n  - Gamma \u2014 slider, default 1.0, range 0.1..4\n\nOutputs:\n  - Color \u2014 Color (vec3)",
+  "notes": "pow(c, 1/gamma). Converts to a Power node with the reciprocal exponent baked.",
+  "preview": "color",
+  "sourceSchema": "data/blender-nodes.json"
+}

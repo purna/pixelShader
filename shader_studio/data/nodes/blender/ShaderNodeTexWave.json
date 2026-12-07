@@ -1,0 +1,135 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeTexWave",
+  "title": "Wave Texture",
+  "category": "texture",
+  "description": "Bands or Rings with Sin/Saw/Triangle profile, distortion and detail octaves",
+  "categoriesColor": {
+    "color": "#ec4899",
+    "label": "Texture"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Vector",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      },
+      {
+        "name": "Scale",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Distortion",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Detail",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Fac",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ]
+  },
+  "properties": [
+    {
+      "name": "bands_direction",
+      "type": "enum",
+      "label": "Direction",
+      "default": "X",
+      "options": [
+        "X",
+        "Y",
+        "Z",
+        "DIAGONAL"
+      ]
+    },
+    {
+      "name": "wave_type",
+      "type": "enum",
+      "label": "Type",
+      "default": "Bands",
+      "options": [
+        "Bands",
+        "Rings"
+      ]
+    },
+    {
+      "name": "wave_profile",
+      "type": "enum",
+      "label": "Wave Profile",
+      "default": "Sin",
+      "options": [
+        "Sin",
+        "Saw",
+        "Triangle"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "name": "Vector",
+      "kind": "vector3",
+      "label": "Vector",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Scale",
+      "kind": "slider",
+      "label": "Scale",
+      "default": 5.0,
+      "min": 0.1,
+      "max": 24
+    },
+    {
+      "name": "Distortion",
+      "kind": "slider",
+      "label": "Distortion",
+      "default": 0.0,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "name": "Detail",
+      "kind": "slider",
+      "label": "Detail",
+      "default": 2.0,
+      "min": 0,
+      "max": 15
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "spx_wave({Vector}, {Scale}, {Distortion}, {Detail}, {wave_type}, {wave_profile}, {bands_direction})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "unityEquivalent": null,
+    "strategy": "approximate",
+    "socketMap": null,
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": "Wave texture approximated with stripes pattern; reported."
+  },
+  "instructions": "Node: Wave Texture\n\nWhat it does: Bands or Rings with Sin/Saw/Triangle profile, distortion and detail octaves\n\nInputs:\n  - Vector \u2014 Vector (vec3)\n  - Scale \u2014 Float (Value)\n  - Distortion \u2014 Float (Value)\n  - Detail \u2014 Float (Value)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Vector \u2014 vector3, default [0, 0, 0]\n  - Scale \u2014 slider, default 5.0, range 0.1..24\n  - Distortion \u2014 slider, default 0.0, range 0..10\n  - Detail \u2014 slider, default 2.0, range 0..15\n\nProperties:\n  - Direction = \"X\" (X, Y, Z, DIAGONAL)\n  - Type = \"Bands\" (Bands, Rings)\n  - Wave Profile = \"Sin\" (Sin, Saw, Triangle)\n\nOutputs:\n  - Fac \u2014 Float (Value)",
+  "notes": "Approximate sine-band waves. No Unity equivalent (unsupported on conversion).",
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

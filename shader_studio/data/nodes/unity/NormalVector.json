@@ -1,0 +1,54 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "NormalVector",
+  "title": "Normal Vector",
+  "category": "input",
+  "description": "Surface normal vector",
+  "categoriesColor": {
+    "color": "#8b5cf6",
+    "label": "Input"
+  },
+  "sockets": {
+    "in": [],
+    "out": [
+      {
+        "name": "Out",
+        "type": "vector3",
+        "typeLabel": "vector3"
+      }
+    ]
+  },
+  "properties": [
+    {
+      "name": "space",
+      "type": "enum",
+      "label": "Space",
+      "default": "World",
+      "options": [
+        "World",
+        "Object"
+      ]
+    }
+  ],
+  "widgets": [],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "normalize(vNormalW)"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeNewGeometry",
+    "strategy": "equivalent",
+    "socketMap": {
+      "Out": "Normal"
+    },
+    "notes": null
+  },
+  "instructions": "Node: Normal Vector\n\nWhat it does: Surface normal vector\n\nProperties:\n  - Space = \"World\" (World, Object)\n\nOutputs:\n  - Out \u2014 vector3",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

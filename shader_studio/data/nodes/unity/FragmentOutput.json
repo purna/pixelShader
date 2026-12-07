@@ -1,0 +1,70 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "FragmentOutput",
+  "title": "Fragment (Unlit Master)",
+  "category": "output",
+  "description": "Fragment stage master stack output",
+  "categoriesColor": {
+    "color": "#ef4444",
+    "label": "Output"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Base Color",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      },
+      {
+        "name": "Emission",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      },
+      {
+        "name": "Alpha",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": []
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Base Color",
+      "kind": "color",
+      "label": "Base Color",
+      "default": "#c8ccd4"
+    },
+    {
+      "name": "Emission",
+      "kind": "color",
+      "label": "Emission",
+      "default": "#000000"
+    },
+    {
+      "name": "Alpha",
+      "kind": "slider",
+      "label": "Alpha",
+      "default": 1.0,
+      "min": 0,
+      "max": 1
+    }
+  ],
+  "behavior": {
+    "kind": "output",
+    "templates": [],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeOutputMaterial",
+    "strategy": "direct",
+    "socketMap": null,
+    "notes": "Fragment master becomes Material Output; Base Color feeds Principled BSDF, Emission is added via an Emission node when non-black."
+  },
+  "instructions": "Node: Fragment (Unlit Master)\n\nWhat it does: Fragment stage master stack output\n\nInputs:\n  - Base Color \u2014 Color (vec3)\n  - Emission \u2014 Color (vec3)\n  - Alpha \u2014 Float (Value)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Base Color \u2014 color, default \"#c8ccd4\"\n  - Emission \u2014 color, default \"#000000\"\n  - Alpha \u2014 slider, default 1.0, range 0..1\n",
+  "notes": "Unlit master: clamp(BaseColor*diffuse + Emission) with filmic view transform for display.",
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

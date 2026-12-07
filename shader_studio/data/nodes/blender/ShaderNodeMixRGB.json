@@ -1,0 +1,326 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeMixRGB",
+  "title": "Mix Color",
+  "category": "color",
+  "description": "Mixes two colors with a blend mode",
+  "categoriesColor": {
+    "color": "#d97706",
+    "label": "Color"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Fac",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Color1",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      },
+      {
+        "name": "Color2",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Color",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      }
+    ]
+  },
+  "properties": [
+    {
+      "name": "blend_type",
+      "type": "enum",
+      "label": "Blend Type",
+      "default": "MIX",
+      "options": [
+        "MIX",
+        "ADD",
+        "MULTIPLY",
+        "SCREEN",
+        "OVERLAY"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "name": "blend_type",
+      "kind": "select",
+      "label": "Blend",
+      "default": "MIX",
+      "options": [
+        "MIX",
+        "ADD",
+        "MULTIPLY",
+        "SCREEN",
+        "OVERLAY"
+      ]
+    },
+    {
+      "name": "Fac",
+      "kind": "slider",
+      "label": "Fac",
+      "default": 0.5,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "Color1",
+      "kind": "color",
+      "label": "Color1",
+      "default": "#000000"
+    },
+    {
+      "name": "Color2",
+      "kind": "color",
+      "label": "Color2",
+      "default": "#ffffff"
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "mix({Color1}, {Color2}, clamp({Fac}, 0.0, 1.0))"
+    ],
+    "variants": [
+      {
+        "property": "blend_type",
+        "value": "MIX",
+        "glsl": "mix({Color1}, {Color2}, clamp({Fac}, 0.0, 1.0))"
+      },
+      {
+        "property": "blend_type",
+        "value": "ADD",
+        "glsl": "min({Color1} + {Color2} * clamp({Fac}, 0.0, 1.0), 1.0)"
+      },
+      {
+        "property": "blend_type",
+        "value": "MULTIPLY",
+        "glsl": "mix({Color1}, {Color1} * {Color2}, clamp({Fac}, 0.0, 1.0))"
+      },
+      {
+        "property": "blend_type",
+        "value": "SCREEN",
+        "glsl": "mix({Color1}, 1.0 - (1.0 - {Color1}) * (1.0 - {Color2}), clamp({Fac}, 0.0, 1.0))"
+      },
+      {
+        "property": "blend_type",
+        "value": "OVERLAY",
+        "glsl": "mix({Color1}, mix(2.0*{Color1}*{Color2}, 1.0-2.0*(1.0-{Color1})*(1.0-{Color2}), step(0.5, {Color1})), clamp({Fac}, 0.0, 1.0))"
+      }
+    ]
+  },
+  "conversion": {
+    "unityEquivalent": "Lerp",
+    "strategy": "direct",
+    "socketMap": {
+      "Fac": "T",
+      "Color1": "A",
+      "Color2": "B"
+    },
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": [
+      {
+        "when": {
+          "prop": "blend_type",
+          "in": [
+            "MULTIPLY"
+          ]
+        },
+        "nodes": [
+          {
+            "key": "mul",
+            "type": "Multiply"
+          },
+          {
+            "key": "mix",
+            "type": "Lerp"
+          }
+        ],
+        "internal": [
+          [
+            "mul",
+            "Out",
+            "mix",
+            "B"
+          ]
+        ],
+        "inputs": {
+          "Color1": [
+            "mix",
+            "A"
+          ],
+          "Color2": [
+            "mul",
+            "A"
+          ],
+          "Fac": [
+            "mix",
+            "T"
+          ]
+        },
+        "outputs": {
+          "Color": [
+            "mix",
+            "Out"
+          ]
+        },
+        "extraInputs": {
+          "mul.B": [
+            "Color2"
+          ]
+        },
+        "notes": "MULTIPLY blend = mix(A, A*B, fac) from Multiply + Lerp."
+      },
+      {
+        "when": {
+          "prop": "blend_type",
+          "in": [
+            "ADD"
+          ]
+        },
+        "nodes": [
+          {
+            "key": "add",
+            "type": "Add"
+          },
+          {
+            "key": "mix",
+            "type": "Lerp"
+          }
+        ],
+        "internal": [
+          [
+            "add",
+            "Out",
+            "mix",
+            "B"
+          ]
+        ],
+        "inputs": {
+          "Color1": [
+            "mix",
+            "A"
+          ],
+          "Color2": [
+            "add",
+            "A"
+          ],
+          "Fac": [
+            "mix",
+            "T"
+          ]
+        },
+        "outputs": {
+          "Color": [
+            "mix",
+            "Out"
+          ]
+        },
+        "extraInputs": {
+          "add.B": [
+            "Color2"
+          ]
+        },
+        "notes": "ADD blend = mix(A, A+B, fac) from Add + Lerp (Blender's min() clamp omitted)."
+      },
+      {
+        "when": {
+          "prop": "blend_type",
+          "in": [
+            "SCREEN"
+          ]
+        },
+        "nodes": [
+          {
+            "key": "ia",
+            "type": "OneMinus"
+          },
+          {
+            "key": "ib",
+            "type": "OneMinus"
+          },
+          {
+            "key": "mul",
+            "type": "Multiply"
+          },
+          {
+            "key": "i3",
+            "type": "OneMinus"
+          },
+          {
+            "key": "mix",
+            "type": "Lerp"
+          }
+        ],
+        "internal": [
+          [
+            "ia",
+            "Out",
+            "mul",
+            "A"
+          ],
+          [
+            "ib",
+            "Out",
+            "mul",
+            "B"
+          ],
+          [
+            "mul",
+            "Out",
+            "i3",
+            "In"
+          ],
+          [
+            "i3",
+            "Out",
+            "mix",
+            "B"
+          ]
+        ],
+        "inputs": {
+          "Color1": [
+            "mix",
+            "A"
+          ],
+          "Color2": [
+            "ia",
+            "In"
+          ],
+          "Fac": [
+            "mix",
+            "T"
+          ]
+        },
+        "outputs": {
+          "Color": [
+            "mix",
+            "Out"
+          ]
+        },
+        "extraInputs": {
+          "ib.In": [
+            "Color2"
+          ]
+        },
+        "notes": "SCREEN blend = mix(A, 1-(1-A)(1-B), fac) from 2x OneMinus + Multiply + OneMinus + Lerp."
+      }
+    ],
+    "notes": "MIX blend maps to Lerp; other blend types are approximated with note."
+  },
+  "instructions": "Node: Mix Color\n\nWhat it does: Mixes two colors with a blend mode\n\nInputs:\n  - Fac \u2014 Float (Value)\n  - Color1 \u2014 Color (vec3)\n  - Color2 \u2014 Color (vec3)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Blend \u2014 select, default \"MIX\"\n  - Fac \u2014 slider, default 0.5, range 0..1\n  - Color1 \u2014 color, default \"#000000\"\n  - Color2 \u2014 color, default \"#ffffff\"\n\nProperties:\n  - Blend Type = \"MIX\" (MIX, ADD, MULTIPLY, SCREEN, OVERLAY)\n\nOutputs:\n  - Color \u2014 Color (vec3)",
+  "notes": "Blend dropdown on the node, always editable (Blender 4.x style). Conversion: MIX\u2192Lerp (direct); MULTIPLY/ADD/SCREEN\u2192rebuilt from Multiply/OneMinus + Lerp (recipes); OVERLAY falls back to MIX.",
+  "preview": "color",
+  "sourceSchema": "data/blender-nodes.json"
+}

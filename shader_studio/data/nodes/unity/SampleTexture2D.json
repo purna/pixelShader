@@ -1,0 +1,98 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "SampleTexture2D",
+  "title": "Sample Texture 2D",
+  "category": "uv",
+  "description": "Samples a texture (procedural stand-in in the preview)",
+  "categoriesColor": {
+    "color": "#0ea5e9",
+    "label": "UV"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "UV",
+        "type": "vector2",
+        "typeLabel": "Vector 2"
+      }
+    ],
+    "out": [
+      {
+        "name": "RGBA",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      },
+      {
+        "name": "R",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "G",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "B",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "A",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ]
+  },
+  "properties": [
+    {
+      "name": "source",
+      "type": "enum",
+      "label": "Pattern",
+      "default": "CHECKER",
+      "options": [
+        "CHECKER",
+        "NOISE",
+        "STRIPES",
+        "DOTS"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "name": "UV",
+      "kind": "vector2",
+      "label": "UV",
+      "default": [
+        0,
+        0
+      ]
+    }
+  ],
+  "behavior": {
+    "kind": "switch (per output port)",
+    "templates": [],
+    "variants": [],
+    "cases": {
+      "RGBA": "spx_checker(vec3({UV}, 0.0))",
+      "R": "spx_checker(vec3({UV}, 0.0)).r",
+      "G": "spx_checker(vec3({UV}, 0.0)).g",
+      "B": "spx_checker(vec3({UV}, 0.0)).b",
+      "A": "1.0"
+    }
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeTexImage",
+    "strategy": "direct",
+    "socketMap": {
+      "UV": "Vector",
+      "RGBA": "Color"
+    },
+    "notes": null
+  },
+  "instructions": "Node: Sample Texture 2D\n\nWhat it does: Samples a texture (procedural stand-in in the preview)\n\nInputs:\n  - UV \u2014 Vector 2\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - UV \u2014 vector2, default [0, 0]\n\nProperties:\n  - Pattern = \"CHECKER\" (CHECKER, NOISE, STRIPES, DOTS)\n\nOutputs:\n  - RGBA \u2014 Color (vec3)\n  - R \u2014 Float (Value)\n  - G \u2014 Float (Value)\n  - B \u2014 Float (Value)\n  - A \u2014 Float (Value)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

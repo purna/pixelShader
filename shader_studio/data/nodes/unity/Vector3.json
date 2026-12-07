@@ -1,0 +1,68 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Vector3",
+  "title": "Vector 3",
+  "category": "input",
+  "description": "Constant 3D vector",
+  "categoriesColor": {
+    "color": "#8b5cf6",
+    "label": "Input"
+  },
+  "sockets": {
+    "in": [],
+    "out": [
+      {
+        "name": "Out",
+        "type": "vector3",
+        "typeLabel": "vector3"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "X",
+      "kind": "number",
+      "label": "X",
+      "default": 0.0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "Y",
+      "kind": "number",
+      "label": "Y",
+      "default": 0.0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "Z",
+      "kind": "number",
+      "label": "Z",
+      "default": 0.0,
+      "min": -100,
+      "max": 100
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "vec3({X}, {Y}, {Z})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeCombineXYZ",
+    "strategy": "direct",
+    "socketMap": {
+      "Out": "Vector"
+    },
+    "notes": null
+  },
+  "instructions": "Node: Vector 3\n\nWhat it does: Constant 3D vector\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - X \u2014 number, default 0.0, range -100..100\n  - Y \u2014 number, default 0.0, range -100..100\n  - Z \u2014 number, default 0.0, range -100..100\n\nOutputs:\n  - Out \u2014 vector3",
+  "notes": "Constant vec3; SCALE recipes use it with X=Y=Z.",
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

@@ -1,0 +1,54 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "UV",
+  "title": "UV",
+  "category": "uv",
+  "description": "Mesh UV channel",
+  "categoriesColor": {
+    "color": "#0ea5e9",
+    "label": "UV"
+  },
+  "sockets": {
+    "in": [],
+    "out": [
+      {
+        "name": "UV",
+        "type": "vector2",
+        "typeLabel": "Vector 2"
+      }
+    ]
+  },
+  "properties": [
+    {
+      "name": "channel",
+      "type": "enum",
+      "label": "Channel",
+      "default": "UV0",
+      "options": [
+        "UV0",
+        "UV1"
+      ]
+    }
+  ],
+  "widgets": [],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "vUv"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeTexCoord",
+    "strategy": "direct",
+    "socketMap": {
+      "UV": "UV"
+    },
+    "notes": null
+  },
+  "instructions": "Node: UV\n\nWhat it does: Mesh UV channel\n\nProperties:\n  - Channel = \"UV0\" (UV0, UV1)\n\nOutputs:\n  - UV \u2014 Vector 2",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

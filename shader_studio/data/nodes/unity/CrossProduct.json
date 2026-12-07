@@ -1,0 +1,77 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "CrossProduct",
+  "title": "Cross Product",
+  "category": "math",
+  "description": "Cross product of two vectors",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Math"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "A",
+        "type": "vector3",
+        "typeLabel": "vector3"
+      },
+      {
+        "name": "B",
+        "type": "vector3",
+        "typeLabel": "vector3"
+      }
+    ],
+    "out": [
+      {
+        "name": "Out",
+        "type": "vector3",
+        "typeLabel": "vector3"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "A",
+      "kind": "vector3",
+      "label": "A",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "B",
+      "kind": "vector3",
+      "label": "B",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "cross({A}, {B})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeVectorMath",
+    "strategy": "equivalent",
+    "socketMap": {
+      "A": "Vector",
+      "B": "Vector_001",
+      "Out": "Vector"
+    },
+    "notes": "Unity Cross Product becomes Blender Vector Math CROSS_PRODUCT."
+  },
+  "instructions": "Node: Cross Product\n\nWhat it does: Cross product of two vectors\n\nInputs:\n  - A \u2014 vector3\n  - B \u2014 vector3\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - A \u2014 vector3, default [0, 0, 0]\n  - B \u2014 vector3, default [0, 0, 0]\n\nOutputs:\n  - Out \u2014 vector3",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

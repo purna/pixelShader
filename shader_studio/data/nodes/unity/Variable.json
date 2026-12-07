@@ -1,0 +1,50 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Variable",
+  "title": "Variable",
+  "category": "input",
+  "description": null,
+  "categoriesColor": {
+    "color": "#8b5cf6",
+    "label": "Input"
+  },
+  "sockets": {
+    "in": [],
+    "out": [
+      {
+        "name": "Value",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ]
+  },
+  "properties": [
+    {
+      "name": "variable",
+      "type": "text",
+      "label": "Variable",
+      "default": ""
+    }
+  ],
+  "widgets": [],
+  "behavior": {
+    "kind": "value",
+    "templates": [
+      "{variable}"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeVariable",
+    "strategy": "direct",
+    "socketMap": {
+      "Value": "Value"
+    },
+    "notes": "Variable reference passes through; the variable itself lives in graph.variables."
+  },
+  "instructions": "Node: Variable\n\nWhat it does: \n\nProperties:\n  - Variable = \"\"\n\nOutputs:\n  - Value \u2014 Dynamic (Float/Vector/Color)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

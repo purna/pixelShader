@@ -22,7 +22,7 @@
         nodes: [], links: []
       };
       const rows = [];
-      const counts = { direct: 0, equivalent: 0, approximate: 0, unsupported: 0, aggregated: 0 };
+      const counts = { direct: 0, equivalent: 0, recipe: 0, approximate: 0, unsupported: 0, aggregated: 0 };
       const idMap = new Map();
       const isAggregated = new Set();
       const newIdOf = (oldId) => idMap.get(oldId);
@@ -35,7 +35,96 @@
         rows.push({ from: oldNode.type, to: mappedType || '—', strategy, note: note || '', id: oldNode.id });
       };
 
-      const ctx = { oldById, oldLinkTo, idMap, table, dstSchema, rows, counts };
+      /* recipes: old node id -> {out:{port:{node,port}}, in:{port:{node,port}}} */
+      const portMap = new Map();
+      const resolveRecipeProps = (nodeId, node, recipe, dstDef) => {
+        /* apply static props + baked props ("mul.B": "Contrast" | {fromProp, reciprocal}) */
+        /* expr entries are "nodeKey.slot" → value | {fromProp, reciprocal?, fallback?} */
+        const apply = (targetNodeId, key, expr) => {
+          const target = out.nodes.find((n) => n.id === targetNodeId);
+          if (!target) return;
+          Object.entries(expr || {}).forEach(([slotKey, spec]) => {
+            const [k, slot] = slotKey.split('.');
+            if (k !== key || spec === null) return;
+            /* a bare string means "take the value from this old-node prop" */
+            if (typeof spec === 'string' && /^[A-Za-z_][A-Za-z0-9_ ]*$/.test(spec)) spec = { fromProp: spec };
+            if (typeof spec === 'object' && spec.fromProp) {
+              let v = parseFloat(node.props[spec.fromProp]);
+              if (!isFinite(v)) v = (spec.fallback !== undefined) ? spec.fallback : 1;
+              if (spec.reciprocal) v = Math.abs(v) < 1e-6 ? 0 : (1 / v);
+              target.props[slot] = v;
+            } else {
+              target.props[slot] = spec;
+            }
+          });
+        };
+        const positionBase = { x: node.x, y: node.y };
+        const builtIds = {};
+        (recipe.nodes || []).forEach((rn, i) => {
+          const def = dstSchema.nodes[rn.type];
+          const props = {};
+          Object.entries((def && def.widgets) || {}).forEach(([k, w]) => { props[k] = w.default; });
+          Object.entries((def && def.props) || {}).forEach(([k, p]) => { props[k] = p.default; });
+          const nid = st.nextId();
+          builtIds[rn.key] = nid;
+          out.nodes.push({
+            id: nid, type: rn.type,
+            x: positionBase.x + (i % 3) * 150 - 120,
+            y: positionBase.y + Math.floor(i / 3) * 150 - 60,
+            props
+          });
+        });
+        /* scale slot special: Vector3 constant from a scalar (SCALE recipe) */
+        if (recipe.scaleProp) {
+          const target = out.nodes.find((n) => n.id === builtIds[recipe.scaleProp.node]);
+          let v = parseFloat(node.props[recipe.scaleProp.from]);
+          if (!isFinite(v)) v = 1;
+          if (target) target.props = { X: v, Y: v, Z: v, exposed: false };
+        }
+        (recipe.internal || []).forEach(([fk, fp, tk, tp]) => {
+          if (fk === tk && fp === tp) return;
+          out.links.push({
+            id: st.nextId('l'),
+            from: { node: builtIds[fk], port: fp },
+            to: { node: builtIds[tk], port: tp }
+          });
+        });
+        /* in/out port redirections for pass 3; a value that is an array of
+           arrays fans one old input out to several recipe nodes */
+        const entry = { out: {}, in: {}, fanout: {} };
+        Object.entries(recipe.inputs || {}).forEach(([oldPort, spec]) => {
+          const targets = Array.isArray(spec[0]) ? spec : [spec];
+          const [k0, p0] = targets[0];
+          entry.in[oldPort] = { node: builtIds[k0], port: p0 };
+          if (targets.length > 1) entry.fanout[oldPort] = targets.slice(1).map(([k, p]) => ({ node: builtIds[k], port: p }));
+        });
+        Object.entries(recipe.extraInputs || {}).forEach(([slot, srcPort]) => {
+          /* extraInputs like {"mul.B": "Color2"}: wire an old INPUT into a slot
+             that is also a baked constant — wire wins */
+          const [k, slotPort] = slot.split('.');
+          entry.in[srcPort] = { node: builtIds[k], port: slotPort };
+        });
+        Object.entries(recipe.outputs || {}).forEach(([oldPort, [k, port]]) => {
+          entry.out[oldPort] = { node: builtIds[k], port };
+        });
+        portMap.set(nodeId, entry);
+        /* per-game baked props application AFTER construction */
+        (recipe.nodes || []).forEach((rn) => {
+          const expr = {};
+          Object.entries(recipe.bakedProps || {}).forEach(([slotKey, spec]) => {
+            const [k] = slotKey.split('.');
+            if (k === rn.key) expr[slotKey] = spec;
+          });
+          apply(builtIds[rn.key], rn.key, expr);
+        });
+        (recipe.nodes || []).forEach((rn) => {
+          const target = out.nodes.find((n) => n.id === builtIds[rn.key]);
+          Object.entries(rn.props || {}).forEach(([k, v]) => { if (target) target.props[k] = v; });
+        });
+        return builtIds;
+      };
+
+      const ctx = { oldById, oldLinkTo, idMap, table, dstSchema, rows, counts, portMap };
       const srcOutType = srcSchema.outputType;
       const dstOutType = dstSchema.outputType;
 
@@ -53,14 +142,35 @@
           return;
         }
 
+        /* recipe selection (before type resolution); top-level recipe = always-on */
+        const recipes = (m.nodes && m.outputs && !m.recipes)
+          ? [{ ...m, when: null }]
+          : (m.recipes || []);
+        const rec = recipes.find((r) => {
+          if (!r.when) return true;
+          const v = old.props[r.when.prop];
+          return (r.when.in || []).includes(v);
+        });
+        if (rec) {
+          resolveRecipeProps(old.id, old, rec, dstSchema);
+          row(old, 'recipe', rec.notes || 'Rebuilt from multiple Unity nodes.', rec.nodes.map((r) => r.type).join(' + '));
+          return;
+        }
+
         let newType = m.unity || m.blender;
         if (m.typeByOperation) {
           const op = old.props.operation;
           if (m.typeByOperation[op]) newType = m.typeByOperation[op];
           else if ((m.unsupportedOperations || []).includes(op)) {
-            row(old, 'unsupported', `Operation "${op}" has no direct ${targetMode} equivalent.`);
+            row(old, 'unsupported', `Operation "${op}" has no direct ${targetMode} equivalent.` +
+              ((m.recipes || []).some((r) => r.when && r.when.prop === 'operation' && !r.when.in.includes(op))
+                ? '' : ''));
             return;
           }
+        }
+        if (!newType) {
+          row(old, 'unsupported', m.unsupportedReason || m.notes || `No ${targetMode} equivalent — node dropped, links cut.`);
+          return;
         }
         const dstDef = dstSchema.nodes[newType];
         if (!dstDef) {
@@ -81,6 +191,7 @@
           const hasProp = dstDef.props && dstDef.props[newKey];
           if (hasWidget || hasProp) props[newKey] = nv;
         });
+        /* nothing further — socketMapByOperation is honoured in mapInPort */
         Object.values(propMap).forEach((pv) => {
           if (pv && typeof pv === 'object' && !Array.isArray(pv)) Object.assign(props, pv);
         });
@@ -193,8 +304,40 @@
         if (!fromNode || !toNode) return;
         if (toNode.type === srcOutType) return; // handled in pass 2
 
-        const newTo = newIdOf(l.to.node);
-        if (!newTo) return;
+        /* recipe port overrides: replace old node/port with its rebuilt
+           Unity sub-node; a fanout feeds one old input into several nodes */
+        const fromEntry = ctx.portMap.get(l.from.node);
+        const toEntry = ctx.portMap.get(l.to.node);
+        const ovOut = fromEntry ? fromEntry.out[l.from.port] : null;
+        const ovIn = toEntry ? toEntry.in[l.to.port] : null;
+        if (ovOut || ovIn) {
+          /* resolve the opposite side as a plain node when possible */
+          let fromT = ovOut;
+          let toT = ovIn;
+          if (!fromT) {
+            const mFrom = table[fromNode.type] || {};
+            const dstFromDef = dstSchema.nodes[(mFrom.unity || mFrom.blender) || ''];
+            const newFrom = newIdOf(l.from.node);
+            if (!dstFromDef || !newFrom) return;
+            const outPort = this.mapOutPort(fromNode.type, l.from.port, mFrom, dstFromDef, rows, fromNode, targetMode, counts);
+            if (!outPort) return;
+            fromT = { node: newFrom, port: outPort };
+          }
+          if (!toT) {
+            const mTo = table[toNode.type] || {};
+            const dstToDef = dstSchema.nodes[(mTo.unity || mTo.blender) || ''];
+            const newTo = newIdOf(l.to.node);
+            if (!dstToDef || !newTo) return;
+            const inPort = this.mapInPort(toNode.type, l.to.port, mTo, dstToDef, rows, toNode, targetMode, counts);
+            if (!inPort) return;
+            toT = { node: newTo, port: inPort };
+          }
+          out.links.push({ id: st.nextId('l'), from: fromT, to: toT });
+          ((toEntry && toEntry.fanout && toEntry.fanout[l.to.port]) || []).forEach((tgt) => {
+            out.links.push({ id: st.nextId('l'), from: fromT, to: tgt });
+          });
+          return;
+        }
 
         /* aggregated source feeding a normal node — resolve color chain */
         if (isAggregated.has(l.from.node)) {
@@ -204,12 +347,16 @@
           if (!dstToDef) return;
           const inPort = this.mapInPort(toNode.type, l.to.port, mTo, dstToDef, rows, toNode, targetMode, counts);
           if (!inPort) return;
+          const newTo = newIdOf(l.to.node);
+          if (!newTo) return;
           this.resolveInto(out, newTo, inPort, l.from, ctx);
           return;
         }
 
         const newFrom = newIdOf(l.from.node);
         if (!newFrom) return;
+        const newTo = newIdOf(l.to.node);
+        if (!newTo) return;
 
         const mFrom = table[fromNode.type] || {};
         const mTo = table[toNode.type] || {};
@@ -231,7 +378,7 @@
       /* ---------- score ---------- */
       const total = rows.length;
       const score = total
-        ? Math.round(((counts.direct + counts.equivalent + counts.aggregated + counts.approximate * 0.5) / total) * 100)
+        ? Math.round(((counts.direct + counts.equivalent + counts.recipe + counts.aggregated + counts.approximate * 0.5) / total) * 100)
         : 100;
 
       return {
@@ -286,6 +433,15 @@
           return;
         }
 
+        const ovSrc = (ctx.portMap && ctx.portMap.get(srcId) || {}).out;
+        if (ovSrc && ovSrc[srcPort]) {
+          outGraph.links.push({
+            id: window.State.nextId('l'),
+            from: ovSrc[srcPort],
+            to: { node: targetId, port: targetPort }
+          });
+          return;
+        }
         const newSrcId = idMap.get(srcId);
         if (!newSrcId) return;
         const dstSrcDef = dstSchema.nodes[(m && (m.unity || m.blender)) || ''];
@@ -320,6 +476,9 @@
     },
 
     mapInPort(toOldType, oldPort, mapping, dstDef, rows, oldNode, targetMode, counts) {
+      const smByOp = (mapping && mapping.socketMapByOperation && oldNode)
+        ? mapping.socketMapByOperation[oldNode.props.operation] : null;
+      if (smByOp && smByOp[oldPort]) return smByOp[oldPort];
       const sm = (mapping && mapping.socketMap) || {};
       if (sm[oldPort]) return sm[oldPort];
       const ins = (dstDef.sockets && dstDef.sockets.in) || [];

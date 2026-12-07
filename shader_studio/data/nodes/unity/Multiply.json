@@ -1,0 +1,72 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Multiply",
+  "title": "Multiply",
+  "category": "math",
+  "description": "Multiplies two values",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Math"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "A",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      },
+      {
+        "name": "B",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Out",
+        "type": "dynamic",
+        "typeLabel": "Dynamic (Float/Vector/Color)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "A",
+      "kind": "number",
+      "label": "A",
+      "default": 1.0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "B",
+      "kind": "number",
+      "label": "B",
+      "default": 1.0,
+      "min": -100,
+      "max": 100
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "(({A}) * ({B}))"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeMath",
+    "strategy": "direct",
+    "socketMap": {
+      "A": "Value",
+      "B": "Value_001"
+    },
+    "notes": null
+  },
+  "instructions": "Node: Multiply\n\nWhat it does: Multiplies two values\n\nInputs:\n  - A \u2014 Dynamic (Float/Vector/Color)\n  - B \u2014 Dynamic (Float/Vector/Color)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - A \u2014 number, default 1.0, range -100..100\n  - B \u2014 number, default 1.0, range -100..100\n\nOutputs:\n  - Out \u2014 Dynamic (Float/Vector/Color)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

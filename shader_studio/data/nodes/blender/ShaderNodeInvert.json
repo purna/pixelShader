@@ -1,0 +1,115 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeInvert",
+  "title": "Invert",
+  "category": "color",
+  "description": "Inverts a color",
+  "categoriesColor": {
+    "color": "#d97706",
+    "label": "Color"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Fac",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Color",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Color",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Fac",
+      "kind": "slider",
+      "label": "Fac",
+      "default": 1.0,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "Color",
+      "kind": "color",
+      "label": "Color",
+      "default": "#c8ccd4"
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "mix({Color}, 1.0 - {Color}, clamp({Fac}, 0.0, 1.0))"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "unityEquivalent": null,
+    "strategy": "recipe",
+    "socketMap": null,
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": [
+      {
+        "nodes": [
+          {
+            "key": "inv",
+            "type": "OneMinus"
+          },
+          {
+            "key": "mix",
+            "type": "Lerp"
+          }
+        ],
+        "internal": [
+          [
+            "inv",
+            "Out",
+            "mix",
+            "B"
+          ]
+        ],
+        "inputs": {
+          "Color": [
+            [
+              "inv",
+              "In"
+            ],
+            [
+              "mix",
+              "A"
+            ]
+          ],
+          "Fac": [
+            "mix",
+            "T"
+          ]
+        },
+        "outputs": {
+          "Color": [
+            "mix",
+            "Out"
+          ]
+        },
+        "notes": "Invert = mix(color, 1-color, Fac) \u2014 OneMinus + Lerp so the Fac input survives (plain OneMinus lost it)."
+      }
+    ],
+    "notes": "Invert = mix(color, 1-color, Fac) \u2014 OneMinus + Lerp so the Fac input survives (plain OneMinus lost it)."
+  },
+  "instructions": "Node: Invert\n\nWhat it does: Inverts a color\n\nInputs:\n  - Fac \u2014 Float (Value)\n  - Color \u2014 Color (vec3)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Fac \u2014 slider, default 1.0, range 0..1\n  - Color \u2014 color, default \"#c8ccd4\"\n\nOutputs:\n  - Color \u2014 Color (vec3)",
+  "notes": "mix(color, 1-color, Fac). Converts to OneMinus + Lerp so Fac survives.",
+  "preview": "color",
+  "sourceSchema": "data/blender-nodes.json"
+}

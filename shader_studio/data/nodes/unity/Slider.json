@@ -1,0 +1,68 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Slider",
+  "title": "Slider",
+  "category": "input",
+  "description": "Float property presented as a slider",
+  "categoriesColor": {
+    "color": "#8b5cf6",
+    "label": "Input"
+  },
+  "sockets": {
+    "in": [],
+    "out": [
+      {
+        "name": "Out",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Value",
+      "kind": "slider",
+      "label": "Value",
+      "default": 0.5,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "Min",
+      "kind": "number",
+      "label": "Min",
+      "default": 0.0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "Max",
+      "kind": "number",
+      "label": "Max",
+      "default": 1.0,
+      "min": -100,
+      "max": 100
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "({Min} + ({Value}) * ({Max} - {Min}))"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeValue",
+    "strategy": "equivalent",
+    "socketMap": {
+      "Out": "Value"
+    },
+    "notes": "Slider range is remembered in the node name comment."
+  },
+  "instructions": "Node: Slider\n\nWhat it does: Float property presented as a slider\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Value \u2014 slider, default 0.5, range 0..1\n  - Min \u2014 number, default 0.0, range -100..100\n  - Max \u2014 number, default 1.0, range -100..100\n\nOutputs:\n  - Out \u2014 Float (Value)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

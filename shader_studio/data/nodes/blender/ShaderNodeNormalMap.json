@@ -1,0 +1,71 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeNormalMap",
+  "title": "Normal Map",
+  "category": "vector",
+  "description": "Converts a tangent-space normal map color to a normal",
+  "categoriesColor": {
+    "color": "#0ea5e9",
+    "label": "Vector"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Strength",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Color",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Normal",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Strength",
+      "kind": "slider",
+      "label": "Strength",
+      "default": 1.0,
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "Color",
+      "kind": "color",
+      "label": "Color",
+      "default": "#8080ff"
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "normalize(normalize(vNormalW) + ({Color} * 2.0 - 1.0) * {Strength} * 0.5)"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "unityEquivalent": null,
+    "strategy": "approximate",
+    "socketMap": null,
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": "Unity connects tangent maps to the Normal port directly; stub kept."
+  },
+  "instructions": "Node: Normal Map\n\nWhat it does: Converts a tangent-space normal map color to a normal\n\nInputs:\n  - Strength \u2014 Float (Value)\n  - Color \u2014 Color (vec3)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Strength \u2014 slider, default 1.0, range 0..2\n  - Color \u2014 color, default \"#8080ff\"\n\nOutputs:\n  - Normal \u2014 Vector (vec3)",
+  "notes": "Tangent-space normal from colour. No direct Unity node in this editor (unsupported on conversion).",
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

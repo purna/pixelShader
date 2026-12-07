@@ -1,0 +1,118 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeMapRange",
+  "title": "Map Range",
+  "category": "converter",
+  "description": "Remaps a value from one range to another",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Converter"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Value",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "From Min",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "From Max",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "To Min",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "To Max",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Result",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Value",
+      "kind": "number",
+      "label": "Value",
+      "default": 0.5,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "From Min",
+      "kind": "number",
+      "label": "From Min",
+      "default": 0.0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "From Max",
+      "kind": "number",
+      "label": "From Max",
+      "default": 1.0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "To Min",
+      "kind": "number",
+      "label": "To Min",
+      "default": 0.0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "To Max",
+      "kind": "number",
+      "label": "To Max",
+      "default": 1.0,
+      "min": -100,
+      "max": 100
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "spx_remap({Value}, {From Min}, {From Max}, {To Min}, {To Max})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "unityEquivalent": "Remap",
+    "strategy": "direct",
+    "socketMap": {
+      "Value": "In",
+      "From Min": "In Min",
+      "From Max": "In Max",
+      "To Min": "Out Min",
+      "To Max": "Out Max"
+    },
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": "Map Range \u2192 Remap with socket-renamed min/max."
+  },
+  "instructions": "Node: Map Range\n\nWhat it does: Remaps a value from one range to another\n\nInputs:\n  - Value \u2014 Float (Value)\n  - From Min \u2014 Float (Value)\n  - From Max \u2014 Float (Value)\n  - To Min \u2014 Float (Value)\n  - To Max \u2014 Float (Value)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Value \u2014 number, default 0.5, range -100..100\n  - From Min \u2014 number, default 0.0, range -100..100\n  - From Max \u2014 number, default 1.0, range -100..100\n  - To Min \u2014 number, default 0.0, range -100..100\n  - To Max \u2014 number, default 1.0, range -100..100\n\nOutputs:\n  - Result \u2014 Float (Value)",
+  "notes": "Maps [From Min, From Max]\u2192[To Min, To Max]; no Clamp toggle here \u2014 add a Clamp node if needed.",
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

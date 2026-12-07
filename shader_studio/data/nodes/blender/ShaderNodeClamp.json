@@ -1,0 +1,90 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeClamp",
+  "title": "Clamp",
+  "category": "converter",
+  "description": "Clamps a value between min and max",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Converter"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Value",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Min",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Max",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Result",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [
+    {
+      "name": "Value",
+      "kind": "number",
+      "label": "Value",
+      "default": 0.5,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "Min",
+      "kind": "number",
+      "label": "Min",
+      "default": 0.0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "name": "Max",
+      "kind": "number",
+      "label": "Max",
+      "default": 1.0,
+      "min": -100,
+      "max": 100
+    }
+  ],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "clamp({Value}, {Min}, {Max})"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "unityEquivalent": "Clamp",
+    "strategy": "equivalent",
+    "socketMap": {
+      "Value": "In",
+      "Min": "Min",
+      "Max": "Max"
+    },
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": "Blender Clamp \u2192 Unity Clamp node (Min/Max respected; Saturate only when min=0 and max=1)."
+  },
+  "instructions": "Node: Clamp\n\nWhat it does: Clamps a value between min and max\n\nInputs:\n  - Value \u2014 Float (Value)\n  - Min \u2014 Float (Value)\n  - Max \u2014 Float (Value)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Value \u2014 number, default 0.5, range -100..100\n  - Min \u2014 number, default 0.0, range -100..100\n  - Max \u2014 number, default 1.0, range -100..100\n\nOutputs:\n  - Result \u2014 Float (Value)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

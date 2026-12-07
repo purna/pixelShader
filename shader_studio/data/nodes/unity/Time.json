@@ -1,0 +1,56 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Time",
+  "title": "Time",
+  "category": "input",
+  "description": "Shader graph time node",
+  "categoriesColor": {
+    "color": "#8b5cf6",
+    "label": "Input"
+  },
+  "sockets": {
+    "in": [],
+    "out": [
+      {
+        "name": "Time",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Sine Time",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      },
+      {
+        "name": "Cosine Time",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "switch (per output port)",
+    "templates": [],
+    "variants": [],
+    "cases": {
+      "Time": "uTime",
+      "Sine Time": "sin(uTime)",
+      "Cosine Time": "cos(uTime)"
+    }
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeValue",
+    "strategy": "approximate",
+    "socketMap": {
+      "Time": "Value"
+    },
+    "notes": "Blender shaders have no time node; a Value stands in (animate with a driver)."
+  },
+  "instructions": "Node: Time\n\nWhat it does: Shader graph time node\n\nOutputs:\n  - Time \u2014 Float (Value)\n  - Sine Time \u2014 Float (Value)\n  - Cosine Time \u2014 Float (Value)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}

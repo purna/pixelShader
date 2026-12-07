@@ -1,0 +1,88 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeTexGradient",
+  "title": "Gradient Texture",
+  "category": "texture",
+  "description": "Linear/Quadratic/Ease/Diagonal/Spherical/Quadratic Sphere/Radial gradient",
+  "categoriesColor": {
+    "color": "#ec4899",
+    "label": "Texture"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "Vector",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      }
+    ],
+    "out": [
+      {
+        "name": "Color",
+        "type": "color",
+        "typeLabel": "Color (vec3)"
+      },
+      {
+        "name": "Fac",
+        "type": "float",
+        "typeLabel": "Float (Value)"
+      }
+    ]
+  },
+  "properties": [
+    {
+      "name": "gradient_type",
+      "type": "enum",
+      "label": "Type",
+      "default": "Linear",
+      "options": [
+        "Linear",
+        "Quadratic",
+        "Ease",
+        "Diagonal",
+        "Spherical",
+        "Quadratic Sphere",
+        "Radial"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "name": "Vector",
+      "kind": "vector3",
+      "label": "Vector",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "behavior": {
+    "kind": "switch (per output port)",
+    "templates": [],
+    "variants": [],
+    "cases": {
+      "Fac": "spx_gradient({Vector}, {gradient_type})",
+      "Color": "vec3(spx_gradient({Vector}, {gradient_type}))"
+    }
+  },
+  "conversion": {
+    "unityEquivalent": "UV",
+    "strategy": "equivalent",
+    "socketMap": {
+      "Fac": "UV",
+      "Color": "UV"
+    },
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": "Gradient along X \u2248 UV.x; feed the UV into Sample Gradient Time."
+  },
+  "instructions": "Node: Gradient Texture\n\nWhat it does: Linear/Quadratic/Ease/Diagonal/Spherical/Quadratic Sphere/Radial gradient\n\nInputs:\n  - Vector \u2014 Vector (vec3)\n\nControls (value widgets hide once wired, like Blender/Unity; dropdowns/checkboxes always stay):\n  - Vector \u2014 vector3, default [0, 0, 0]\n\nProperties:\n  - Type = \"Linear\" (Linear, Quadratic, Ease, Diagonal, Spherical, Quadratic Sphere, Radial)\n\nOutputs:\n  - Color \u2014 Color (vec3)\n  - Fac \u2014 Float (Value)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

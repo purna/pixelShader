@@ -1,0 +1,66 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "blender",
+  "id": "ShaderNodeTexCoord",
+  "title": "Texture Coordinate",
+  "category": "input",
+  "description": "Procedural and UV coordinates \u2014 Generated = bbox-normalised position, Object = local position (metres), like Blender",
+  "categoriesColor": {
+    "color": "#8b5cf6",
+    "label": "Input"
+  },
+  "sockets": {
+    "in": [],
+    "out": [
+      {
+        "name": "Generated",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      },
+      {
+        "name": "Object",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      },
+      {
+        "name": "UV",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      },
+      {
+        "name": "Normal",
+        "type": "vector",
+        "typeLabel": "Vector (vec3)"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "switch (per output port)",
+    "templates": [],
+    "variants": [],
+    "cases": {
+      "Generated": "(vPosW * 0.4545 + 0.5)",
+      "UV": "vec3(vUv, 0.0)",
+      "Normal": "normalize(vNormalW)",
+      "Object": "vPosW"
+    }
+  },
+  "conversion": {
+    "unityEquivalent": "UV",
+    "strategy": "equivalent",
+    "socketMap": {
+      "UV": "UV"
+    },
+    "socketMapByOperation": null,
+    "typeByOperation": null,
+    "unsupportedOperations": null,
+    "recipes": null,
+    "notes": "UV channel maps directly; Generated/Normal map to UV/Normal Vector nodes."
+  },
+  "instructions": "Node: Texture Coordinate\n\nWhat it does: Procedural and UV coordinates \u2014 Generated = bbox-normalised position, Object = local position (metres), like Blender\n\nOutputs:\n  - Generated \u2014 Vector (vec3)\n  - Object \u2014 Vector (vec3)\n  - UV \u2014 Vector (vec3)\n  - Normal \u2014 Vector (vec3)",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/blender-nodes.json"
+}

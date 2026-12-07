@@ -1,0 +1,49 @@
+{
+  "format": "pixel-shader-studio/node/1.0",
+  "engine": "unity",
+  "id": "Normalize",
+  "title": "Normalize",
+  "category": "math",
+  "description": "Returns the normalized vector",
+  "categoriesColor": {
+    "color": "#3b82f6",
+    "label": "Math"
+  },
+  "sockets": {
+    "in": [
+      {
+        "name": "In",
+        "type": "vector3",
+        "typeLabel": "vector3"
+      }
+    ],
+    "out": [
+      {
+        "name": "Out",
+        "type": "vector3",
+        "typeLabel": "vector3"
+      }
+    ]
+  },
+  "properties": [],
+  "widgets": [],
+  "behavior": {
+    "kind": "expr",
+    "templates": [
+      "normalize(({In}))"
+    ],
+    "variants": []
+  },
+  "conversion": {
+    "blenderEquivalent": "ShaderNodeVectorMath",
+    "strategy": "direct",
+    "socketMap": {
+      "In": "Vector"
+    },
+    "notes": null
+  },
+  "instructions": "Node: Normalize\n\nWhat it does: Returns the normalized vector\n\nInputs:\n  - In \u2014 vector3\n\nOutputs:\n  - Out \u2014 vector3",
+  "notes": null,
+  "preview": null,
+  "sourceSchema": "data/unity-nodes.json"
+}
