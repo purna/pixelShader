@@ -108,8 +108,14 @@
         gl.linkProgram(p);
         if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
           console.error('link:', gl.getProgramInfoLog(p));
+          gl.detachShader(p, vs); gl.detachShader(p, fs);
+          gl.deleteShader(vs); gl.deleteShader(fs); gl.deleteProgram(p);
           return false;
         }
+        /* avoid leaking shader objects — the Studio recompiles on every edit
+           and hundreds of dead shader objects crash the GPU process */
+        gl.detachShader(p, vs); gl.detachShader(p, fs);
+        gl.deleteShader(vs); gl.deleteShader(fs);
         if (this.program) gl.deleteProgram(this.program);
         this.program = p;
         return true;

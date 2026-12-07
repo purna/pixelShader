@@ -524,7 +524,7 @@ void main() {
              like glass 1/5/23), with fresnel edges and a specular streak */
           const edge = '(1.0 - abs(dot(normalize(vNormalW), spx_V)))';
           const expr = '(' + this.substitute(node, schema,
-            '({Color} * (0.1 + 0.9 * pow(' + edge + ', 8.0)) + spx_glossy(normalize(vNormalW), {Roughness}) * (0.3 + 1.2 * pow(' + edge + ', 5.0)))',
+            '({Color} * (0.09 + 0.35 * pow(' + edge + ', 6.0) + spx_glossy(normalize(vNormalW), {Roughness}) * (0.3 + 0.4 * pow(' + edge + ', 4.0))))',
             outSocket) + ')';
           const ior = typeof node.props.IOR === 'number' ? node.props.IOR : 1.45;
           const rough = typeof node.props.Roughness === 'number' ? node.props.Roughness : 0.0;
