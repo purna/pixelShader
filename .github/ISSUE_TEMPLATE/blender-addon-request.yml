@@ -1,0 +1,21 @@
+name: Request Blender add-on access
+description: Tell us how you would use the Blender add-on when it becomes available.
+title: "Blender add-on access request"
+body:
+  - type: markdown
+    attributes:
+      value: The Blender add-on is coming soon. This request will be posted as a public GitHub issue. Please leave out contact details and private project information.
+  - type: input
+    id: blender-version
+    attributes:
+      label: Blender version
+      placeholder: "4.5"
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What would you use the add-on for?
+      description: Describe your material workflow and include your Unity version or render pipeline if relevant.
+    validations:
+      required: true

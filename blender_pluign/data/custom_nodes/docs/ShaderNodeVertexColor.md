@@ -67,4 +67,4 @@ def convert_vertex_color_node(blender_node):
 
 | Example | Path |
 |---------|------|
-| **Vertex Color** | [`VertexColor.shadergraph`](../../examples/ShaderNodeVertexColor/VertexColor.shadergraph) |
+| **Vertex Color** | [`VertexColor.shadergraph`](../examples/ShaderNodeVertexColor/VertexColor.shadergraph) |

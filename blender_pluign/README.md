@@ -4,7 +4,7 @@
 
 ## Installation
 
-Install package via the Addon Preferences in Blender: [Blender to Unity Shader Converter Plugin](https://github.com/purna/blender_to_unity_shader_converter/releases/tag/Blender_to_Unity_Shader_Converter)
+The Blender add-on is coming soon. [Request access](https://github.com/purna/pixelShader/issues/new?template=blender-addon-request.yml).
 
 
 Then enable the addon in **Edit → Preferences → Add-ons**

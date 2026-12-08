@@ -65,7 +65,10 @@ saved with the project and survive Blender ⇄ Unity conversion.
 ## Live preview
 
 The preview panel renders the evaluated shader on a sphere (default), cube,
-torus or plane — pick from the mesh chips. It recompiles on every graph edit.
+torus or plane. Pick a shape using the mesh buttons. Drag with a mouse or
+swipe to rotate. You can also focus the preview and use the arrow keys.
+Manual rotation pauses **Auto-spin**. Select it to resume spinning from the
+current angle. The preview recompiles on every graph edit.
 A red compile status in the pill means a graph issue; open the code drawer to
 see the offending line.
 

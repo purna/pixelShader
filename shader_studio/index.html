@@ -73,14 +73,16 @@
       <div class="right-section preview-sec">
         <h2>Live Preview</h2>
         <div id="preview-canvas-wrap">
-          <canvas id="preview-canvas"></canvas>
+          <canvas id="preview-canvas" tabindex="0" aria-label="3D shader preview" aria-describedby="preview-help"></canvas>
         </div>
         <div class="mesh-chips">
           <button data-mesh="sphere" class="active">Sphere</button>
           <button data-mesh="cube">Cube</button>
           <button data-mesh="torus">Torus</button>
           <button data-mesh="plane">Plane</button>
+          <button id="preview-spin" type="button" aria-pressed="false">Auto-spin</button>
         </div>
+        <p id="preview-help" class="preview-help">Drag or use the arrow keys to rotate.</p>
       </div>
       <div class="right-section variables" id="variables-panel">
         <h2>Variables <button id="btn-add-var" title="Add variable">+</button></h2>

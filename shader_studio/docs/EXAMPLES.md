@@ -61,8 +61,7 @@ and bundled here:
 | `DL · Surreal Shimmer` | `experimental-5.blend` | Noise(32) → teal→mauve ramp |
 | `DL · Cosmic Spark Glass` | `glass-2.blend` | Amber base, voronoi roughness variation |
 
-The original `.blend` files live in [`material_examples/downloaded/`](../material_examples/downloaded/)
-with full attribution in its `CREDITS.md`. Their node chains were re-expressed
+See the [source and licence notes](../../material_examples/downloaded/CREDITS.html) for the original `.blend` files. Their node chains were re-expressed
 with supported nodes (the studio has no Glass BSDF or Object-coordinate
 output; glass uses a high-gloss Principled stand-in, and `Generated`
 coordinates substitute for `Object`).

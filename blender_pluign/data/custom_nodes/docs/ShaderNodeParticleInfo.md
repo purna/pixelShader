@@ -11,7 +11,7 @@ Unity ShaderGraph has particle shader examples:
 
 | Example | Path |
 |---------|------|
-| **Particle Effect** | [`ParticleEffect.shadergraph`](../../examples/ShaderNodeParticleInfo/ParticleEffect.shadergraph) |
+| **Particle Effect** | [`ParticleEffect.shadergraph`](../examples/ShaderNodeParticleInfo/ParticleEffect.shadergraph) |
 
 ## Key Differences
 

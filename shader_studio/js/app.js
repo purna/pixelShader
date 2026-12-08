@@ -465,9 +465,9 @@
       });
 
       /* mesh chips */
-      document.querySelectorAll('.mesh-chips button').forEach((b) => {
+      document.querySelectorAll('.mesh-chips button[data-mesh]').forEach((b) => {
         b.addEventListener('click', () => {
-          document.querySelectorAll('.mesh-chips button').forEach((x) => x.classList.remove('active'));
+          document.querySelectorAll('.mesh-chips button[data-mesh]').forEach((x) => x.classList.remove('active'));
           b.classList.add('active');
           window.Preview.buildMesh(b.dataset.mesh);
         });

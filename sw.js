@@ -3,7 +3,7 @@
    so each scope caches its own assets. Bump VERSION to invalidate. */
 'use strict';
 
-const VERSION = 'v1.2.0';
+const VERSION = 'v1.3.0';
 const IS_STUDIO = self.registration.scope.endsWith('/shader_studio/');
 const CACHE = 'b2u-' + (IS_STUDIO ? 'studio-' : 'site-') + VERSION;
 

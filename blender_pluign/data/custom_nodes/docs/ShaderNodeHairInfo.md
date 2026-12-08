@@ -11,7 +11,7 @@ Unity ShaderGraph has hair shader examples:
 
 | Example | Path |
 |---------|------|
-| **NormalBlend** | [`NormalBlend.shadergraph`](../../examples/ShaderNodeHairInfo/NormalBlend.shadergraph) |
+| **NormalBlend** | [`NormalBlend.shadergraph`](../examples/ShaderNodeHairInfo/NormalBlend.shadergraph) |
 
 ## Unity Hair Strand Direction
 

@@ -73,4 +73,4 @@ void Unity_Blackbody_float(float Temperature, out float3 Out)
 | Clear blue sky | 10000K+ |
 
 ## 5. Example
-See [`Color/Gamma.shadersubgraph`](../../examples/Color/Gamma.shadersubgraph) for a similar color conversion node example.
+See [`Color/Gamma.shadersubgraph`](../examples/Color/Gamma.shadersubgraph) for a similar color conversion node example.

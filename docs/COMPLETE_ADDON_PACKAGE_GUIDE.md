@@ -1,6 +1,6 @@
 # Complete Multi-File Addon Package with JSON Guide
 
-![PIXELAGENT Logo](gfx/PIXELAGENT.png)
+![PIXELAGENT Logo](../blender_pluign/gfx/PIXELAGENT.png)
 
 ## Your Question Answered
 **"If we want a JSON file of all the blender nodes and the conversion technique for each to be loaded by the .py file, how do we make the plugin a collection of files?"**

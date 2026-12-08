@@ -32,8 +32,11 @@ jobs:
           cp -R blender_pluign _site/blender_pluign
           cp -R docs _site/docs
           cp -R material_examples _site/material_examples
-          # ship the packaged addon so it can be downloaded from the landing page
-          cp blender_to_unity.zip _site/blender_to_unity.zip || true
+          cp -R assets _site/assets
+          cp sw.js site.webmanifest _site/
+          # Publish the add-on references and example assets without the add-on code.
+          find _site/blender_pluign -type f -name '*.py' -delete
+          find _site -type f -name '*.md' -delete
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

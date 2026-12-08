@@ -7,7 +7,7 @@
   const Preview = {
     gl: null, canvas: null, program: null,
     mesh: null, meshName: 'sphere',
-    mvp: null, raf: 0, rotY: 0, autoRotate: true,
+    mvp: null, raf: 0, rotX: 0.3, rotY: 0.45, autoRotate: false,
     lastShaderKey: null, lastOk: false,
 
     init(canvas) {
@@ -21,11 +21,55 @@
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       this.buildBackground();
       this.buildMesh('sphere');
+      this.bindRotation(canvas);
 
       const ro = new ResizeObserver(() => this.resize());
       ro.observe(canvas);
       this.resize();
       this.start();
+    },
+
+    bindRotation(canvas) {
+      const spinButton = document.getElementById('preview-spin');
+      const setAutoSpin = (enabled) => {
+        this.autoRotate = enabled;
+        spinButton?.setAttribute('aria-pressed', String(enabled));
+      };
+      setAutoSpin(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      spinButton?.addEventListener('click', () => setAutoSpin(!this.autoRotate));
+
+      const rotate = (yaw, pitch) => {
+        setAutoSpin(false);
+        this.rotY += yaw;
+        this.rotX = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, this.rotX + pitch));
+      };
+
+      let drag = null;
+      canvas.addEventListener('pointerdown', (event) => {
+        if (drag || event.button !== 0) return;
+        canvas.setPointerCapture(event.pointerId);
+        drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      });
+      canvas.addEventListener('pointermove', (event) => {
+        if (drag?.id !== event.pointerId) return;
+        rotate((event.clientX - drag.x) * 0.012, (event.clientY - drag.y) * 0.012);
+        drag.x = event.clientX;
+        drag.y = event.clientY;
+      });
+      canvas.addEventListener('lostpointercapture', (event) => {
+        if (drag?.id === event.pointerId) drag = null;
+      });
+
+      const arrows = {
+        ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0],
+        ArrowUp: [0, -0.15], ArrowDown: [0, 0.15]
+      };
+      canvas.addEventListener('keydown', (event) => {
+        if (!Object.hasOwn(arrows, event.key)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        rotate(...arrows[event.key]);
+      });
     },
 
     resize() {
@@ -265,7 +309,11 @@
 
     /* ---------- render loop ---------- */
     start() {
+      let lastTime = null;
       const loop = (t) => {
+        const dt = lastTime === null ? 0 : Math.min((t - lastTime) / 1000, 0.05);
+        lastTime = t;
+        if (this.autoRotate) this.rotY = (this.rotY + dt * 0.45) % (2 * Math.PI);
         this.draw(t / 1000);
         this.raf = requestAnimationFrame(loop);
       };
@@ -279,10 +327,11 @@
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       if (!this.program || !this.lastOk) return;
 
-      if (this.autoRotate) this.rotY = time * 0.45;
-
-      const w = this.canvas.width, h = this.canvas.height;
-      this.mvp = mat4Mul(mat4Persp(38, w / h, 0.1, 50), mat4View(0, 0.35, 5.2), mat4RotY(this.rotY));
+      const aspect = this.canvas.width / this.canvas.height;
+      const distance = (this.meshName === 'plane' ? 13 : 5.2) / Math.min(aspect, 1);
+      const model = mat4Mul(mat4RotX(this.rotX), mat4RotY(this.rotY));
+      const view = mat4View(0, 0, distance);
+      this.mvp = mat4Mul(mat4Persp(38, aspect, 0.1, 100), mat4Mul(view, model));
 
       /* checkerboard backdrop (behind everything, no depth write so
          transparent meshes never z-fight against it) */
@@ -338,6 +387,10 @@
   }
   function mat4View(x, y, z) {
     return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, -x, -y, -z, 1]);
+  }
+  function mat4RotX(a) {
+    const c = Math.cos(a), s = Math.sin(a);
+    return new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]);
   }
   function mat4RotY(a) {
     const c = Math.cos(a), s = Math.sin(a);
