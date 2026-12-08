@@ -333,6 +333,14 @@ vec3 spx_diffuse(vec3 n){
   return vec3(1.29 + ndl * 2.55);
 }
 
+/* pure specular highlight with no diffuse base — for glass, where a soft
+   ambient sheen would wash out the dark absorbing body the references show */
+vec3 spx_spec(vec3 n, float r){
+  vec3 h = normalize(spx_L1 + spx_V);
+  float s = pow(clamp(dot(n, h), 0.0, 1.0), mix(140.0, 2.5, clamp(r, 0.0, 1.0)));
+  return vec3(s * 1.3);
+}
+
 vec3 spx_glossy(vec3 n, float r){
   vec3 h = normalize(spx_L1 + spx_V);
   /* rough materials blur the env into a broad dim sheen (no sharp band,
@@ -364,7 +372,7 @@ vec3 spx_principled(vec3 n, float r, float m){
      bright top 0.85 display) */
   vec3 rd = reflect(-spx_V, n);
   float up = smoothstep(-0.25, 0.55, rd.y);
-  vec3 metal = vec3(mix(0.42, 1.75, up))
+  vec3 metal = vec3(mix(0.28, 1.85, up))
              + spx_glossy(n, r) * (0.15 + 0.25 * (1.0 - r));
   return mix(dielectric, metal, smoothstep(0.0, 1.0, mm));
 }
@@ -454,7 +462,7 @@ void main(){
   float lx = max(length(dx), 1e-5), ly = max(length(dy), 1e-5);
   vec3 t1 = normalize(dx - n * dot(dx, n));
   vec3 t2 = normalize(dy - n * dot(dy, n));
-  return normalize(n - s * 2.0 * (hx / lx * t1 + hy / ly * t2));
+  return normalize(n - s * 3.0 * (hx / lx * t1 + hy / ly * t2));
 }`
         : `vec3 spx_bumpG(vec3 n, float h, float s){ return spx_bump(n, h, s); }`;
 
@@ -524,7 +532,7 @@ void main() {
              like glass 1/5/23), with fresnel edges and a specular streak */
           const edge = '(1.0 - abs(dot(normalize(vNormalW), spx_V)))';
           const expr = '(' + this.substitute(node, schema,
-            '({Color} * (0.09 + 0.35 * pow(' + edge + ', 6.0) + spx_glossy(normalize(vNormalW), {Roughness}) * (0.3 + 0.4 * pow(' + edge + ', 4.0))))',
+            '({Color} * (0.09 + 0.35 * pow(' + edge + ', 6.0) + spx_spec(normalize(vNormalW), {Roughness}) * (0.3 + 0.4 * pow(' + edge + ', 4.0))))',
             outSocket) + ')';
           const ior = typeof node.props.IOR === 'number' ? node.props.IOR : 1.45;
           const rough = typeof node.props.Roughness === 'number' ? node.props.Roughness : 0.0;
