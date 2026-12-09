@@ -289,7 +289,8 @@ button { font: inherit; color: inherit; }
 .palette-item .pi-name { font-size: 12px; font-weight: 600; flex: 1 1 auto; }
 .palette-item .pi-cat { font-size: 9px; color: var(--text-faint); letter-spacing: 0.04em; text-transform: uppercase; }
 
-.palette .search-box {
+.palette .search-box,
+.node-palette-modal .search-box {
   width: 100%;
   margin: 0 0 12px;
   padding: 7px 10px;
@@ -302,7 +303,8 @@ button { font: inherit; color: inherit; }
   outline: none;
 }
 
-.palette .search-box:focus { border-color: var(--accent); }
+.palette .search-box:focus,
+.node-palette-modal .search-box:focus { border-color: var(--accent); }
 
 /* ---------- Canvas area ---------- */
 .canvas-wrap {
@@ -743,3 +745,20 @@ button { font: inherit; color: inherit; }
 /* palette item while being dragged onto the canvas */
 .palette-item.palette-dragging { opacity: 0.45; outline: 1px dashed var(--accent-bright); }
 #node-viewport.dnd-hover { outline: 1px dashed var(--accent-soft); outline-offset: -2px; }
+
+/* ---------- command palette (Space / Cmd-K) ---------- */
+.node-palette-modal { display: flex; flex-direction: column; }
+.pal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+  max-height: 46vh;
+  overflow-y: auto;
+}
+.pal-list .palette-item { cursor: pointer; }
+.pal-list .palette-item.is-active {
+  background: var(--accent-soft, rgba(124, 92, 255, 0.16));
+  outline: 1px solid var(--accent-soft, rgba(124, 92, 255, 0.5));
+}
+.pal-empty { color: var(--text-faint); font-size: 12px; text-align: center; padding: 18px 0; }

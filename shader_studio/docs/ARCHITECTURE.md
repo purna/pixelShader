@@ -127,6 +127,17 @@ casts where the schema's socket type demands it — same rule the connection
 validator uses at edit time, so "what you may connect" and "what compiles"
 agree.
 
+### Command palette (`app.js`)
+
+`Space` or `⌘/Ctrl-K` opens a fuzzy-search modal over every node in the
+current engine's schema (title, internal type, category and description
+are all matched — plain substrings outrank subsequence hits). Arrow keys
+navigate, `Enter` or a click inserts the node through the same
+`addNodeFromPalette` path the sidebar palette uses, so placement,
+selection and the toast are identical. `Escape`, the ✕ button or a
+click on the backdrop closes it; re-triggering while open just
+refocuses the search box.
+
 ### Conversion engine (`converter.js`)
 
 Pure functions, no DOM:

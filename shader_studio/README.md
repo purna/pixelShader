@@ -23,6 +23,7 @@ The app fetches node schemas from `data/*.json`, so it needs HTTP (not `file://`
 | --- | --- |
 | Switch engine | Header segmented control: **Blender** ⇄ **Unity**. The palette, schemas and examples follow the mode. |
 | Add a node | Click a category icon in the left rail to open its palette, then click an item (or drag it onto the canvas). |
+| Quick add | Press `Space` or `⌘/Ctrl-K` anywhere to open a fuzzy search over every node in the current engine — arrow keys navigate, `Enter` inserts at the view center. |
 | Connect nodes | Drag from a node's output socket to another node's input socket. Type-mismatched connections are refused. |
 | Edit a node | Select it — inline widgets live on the node itself; full property editing is in the right-hand **Inspector**. |
 | Live preview | The **Preview** panel renders the evaluated shader on a sphere / cube / torus / plane. Tweak a node and the preview updates instantly. Or switch to the flat **2D map**. |

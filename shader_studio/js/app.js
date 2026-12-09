@@ -424,6 +424,115 @@
       window.App.toast(`Added ${window.State.nodeSchema(type).title}`);
     },
 
+    /* ---------- command palette (Space / ⌘K) ---------- */
+    /* A modal fuzzy search over every node in the current engine's schema.
+       Insertion goes through addNodeFromPalette, so placement, selection
+       and the toast match the sidebar palette exactly. */
+    openNodePalette() {
+      /* already open? just refocus the search box */
+      const existing = document.querySelector('.modal-backdrop[data-cmdk]');
+      if (existing) { existing.querySelector('input').focus(); return; }
+
+      const st = window.State;
+      const schema = st.schema();
+      const entries = Object.entries(schema.nodes).map(([type, def]) => {
+        const cat = schema.categories[def.category] || { label: def.category || '', color: '#8b8fa3' };
+        return {
+          type, def, cat,
+          title: def.title,
+          hay: `${def.title} ${type} ${cat.label} ${def.description || ''}`.toLowerCase()
+        };
+      }).sort((a, b) => a.title.localeCompare(b.title));
+
+      const body = document.createElement('div');
+      body.className = 'node-palette-modal';
+      body.innerHTML = '<input class="search-box pal-search" placeholder="Search nodes — name, type, category…" spellcheck="false" />';
+      const list = document.createElement('div');
+      list.className = 'pal-list';
+      body.appendChild(list);
+      const input = body.querySelector('.pal-search');
+
+      this.openModal('Add node', body);
+      const backdrop = document.querySelector('.modal-backdrop:last-of-type');
+      if (backdrop) backdrop.dataset.cmdk = '1';
+
+      let results = entries;
+      let active = 0;
+
+      /* subsequence fuzzy match with a contiguity bonus; plain substrings
+         outrank it so "noise" ranks ShaderNodeTexNoise above everything */
+      const fuzzy = (q, hay) => {
+        let hi = hay.indexOf(q);
+        if (hi >= 0) return 100 - Math.min(hi, 20);
+        let score = 0, from = 0;
+        for (let i = 0; i < q.length; i++) {
+          const at = hay.indexOf(q[i], from);
+          if (at < 0) return -1;
+          score += (at === from && i > 0) ? 3 : 1;
+          from = at + 1;
+        }
+        return score;
+      };
+
+      const render = () => {
+        list.innerHTML = '';
+        if (!results.length) {
+          const empty = document.createElement('p');
+          empty.className = 'pal-empty';
+          empty.textContent = `No nodes match “${input.value}”`;
+          list.appendChild(empty);
+          return;
+        }
+        results.forEach((r, i) => {
+          const item = document.createElement('div');
+          item.className = 'palette-item' + (i === active ? ' is-active' : '');
+          item.title = r.def.description || '';
+          item.innerHTML = `
+            <span class="pi-dot" style="background:${r.cat.color};color:${r.cat.color}"></span>
+            <span class="pi-name">${r.title}</span>
+            <span class="pi-cat">${r.cat.label}</span>`;
+          item.addEventListener('mouseenter', () => { active = i; paint(); });
+          item.addEventListener('click', () => this.pickPaletteNode(r.type));
+          list.appendChild(item);
+        });
+      };
+      const paint = () => {
+        list.querySelectorAll('.palette-item').forEach((el, i) => el.classList.toggle('is-active', i === active));
+        const el = list.querySelectorAll('.palette-item')[active];
+        if (el) el.scrollIntoView({ block: 'nearest' });
+      };
+
+      const retop = () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) results = entries.slice();
+        else {
+          results = entries
+            .map((r) => ({ r, s: fuzzy(q, r.title.toLowerCase()) * 3 + fuzzy(q, r.hay) }))
+            .filter((x) => x.s > 0)
+            .sort((a, b) => b.s - a.s)
+            .map((x) => x.r);
+        }
+        active = 0;
+        render();
+      };
+
+      input.addEventListener('input', retop);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, results.length - 1); paint(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); paint(); }
+        else if (e.key === 'Enter') { e.preventDefault(); if (results[active]) this.pickPaletteNode(results[active].type); }
+        else if (e.key === 'Escape') { e.preventDefault(); this.closeModal(); }
+      });
+      this._nodePal = { input };
+      setTimeout(() => input.focus(), 30);
+      retop(); /* seed the list with every node */
+    },
+
+    pickPaletteNode(type) {
+      this.addNodeFromPalette(type);
+      this.closeModal();
+    },
+
     /* ---------- header ---------- */
     /* Null-safe click wiring: a stale cached index.html can miss newer buttons
        and would otherwise crash the whole boot. */
@@ -621,7 +730,14 @@
 
         if (mod && e.key.toLowerCase() === 's') { e.preventDefault(); window.Project.save(); return; }
         if (mod && e.key.toLowerCase() === 'o') { e.preventDefault(); window.Project.pickFile('.json', (f) => window.Project.open(f)); return; }
+        if (mod && e.key.toLowerCase() === 'k') { e.preventDefault(); this.openNodePalette(); return; }
         if (inInput) return;
+
+        if (e.key === ' ' && !(e.target.closest && e.target.closest('[contenteditable]'))) {
+          e.preventDefault();
+          this.openNodePalette();
+          return;
+        }
 
         if (mod && e.key.toLowerCase() === 'd') { e.preventDefault(); window.NodeEvents.duplicateSelection(); return; }
         if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? window.State.redo() : window.State.undo(); return; }
@@ -695,6 +811,7 @@
         </div>`;
       backdrop.querySelector('.modal-body').appendChild(bodyEl);
       if (footEl) backdrop.querySelector('.modal-foot').appendChild(footEl);
+      else backdrop.querySelector('.modal-foot').style.display = 'none';
       backdrop.querySelector('#modal-x').addEventListener('click', () => this.closeModal());
       backdrop.addEventListener('mousedown', (e) => { if (e.target === backdrop) this.closeModal(); });
       document.body.appendChild(backdrop);
