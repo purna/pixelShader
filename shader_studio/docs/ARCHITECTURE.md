@@ -18,6 +18,7 @@ index.html
      unityGen.js         graph evaluator → ShaderLab (Unity mode)
      converter.js        cross-engine conversion + report
      preview.js          WebGL viewer (sphere/cube/torus/plane)
+     thumbs.js           per-node live output thumbnails + subgraph dirty tracking
      project.js          save/load/export/import/autosave
      examples.js         bundled graphs
      app.js              boot, header wiring, shortcuts
@@ -82,6 +83,19 @@ never desync wires.
    (UV, normal, world position).
 4. The result is a single GLSL string → `preview.js` compiles it into a
    WebGL program on the preview mesh.
+
+### Per-node thumbnails (`thumbs.js`)
+
+Every non-output node embeds a small canvas strip rendering its actual
+output through the same evaluator as the main preview (a planar band of the
+shader, shader-typed outputs
+tone-mapped with `spx_filmic`). Each node carries a recursive
+**subgraph signature** — engine mode, type, props, connected inputs'
+signatures — hashed per graph change. Only nodes whose signature changed
+(the edited node plus its transitive downstream) re-render, at a budget of
+two renders per animation frame. Rendered pixels are cached per node id and
+repainted instantly when the app rebuilds node DOM (undo, link removal,
+mode switch).
 
 `unityGen.js` uses the same evaluator but wraps the result in a ShaderLab
 skeleton with an HLSL include block, so Unity mode shows realistic

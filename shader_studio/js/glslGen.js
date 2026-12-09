@@ -415,6 +415,9 @@ void main(){
 
   const Gen = {
     vertexShader: VERT.trim(),
+    /* shared helper functions — thumbs.js builds its own programs for the
+       per-node previews and needs the same support library */
+    preamble: PREAMBLE.trim(),
 
     compile() {
       memo = new Map(); visiting = new Set(); codeLines = []; warnings = [];

@@ -26,6 +26,7 @@ The app fetches node schemas from `data/*.json`, so it needs HTTP (not `file://`
 | Connect nodes | Drag from a node's output socket to another node's input socket. Type-mismatched connections are refused. |
 | Edit a node | Select it — inline widgets live on the node itself; full property editing is in the right-hand **Inspector**. |
 | Live preview | The **Preview** panel renders the evaluated shader on a sphere / cube / torus / plane. Tweak a node and the preview updates instantly. |
+| Node thumbnails | Every non-output node shows a live strip of its actual output (same GLSL pipeline as the preview). Edits re-render only the edited node and its downstream nodes. |
 | Delete a node | Right-click → **Delete Node** (also Disconnect, Duplicate) or select + `Delete`. |
 | Frame the graph | The **fit** button in the canvas controls (or press `F`). |
 | Convert | Header **Convert** button converts the current graph to the other engine and shows a conversion report (direct / approximated / unsupported). |
@@ -53,6 +54,7 @@ shader_studio/
 │   ├── canvas.js           pan, zoom, fit, grid
 │   ├── inspector.js        property panel + node rename
 │   ├── preview.js          WebGL preview mesh + shader upload
+│   ├── thumbs.js           per-node live output thumbnails + subgraph dirty tracking
 │   ├── glslGen.js          graph → GLSL evaluator (Blender mode)
 │   ├── unityGen.js         graph → ShaderLab/HLSL code (Unity mode)
 │   ├── converter.js        Blender ⇄ Unity graph conversion + report

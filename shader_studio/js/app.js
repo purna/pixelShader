@@ -24,6 +24,7 @@
       window.ConnectionManager.init(document.getElementById('wire-layer'));
       window.Inspector.init(document.getElementById('inspector'));
       window.Preview.init(document.getElementById('preview-canvas'));
+      if (window.Thumbs) window.Thumbs.init();
 
       this.wireStateEvents();
       this.wireHeader();
@@ -299,6 +300,10 @@
 
       document.getElementById('stat-nodes').textContent = `${st.graph.nodes.length} nodes`;
       document.getElementById('stat-links').textContent = `${st.graph.links.length} links`;
+
+      /* per-node thumbnails — run after the compile so GlslGen's memo is
+         warm and the strips share freshly-evaluated subexpressions */
+      if (window.Thumbs) window.Thumbs.update();
     },
 
     shaderError(msg) {
