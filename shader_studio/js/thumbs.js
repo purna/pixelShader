@@ -169,21 +169,20 @@
 
     /* ---------- one node → pixels ---------- */
 
-    /* evaluates a node, wraps its expression into a standalone fragment
-       shader over a planar (u,v) domain and bakes it into the strip.
-       band = RH/RW — the sampled band of the [0,1]² texture domain, so the
-       strip is never stretched. */
-    renderNode(nodeId) {
+    /* evaluates a node and wraps its expression into a standalone fragment
+       shader over a planar (u,v) domain. band = displayedHeight/width — the
+       sampled band of the [0,1]² texture domain, so nothing is stretched.
+       Shared by the node strips (144×32) and the preview's full-size node
+       inspection. Returns {frag, outName} or {failed:true} / null. */
+    nodeFrag(nodeId, band) {
       const st = window.State;
       const node = st.node(nodeId);
-      const canvas = node && this.ensureDom(node);
-      if (!node || !canvas) return;
-
+      if (!node) return null;
       const schema = st.nodeSchema(node.type);
       const outs = (schema?.sockets?.out) || [];
       /* most representative output: Color beats Fac; otherwise the first */
       const out = outs.find((s) => s.name === 'Color') || outs[0];
-      if (!out) { this.rendered.set(nodeId, 'noout'); return; }
+      if (!out) return null;
 
       let result = null;
       try {
@@ -191,17 +190,17 @@
       } catch (e) {
         result = null;
       }
+      if (!result) return { failed: true, outName: out.name };
 
-      if (result) {
-        const isShader = out.type === 'shader';
-        const t = result.type;
-        let body;
-        if (t === 'float') body = `vec3(${result.code})`;
-        else if (t === 'vec2') body = `vec3(${result.code}.x, ${result.code}.y, 0.5)`;
-        else if (t === 'vec4') body = `mix(vec3(0.35), ${result.code}.rgb, ${result.code}.a)`;
-        else body = isShader ? `spx_filmic(${result.code})` : `(${result.code})`;
+      const isShader = out.type === 'shader';
+      const t = result.type;
+      let body;
+      if (t === 'float') body = `vec3(${result.code})`;
+      else if (t === 'vec2') body = `vec3(${result.code}.x, ${result.code}.y, 0.5)`;
+      else if (t === 'vec4') body = `mix(vec3(0.35), ${result.code}.rgb, ${result.code}.a)`;
+      else body = isShader ? `spx_filmic(${result.code})` : `(${result.code})`;
 
-        const frag = `precision highp float;
+      const frag = `precision highp float;
 varying vec2 vUv;
 varying vec3 vNormalW;
 varying vec3 vPosW;
@@ -212,25 +211,40 @@ ${window.GlslGen.preamble}
 vec3 spx_bumpG(vec3 n, float h, float s){ return spx_bump(n, h, s); }
 void main(){
   /* band through the texture domain, sized so the target is not stretched */
-  vec2 q = vec2(vUv.x, 0.5 + (vUv.y - 0.5) * ${(RH / RW).toFixed(4)});
+  vec2 q = vec2(vUv.x, 0.5 + (vUv.y - 0.5) * ${band.toFixed(4)});
   vec3 p = vec3(q, 0.0);
   vec3 c = ${body};
   gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
 }`;
+      return { frag, outName: out.name };
+    },
 
-        const sig = this.sigs.get(nodeId) || 'err';
-        if (this.bake(frag, nodeId)) {
-          canvas.title = `${out.name} — live output`;
-          this.rendered.set(nodeId, sig);
-          return;
-        }
-        canvas.title = 'Preview failed — the generated GLSL for this node did not compile here';
+    renderNode(nodeId) {
+      const st = window.State;
+      const node = st.node(nodeId);
+      const canvas = node && this.ensureDom(node);
+      if (!node || !canvas) return;
+
+      const sig = this.sigs.get(nodeId) || 'err';
+      const built = this.nodeFrag(nodeId, RH / RW);
+      if (!built) { this.rendered.set(nodeId, 'noout'); return; }
+
+      if (built.failed || !this.bake(built.frag, nodeId)) {
+        canvas.title = built.failed
+          ? 'Could not evaluate this node'
+          : 'Preview failed — the generated GLSL for this node did not compile here';
         this.store(canvas, nodeId, this.failedData());
       } else {
-        canvas.title = 'Could not evaluate this node';
-        this.store(canvas, nodeId, this.failedData());
+        canvas.title = `${built.outName} — live output`;
       }
-      this.rendered.set(nodeId, this.sigs.get(nodeId) || 'err');
+      this.rendered.set(nodeId, sig);
+    },
+
+    /* full-size render of a node's output for the preview's 2D inspection */
+    renderNodeImageData(nodeId, W, H) {
+      const built = this.nodeFrag(nodeId, H / W);
+      if (!built || !built.frag) return null;
+      return this.bakeToImageData(built.frag, W, H);
     },
 
     failedData() {
@@ -254,10 +268,23 @@ void main(){
       canvas.getContext('2d').putImageData(imgData, 0, 0);
     },
 
-    /* compile + draw + read back into the strip's cached/2D image.
-       Assumes the shared canvas is still at its strip size (RW×RH). */
+    /* compile + draw + read back into the strip's cached/2D image */
     bake(fragSrc, nodeId) {
+      const img = this.bakeToImageData(fragSrc, RW, RH);
+      if (!img) return false;
+      this.store(this.ensureCanvas(nodeId), nodeId, img);
+      return true;
+    },
+
+    /* render a node fragment to a fresh ImageData of any size. The offscreen
+       canvas's backing store must match the requested size — drawing outside
+       the drawing buffer clips and readPixels returns zeros */
+    bakeToImageData(fragSrc, W, H) {
       const gl = this.gl;
+      if (this.canvas.width !== W || this.canvas.height !== H) {
+        this.canvas.width = W;
+        this.canvas.height = H;
+      }
       let program = null;
       try {
         const vs = this.buildShader(gl, gl.VERTEX_SHADER, `attribute vec2 aP;
@@ -294,24 +321,22 @@ void main(){
       gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, 0, 0);
       const uTime = gl.getUniformLocation(program, 'uTime');
       if (uTime) gl.uniform1f(uTime, 0);
-
-      gl.viewport(0, 0, RW, RH);
+      gl.viewport(0, 0, W, H);
       gl.drawArrays(gl.TRIANGLE_FAN, 0, 4);
 
-      const buf = new Uint8Array(RW * RH * 4);
-      gl.readPixels(0, 0, RW, RH, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+      const buf = new Uint8Array(W * H * 4);
+      gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, buf);
       gl.deleteProgram(program);
 
       /* readPixels is bottom-up — flip into a fresh ImageData */
-      const img = new ImageData(RW, RH);
+      const img = new ImageData(W, H);
       const px = img.data;
-      for (let y = 0; y < RH; y++) {
-        const src = (RH - 1 - y) * RW * 4;
-        const dst = y * RW * 4;
-        px.set(buf.subarray(src, src + RW * 4), dst);
+      for (let y = 0; y < H; y++) {
+        const src = (H - 1 - y) * W * 4;
+        const dst = y * W * 4;
+        px.set(buf.subarray(src, src + W * 4), dst);
       }
-      this.store(this.ensureCanvas(nodeId), nodeId, img);
-      return true;
+      return img;
     },
 
     ensureCanvas(nodeId) {

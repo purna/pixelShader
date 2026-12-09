@@ -4,13 +4,41 @@
 
   const VS = window.GlslGen.vertexShader;
 
+  /* full-screen quad for the 2D map view: same fragment program as the 3D
+     mesh, but vUv/vPosW come from a planar map so the shader sees the same
+     coordinates the thumbnails use. uRange crops a square, aspect-correct
+     band out of the [0,1] domain so wide or tall panels never stretch it */
+  const VS2D = `attribute vec2 aP;
+uniform vec2 uRange;
+varying vec2 vUv;
+varying vec3 vNormalW;
+varying vec3 vPosW;
+void main(){
+  vUv = vec2(0.5 + (aP.x * 0.5) * uRange.x, 0.5 + (aP.y * 0.5) * uRange.y);
+  vPosW = vec3(vUv, 0.0);
+  vNormalW = vec3(0.0, 0.0, 1.0);
+  gl_Position = vec4(aP, 0.0, 1.0);
+}`;
+
+  const HIST_BINS = 64;
+
   const Preview = {
     gl: null, canvas: null, program: null,
     mesh: null, meshName: 'sphere',
     mvp: null, raf: 0, rotX: 0.3, rotY: 0.45, autoRotate: false,
     lastShaderKey: null, lastOk: false,
+    /* 2D map view */
+    mode: '3d', fragSrc: null, histDirty: true, lastHistAt: 0,
+    histCanvas: null, histCtx: null, histBuf: null,
+    inspectNodeId: null,
 
     init(canvas) {
+      this.histCanvas = document.getElementById('preview-hist');
+      this.histCtx = this.histCanvas ? this.histCanvas.getContext('2d') : null;
+      if (this.histCanvas) {
+        this.histCanvas.width = 86 * 2;
+        this.histCanvas.height = 48 * 2;
+      }
       this.canvas = canvas;
       const gl = canvas.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: true });
       if (!gl) { this.error = 'WebGL not available'; return; }
@@ -83,15 +111,26 @@
     /* ---------- shaders ---------- */
     setFragment(fragSrc) {
       if (!this.gl) return false;
-      const key = fragSrc;
-      if (key === this.lastShaderKey) return this.lastOk;
-      this.lastShaderKey = key;
+      this.fragSrc = fragSrc;
+      if (fragSrc === this.lastShaderKey) return this.lastOk;
+      this.lastShaderKey = fragSrc;
+      this.histDirty = true;
+      return this.rebuildProgram();
+    },
 
+    /* the program couples the ACTIVE view mode's vertex shader with the
+       fragment; switching 3D ⇄ 2D recompiles once for the new mode */
+    rebuildProgram() {
+      if (!this.gl || !this.fragSrc) return false;
       const gl = this.gl;
+      const vs = this.mode === '2d' ? VS2D : VS;
       let ok = false;
       try {
-        ok = this.linkProgram(this.buildShader(gl.VERTEX_SHADER, VS),
-                              this.buildShader(gl.FRAGMENT_SHADER, fragSrc));
+        ok = this.linkProgram(
+          this.buildShader(gl.VERTEX_SHADER, vs),
+          this.buildShader(gl.FRAGMENT_SHADER, this.fragSrc),
+          this.mode === '2d' ? { aP: 0 } : { aPos: 0, aNormal: 1, aUv: 2 }
+        );
       } catch (e) {
         console.error('shader compile error:', e.message);
         window.App && window.App.shaderError(e.message);
@@ -99,6 +138,21 @@
       }
       this.lastOk = ok;
       return ok;
+    },
+
+    /* ---------- 3D ⇄ 2D ---------- */
+    setMode(mode) {
+      if (!this.gl || mode === this.mode) return;
+      this.mode = mode;
+      this.rebuildProgram();
+      /* mesh chips and the auto-spin toggle only apply in 3D */
+      const sec = this.canvas.closest('.preview-sec');
+      if (sec) sec.classList.toggle('view-2d', mode === '2d');
+      /* leaving 2D discards any node inspection overlay */
+      if (mode !== '2d') this.clearInspect();
+      else this.updateInspect(); /* entering 2D with a node selected inspects it */
+      this.histDirty = true;
+      document.dispatchEvent(new CustomEvent('preview:mode', { detail: { mode } }));
     },
 
     /* checkerboard backdrop so fragment alpha (transparency) is visible */
@@ -140,15 +194,16 @@
       return sh;
     },
 
-    linkProgram(vs, fs) {
+    linkProgram(vs, fs, attribs) {
       const gl = this.gl;
       try {
         const p = gl.createProgram();
         gl.attachShader(p, vs);
         gl.attachShader(p, fs);
-        gl.bindAttribLocation(p, 0, 'aPos');
-        gl.bindAttribLocation(p, 1, 'aNormal');
-        gl.bindAttribLocation(p, 2, 'aUv');
+        /* 3D mesh attributes and the 2D quad's single aP share the same
+           binding slots so mesh buffers stay layout-compatible */
+        Object.entries(attribs || { aPos: 0, aNormal: 1, aUv: 2 }).forEach(([name, slot]) =>
+          gl.bindAttribLocation(p, slot, name));
         gl.linkProgram(p);
         if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
           console.error('link:', gl.getProgramInfoLog(p));
@@ -326,29 +381,14 @@
       gl.clearColor(0.055, 0.06, 0.075, 1);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       if (!this.program || !this.lastOk) return;
+      this.drawBackdrop();
+      if (this.mode === '2d') { this.drawFlat(time); this.maybeHistogram(); return; }
 
       const aspect = this.canvas.width / this.canvas.height;
       const distance = (this.meshName === 'plane' ? 13 : 5.2) / Math.min(aspect, 1);
       const model = mat4Mul(mat4RotX(this.rotX), mat4RotY(this.rotY));
       const view = mat4View(0, 0, distance);
       this.mvp = mat4Mul(mat4Persp(38, aspect, 0.1, 100), mat4Mul(view, model));
-
-      /* checkerboard backdrop (behind everything, no depth write so
-         transparent meshes never z-fight against it) */
-      if (this.bgProg) {
-        gl.useProgram(this.bgProg);
-        gl.uniform3f(this.bgA, 0.129, 0.137, 0.153);
-        gl.uniform3f(this.bgB, 0.078, 0.082, 0.094);
-        gl.depthFunc(gl.ALWAYS);
-        gl.depthMask(false);
-        gl.bindBuffer(gl.ARRAY_BUFFER, this.bgVbo);
-        gl.enableVertexAttribArray(this.bgLoc);
-        gl.vertexAttribPointer(this.bgLoc, 2, gl.FLOAT, false, 0, 0);
-        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.bgIbo);
-        gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
-        gl.depthFunc(gl.LESS);
-        gl.depthMask(true);
-      }
 
       gl.useProgram(this.program);
       const uMVP = gl.getUniformLocation(this.program, 'uMVP');
@@ -374,6 +414,183 @@
   };
 
   /* ---------- tiny mat4 helpers ---------- */
+
+  /* ---------- 2D map view (MaterialCraft-style flat viewer) ---------- */
+
+  /* the checkerboard behind everything — shared by 3D and 2D */
+  Preview.drawBackdrop = function () {
+    const gl = this.gl;
+    if (!this.bgProg) return;
+    gl.useProgram(this.bgProg);
+    gl.uniform3f(this.bgA, 0.129, 0.137, 0.153);
+    gl.uniform3f(this.bgB, 0.078, 0.082, 0.094);
+    gl.depthFunc(gl.ALWAYS);
+    gl.depthMask(false);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.bgVbo);
+    gl.enableVertexAttribArray(this.bgLoc);
+    gl.vertexAttribPointer(this.bgLoc, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.bgIbo);
+    gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
+    gl.depthFunc(gl.LESS);
+    gl.depthMask(true);
+  };
+
+  /* one full-screen quad through the SAME fragment program (different
+     vertex stage) — the map seen on the panel is exactly what the shader
+     computes at planar coordinates */
+  Preview.drawFlat = function (time) {
+    const gl = this.gl;
+    gl.useProgram(this.program);
+    gl.disable(gl.DEPTH_TEST);
+    /* only the quad's aP is fed — parked mesh attribute bindings must not
+       read stale buffer data past the quad */
+    gl.disableVertexAttribArray(1);
+    gl.disableVertexAttribArray(2);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.bgVbo);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const w = this.canvas.width, h = this.canvas.height;
+    const uRange = gl.getUniformLocation(this.program, 'uRange');
+    if (uRange) gl.uniform2f(uRange, h > w ? w / h : 1, w > h ? h / w : 1);
+    const uTime = gl.getUniformLocation(this.program, 'uTime');
+    gl.uniform1f(uTime, time % 3600);
+    gl.drawArrays(gl.TRIANGLE_FAN, 0, 4);
+    gl.enable(gl.DEPTH_TEST);
+  };
+
+  /* RGB histogram over the displayed map, throttled so slider drags stay
+     smooth — recomputed at most every 150 ms after the shader changes */
+  Preview.maybeHistogram = function () {
+    /* an inspection overlay owns the histogram with its own pixels */
+    if (this.inspectNodeId) return;
+    if (!this.histDirty || !this.histCtx) return;
+    const now = performance.now();
+    if (now - this.lastHistAt < 150) return;
+    this.lastHistAt = now;
+    this.histDirty = false;
+
+    const gl = this.gl;
+    const w = this.canvas.width, h = this.canvas.height;
+    if (!this.histBuf || this.histBuf.length !== w * h * 4) {
+      this.histBuf = new Uint8Array(w * h * 4);
+    }
+    gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, this.histBuf);
+    this.drawHistogram(this.histBuf, w * h);
+  };
+
+  /* accumulate RGB bins + luminance stats, then paint the stacked bars */
+  Preview.drawHistogram = function (px, count) {
+    const bins = new Float64Array(3 * HIST_BINS);
+    let mn = 1, mx = 0, sum = 0, n = 0;
+    const stride = Math.max(4, Math.round(count / 20000) * 4);
+    for (let i = 0; i < count * 4; i += stride) {
+      const r = px[i] / 255, g = px[i + 1] / 255, b = px[i + 2] / 255;
+      bins[bin(r)]++; bins[HIST_BINS + bin(g)]++; bins[2 * HIST_BINS + bin(b)]++;
+      const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      if (l < mn) mn = l; if (l > mx) mx = l; sum += l; n++;
+    }
+    let peak = 0;
+    for (let k = 0; k < bins.length; k++) if (bins[k] > peak) peak = bins[k];
+    if (!peak) peak = 1;
+
+    const ctx = this.histCtx, W = ctx.canvas.width, H = ctx.canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(10,11,14,0.72)';
+    ctx.fillRect(0, 0, W, H);
+    const barW = W / HIST_BINS;
+    const layers = [['#f87171', 0], ['#4ade80', 1], ['#60a5fa', 2]];
+    for (const [color, ch] of layers) {
+      ctx.fillStyle = color;
+      ctx.globalAlpha = 0.55;
+      for (let b = 0; b < HIST_BINS; b++) {
+        const v = bins[ch * HIST_BINS + b] / peak;
+        if (v <= 0) continue;
+        const bh = Math.max(1, v * (H - 6));
+        ctx.fillRect(b * barW, H - bh, Math.ceil(barW), bh);
+      }
+    }
+    ctx.globalAlpha = 1;
+    this.histCanvas.title = `RGB histogram — luminance avg ${avg(sum, n)}, range ${round2(mn)}–${round2(mx)}`;
+
+    function bin(v) { return Math.min(HIST_BINS - 1, Math.max(0, (v * HIST_BINS) | 0)); }
+  };
+
+  function avg(sum, n) { return n ? round2(sum / n) : '—'; }
+  function round2(v) { return String(Math.round(v * 100) / 100); }
+
+  /* ---------- node inspection (the selected node's output in 2D) ---------- */
+
+  /* called on selection changes and after recompiles; when the panel sits
+     in 2D view with one non-output node selected, show that node's output
+     full-size instead of the final shader */
+  Preview.updateInspect = function () {
+    if (!this.gl) return;
+    const active = this.mode === '2d';
+    if (!active) { this.clearInspect(); return; }
+    const sel = window.State.selection;
+    const id = sel.size === 1 ? [...sel][0] : null;
+    const node = id && window.State.node(id);
+    const schema = node && window.State.nodeSchema(node.type);
+    if (!node || !schema || schema.category === 'output') { this.clearInspect(); return; }
+    if (node.id === this.inspectNodeId && this._inspectImg) return; /* unchanged */
+    this.inspectNodeId = node.id;
+    this.paintInspect(node.id);
+  };
+
+  Preview.paintInspect = function (nodeId) {
+    const wrap = document.getElementById('preview-canvas-wrap');
+    if (!wrap) return;
+    const node = window.State.node(nodeId);
+    const cssW = wrap.clientWidth || 300, cssH = wrap.clientHeight || 200;
+    const W = Math.max(96, Math.min(512, cssW));
+    const H = Math.max(64, Math.round(W * cssH / Math.max(1, cssW)));
+    const img = (window.Thumbs && window.Thumbs.renderNodeImageData(nodeId, W, H)) || null;
+    const title = (node.props.__title || window.State.nodeSchema(node.type).title);
+
+    let cv = wrap.querySelector('canvas.preview-inspect');
+    if (!cv) {
+      cv = document.createElement('canvas');
+      cv.className = 'preview-inspect';
+      wrap.appendChild(cv);
+      const chip = document.createElement('button');
+      chip.className = 'preview-img-clear';
+      chip.textContent = '✕ Back to final';
+      chip.title = 'Back to the final shader map';
+      chip.addEventListener('click', () => window.State.setSelection([]));
+      wrap.appendChild(chip);
+    }
+    const chip = wrap.querySelector('.preview-img-clear');
+    if (chip) chip.textContent = '✕ Back to final — monitoring ' + title;
+
+    if (!img) {
+      cv.width = 96; cv.height = 64;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#221d16'; ctx.fillRect(0, 0, 96, 64);
+      ctx.fillStyle = '#f87171'; ctx.font = '10px sans-serif';
+      ctx.fillText('could not evaluate', 8, 34);
+      this._inspectImg = null;
+      return;
+    }
+    if (cv.width !== img.width || cv.height !== img.height) { cv.width = img.width; cv.height = img.height; }
+    cv.getContext('2d').putImageData(img, 0, 0);
+    this._inspectImg = img;
+    this.drawHistogram(img.data, img.width * img.height);
+  };
+
+  Preview.clearInspect = function () {
+    this.inspectNodeId = null;
+    this._inspectImg = null;
+    const wrap = document.getElementById('preview-canvas-wrap');
+    if (!wrap) return;
+    wrap.querySelectorAll('canvas.preview-inspect, .preview-img-clear').forEach((el) => el.remove());
+  };
+
+  /* App.recompile() calls this after every graph edit: keep a live
+     inspection fresh and mark the underlying map's histogram stale */
+  Preview.notifyCompiled = function () {
+    if (this.inspectNodeId) this.paintInspect(this.inspectNodeId);
+    else this.histDirty = true;
+  };
   function mat4Mul(a, b) {
     const o = new Float32Array(16);
     for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {

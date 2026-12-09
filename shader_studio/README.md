@@ -25,8 +25,9 @@ The app fetches node schemas from `data/*.json`, so it needs HTTP (not `file://`
 | Add a node | Click a category icon in the left rail to open its palette, then click an item (or drag it onto the canvas). |
 | Connect nodes | Drag from a node's output socket to another node's input socket. Type-mismatched connections are refused. |
 | Edit a node | Select it — inline widgets live on the node itself; full property editing is in the right-hand **Inspector**. |
-| Live preview | The **Preview** panel renders the evaluated shader on a sphere / cube / torus / plane. Tweak a node and the preview updates instantly. |
+| Live preview | The **Preview** panel renders the evaluated shader on a sphere / cube / torus / plane. Tweak a node and the preview updates instantly. Or switch to the flat **2D map**. |
 | Node thumbnails | Every non-output node shows a live strip of its actual output (same GLSL pipeline as the preview). Edits re-render only the edited node and its downstream nodes. |
+| 2D map view | The Preview has a **3D / 2D map** toggle: see the shader on a flat quad — like Blender's Image Editor / Unity's graph preview. Stacked RGB histogram shows the map's value distribution. Click a node to inspect its output full-size. |
 | Delete a node | Right-click → **Delete Node** (also Disconnect, Duplicate) or select + `Delete`. |
 | Frame the graph | The **fit** button in the canvas controls (or press `F`). |
 | Convert | Header **Convert** button converts the current graph to the other engine and shows a conversion report (direct / approximated / unsupported). |
@@ -53,7 +54,7 @@ shader_studio/
 │   ├── connectionManager.js  sockets, validation, SVG bezier wires
 │   ├── canvas.js           pan, zoom, fit, grid
 │   ├── inspector.js        property panel + node rename
-│   ├── preview.js          WebGL preview mesh + shader upload
+│   ├── preview.js          WebGL preview mesh + shader upload, 2D map view + histogram
 │   ├── thumbs.js           per-node live output thumbnails + subgraph dirty tracking
 │   ├── glslGen.js          graph → GLSL evaluator (Blender mode)
 │   ├── unityGen.js         graph → ShaderLab/HLSL code (Unity mode)

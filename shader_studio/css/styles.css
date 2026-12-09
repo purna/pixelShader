@@ -482,6 +482,40 @@ button { font: inherit; color: inherit; }
   color: var(--accent-bright);
 }
 
+/* ---------- 3D / 2D view toggle ---------- */
+.chip-sep {
+  width: 1px;
+  align-self: stretch;
+  margin: 2px 3px;
+  background: var(--line-strong);
+}
+
+/* mesh + spin chips don't apply to the flat 2D map */
+.preview-sec.view-2d .mesh-chips button[data-mesh],
+.preview-sec.view-2d #preview-spin { display: none; }
+
+/* RGB histogram overlay (bottom-left of the 2D map) */
+#preview-hist {
+  display: none;
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  width: 86px;
+  height: 48px;
+  z-index: 3;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.preview-sec.view-2d #preview-hist { display: block; }
+
+/* node inspection: full-size render of the selected node's output,
+   overlaid on the live WebGL canvas in 2D view */
+.preview-inspect {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 2; background: #0a0b0e;
+}
+
 /* ---------- Code drawer ---------- */
 .code-drawer {
   flex: 0 0 auto;

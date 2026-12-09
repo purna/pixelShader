@@ -17,7 +17,7 @@ index.html
      glslGen.js          graph evaluator → GLSL (Blender mode)
      unityGen.js         graph evaluator → ShaderLab (Unity mode)
      converter.js        cross-engine conversion + report
-     preview.js          WebGL viewer (sphere/cube/torus/plane)
+     preview.js          WebGL viewer (sphere/cube/torus/plane), 2D map + histogram
      thumbs.js           per-node live output thumbnails + subgraph dirty tracking
      project.js          save/load/export/import/autosave
      examples.js         bundled graphs
@@ -83,6 +83,26 @@ never desync wires.
    (UV, normal, world position).
 4. The result is a single GLSL string → `preview.js` compiles it into a
    WebGL program on the preview mesh.
+
+### Live preview and the 2D map view (`preview.js`)
+
+The main preview renders the compiled shader on a sphere / cube / torus /
+plane. A **3D / 2D map** toggle re-links the same fragment program onto a
+full-screen quad with a planar vertex shader — the flat view you get in
+Blender's Image Editor or a Unity graph preview. The quad is cropped by a
+`uRange` uniform so the map stays aspect-correct whatever the panel
+proportions.
+
+Below-left of the map, a stacked **RGB histogram** (64 bins) is rebuilt at
+most every 150 ms by `readPixels`-sampling the frame — the title shows mean
+luminance and observed range. When a node is being inspected, the
+histogram follows that node's output instead.
+
+**Node inspection** — with a non-output node selected in 2D mode, its
+output is rendered full-size over the final map (`Thumbs.renderNodeImageData`,
+same evaluator), labelled "Back to final — monitoring <name>". Edits keep
+it live. Selecting the output node or pressing the chip returns to the
+final map.
 
 ### Per-node thumbnails (`thumbs.js`)
 

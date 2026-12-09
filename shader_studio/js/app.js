@@ -27,6 +27,8 @@
       if (window.Thumbs) window.Thumbs.init();
 
       this.wireStateEvents();
+      /* programmatic setMode calls (mesh chips, code paths) keep the 3D/2D chips in sync */
+      document.addEventListener('preview:mode', () => this.syncViewChips());
       this.wireHeader();
       this.wireCanvas();
       this.wireKeyboard();
@@ -243,6 +245,8 @@
         window.ConnectionManager.selectVisual(null);
         if (st.selectedLink) window.ConnectionManager.selectVisual(st.selectedLink);
         window.Inspector.render();
+        /* in 2D view, a single selected node becomes the inspected map */
+        window.Preview.updateInspect();
       });
       st.on('mode:changed', () => {
         this.syncModeUI();
@@ -304,6 +308,9 @@
       /* per-node thumbnails — run after the compile so GlslGen's memo is
          warm and the strips share freshly-evaluated subexpressions */
       if (window.Thumbs) window.Thumbs.update();
+      /* refresh the 2D view: histogram of the final map or a live node
+         inspection overlay */
+      if (window.Preview.notifyCompiled) window.Preview.notifyCompiled();
     },
 
     shaderError(msg) {
@@ -475,8 +482,26 @@
           document.querySelectorAll('.mesh-chips button[data-mesh]').forEach((x) => x.classList.remove('active'));
           b.classList.add('active');
           window.Preview.buildMesh(b.dataset.mesh);
+          window.Preview.setMode('3d');
+          this.syncViewChips();
         });
       });
+
+      /* 3D ⇄ 2D map view */
+      const setView = (mode) => {
+        window.Preview.setMode(mode);
+        this.syncViewChips();
+      };
+      this.on('view-3d', () => setView('3d'));
+      this.on('view-2d', () => setView('2d'));
+    },
+
+    syncViewChips() {
+      const mode = window.Preview.mode;
+      const b3 = document.getElementById('view-3d');
+      const b2 = document.getElementById('view-2d');
+      if (b3) b3.classList.toggle('active', mode === '3d');
+      if (b2) b2.classList.toggle('active', mode === '2d');
     },
 
     switchMode(mode) {
