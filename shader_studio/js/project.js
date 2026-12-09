@@ -6,8 +6,16 @@
 
   const Project = {
     /* ---------- project JSON ---------- */
+    /* v2: a package of graphs (tabbed editor). v1 (single `graph`) is still
+       read and written by nothing — loader wraps it into a one-graph package */
     projectJson() {
-      return JSON.stringify({ format: 'pixel-shader-studio/project', version: 1, graph: window.State.graph }, null, 2);
+      const pkg = window.State.package;
+      return JSON.stringify({
+        format: 'pixel-shader-studio/project',
+        version: 2,
+        active: pkg.active,
+        graphs: pkg.graphs
+      }, null, 2);
     },
 
     save() {
@@ -21,8 +29,12 @@
         try {
           const data = JSON.parse(reader.result);
           if (data.format === 'pixel-shader-studio/project' && data.graph) {
-            window.State.loadGraph(data.graph);
+            /* v1 single-graph project — replace the whole package */
+            this.loadPackage({ graphs: [data.graph], active: 0 });
             window.App.toast(`Opened "${data.graph.meta.name}"`, 'ok');
+          } else if (data.format === 'pixel-shader-studio/project' && Array.isArray(data.graphs)) {
+            this.loadPackage(data);
+            window.App.toast(`Opened package — ${data.graphs.length} graph(s)`, 'ok');
           } else if (data.format === 'pixel-shader-studio/unity-graph') {
             this.importUnityGraph(data);
           } else if (Array.isArray(data.nodes) && Array.isArray(data.connections) &&
@@ -34,8 +46,11 @@
             /* wrapped parser output (material-graphs/*.json) */
             this.importBlenderGraph(data.graph);
           } else if (data.graph) {
-            window.State.loadGraph(data.graph);
+            this.loadPackage({ graphs: [data.graph], active: 0 });
             window.App.toast('Project loaded (unversioned format)', 'ok');
+          } else if (Array.isArray(data.graphs)) {
+            this.loadPackage(data);
+            window.App.toast(`Opened package — ${data.graphs.length} graph(s)`, 'ok');
           } else {
             window.App.toast('Unrecognized project file', 'error');
           }
@@ -44,6 +59,25 @@
         }
       };
       reader.readAsText(file);
+    },
+
+    /* adopt a parsed package object (v2 project, v1 project, autosave);
+       migrates every graph and makes `active` the current tab */
+    loadPackage(data) {
+      const st = window.State;
+      const graphs = (data.graphs || [])
+        .filter((g) => g && Array.isArray(g.nodes))
+        .map((g) => {
+          st.migrateGraph(g);
+          if (!g.meta) g.meta = { mode: 'blender', name: 'Untitled Shader', version: 1 };
+          if (!Array.isArray(g.variables)) g.variables = [];
+          return g;
+        });
+      if (!graphs.length) { window.App.toast('File contains no graphs', 'error'); return false; }
+      const active = Math.min(Math.max(0, data.active | 0), graphs.length - 1);
+      st.package = { graphs, active };
+      st.switchGraph(active);
+      return true;
     },
 
     /* ---------- Blender addon JSON (parser output) ---------- */
@@ -142,11 +176,11 @@
       if (!nodes.some((n) => n.type === st.schemas.blender.outputType)) {
         nodes.push({ id: st.nextId(), type: st.schemas.blender.outputType, x: 200, y: 40, props: {} });
       }
-      st.loadGraph({ meta: { mode: 'blender', name: data.name || 'Imported .blend', version: 1 }, nodes, links });
+      st.addGraphFromData({ meta: { mode: 'blender', name: data.name || 'Imported .blend', version: 1 }, nodes, links });
       const notes = [];
       if (skipped.size) notes.push(`skipped ${[...skipped].join(', ')}`);
       if (dropped) notes.push(`${dropped} unmatched socket(s)`);
-      window.App.toast(`Imported "${data.name}" (${nodes.length} nodes)` + (notes.length ? ` — ${notes.join('; ')}` : ''), notes.length ? 'error' : 'ok');
+      window.App.toast(`Imported "${data.name}" (${nodes.length} nodes) as a new tab` + (notes.length ? ` — ${notes.join('; ')}` : ''), notes.length ? 'error' : 'ok');
       setTimeout(() => window.Canvas.fitView(), 60);
     },
 
@@ -208,8 +242,8 @@
       if (!nodes.some((n) => n.type === st.schemas.unity.outputType)) {
         nodes.push({ id: st.nextId(), type: st.schemas.unity.outputType, x: 40, y: 40, props: {} });
       }
-      st.loadGraph({ meta: { mode: 'unity', name: data.name || 'Imported', version: 1 }, nodes, links });
-      window.App.toast(`Imported Unity graph "${data.name}"`, 'ok');
+      st.addGraphFromData({ meta: { mode: 'unity', name: data.name || 'Imported', version: 1 }, nodes, links });
+      window.App.toast(`Imported Unity graph "${data.name}" as a new tab`, 'ok');
     },
 
     /* ---------- code exports ---------- */
@@ -235,7 +269,11 @@
     /* ---------- autosave ---------- */
     autosave() {
       try {
-        localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(window.State.graph));
+        const pkg = window.State.package;
+        localStorage.setItem(AUTOSAVE_KEY, JSON.stringify({
+          format: 'pixel-shader-studio/project', version: 2,
+          active: pkg.active, graphs: pkg.graphs
+        }));
       } catch (e) { /* storage full — ignore */ }
     },
 
@@ -243,10 +281,10 @@
       try {
         const raw = localStorage.getItem(AUTOSAVE_KEY);
         if (!raw) return false;
-        const graph = JSON.parse(raw);
-        if (!graph.nodes || !Array.isArray(graph.nodes)) return false;
-        window.State.loadGraph(graph);
-        return true;
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.graphs)) return this.loadPackage(data);
+        if (data.graph && Array.isArray(data.graph.nodes)) return this.loadPackage({ graphs: [data.graph], active: 0 });
+        return false;
       } catch (e) { return false; }
     },
 

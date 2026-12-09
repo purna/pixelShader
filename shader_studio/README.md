@@ -33,7 +33,8 @@ The app fetches node schemas from `data/*.json`, so it needs HTTP (not `file://`
 | Frame the graph | The **fit** button in the canvas controls (or press `F`). |
 | Convert | Header **Convert** button converts the current graph to the other engine and shows a conversion report (direct / approximated / unsupported). |
 | See the code | The bottom drawer shows generated GLSL (Blender mode) or ShaderLab/HLSL (Unity mode) with a copy button. |
-| Save / load | Header **Save** writes a `.json` project; **Open** restores one (`Cmd/Ctrl+S` / `Cmd/Ctrl+O`). |
+| Save / load | Header **Save** writes a `.shaderproj.json` **package** — every graph tab plus the active one; **Open** restores it (`Cmd/Ctrl+S` / `Cmd/Ctrl+O`). Old single-graph v1 files load as a one-tab package. |
+| Multiple graphs | A `.shaderproj.json` can hold several graphs as tabs above the canvas. `+` adds a graph, double-click a tab name to rename, `×` closes (the last tab stays). Blender/Unity JSON imports open as a **new tab** so nothing is overwritten. |
 | Import / export graphs | **Export** offers project JSON, Unity Shader Graph JSON, GLSL and ShaderLab. **Import** accepts a project JSON or Unity-flavored graph JSON. |
 | Autosave | The graph is stored in `localStorage` every 5 seconds and restored on reload. |
 | Examples | Header **Examples** dropdown loads ready-made graphs for the active engine. |

@@ -127,6 +127,25 @@ casts where the schema's socket type demands it — same rule the connection
 validator uses at edit time, so "what you may connect" and "what compiles"
 agree.
 
+### Multi-graph packages (`state.js` + `project.js`)
+
+A project file (v2) is a **package**: `{ format, version: 2, active,
+graphs: [...] }`. `State.package` holds the graph list and the active
+index; `State.graph` is always the *same object* as the active member —
+the package is a tab layer on top of the single-graph model every other
+module already knows. `loadGraph` therefore loads **into the active
+tab** (examples, conversion), `switchGraph(i)` adopts another member
+(resetting selection and undo per graph), `addGraph`/`addGraphFromData`
+push and switch (imports open as a new tab), `removeGraph` splices and
+re-adopts a neighbour, and `renameGraph` renames a member. Loading a v1
+single-graph file or an old autosave wraps it as a one-tab package.
+
+The tab strip (`#graph-tabs`, rendered by `app.js`) shows each graph's
+name, a close button and a `+` button. The active tab's thumbnail is
+the graph's final map — re-baked at most every 400 ms from the preview's
+last fragment — while inactive tabs keep dim placeholders (evaluating
+them would mean re-pointing the shared evaluator at another graph).
+
 ### Command palette (`app.js`)
 
 `Space` or `⌘/Ctrl-K` opens a fuzzy-search modal over every node in the

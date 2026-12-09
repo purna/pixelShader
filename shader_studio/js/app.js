@@ -236,6 +236,14 @@
         window.Inspector.render();
         this.syncModeUI();
       });
+      /* tab strip: package membership changes and graph switches re-render
+         it; edits only refresh the active tab's thumbnail (throttled) */
+      st.on('package:changed', () => this.renderTabs());
+      st.on('graph:reloaded', () => this.renderTabs());
+      st.on('graph:changed', () => {
+        clearTimeout(this._tabThumbTimer);
+        this._tabThumbTimer = setTimeout(() => this.renderTabThumbs(), 400);
+      });
       st.on('selection:changed', () => {
         document.querySelectorAll('.gnode.selected').forEach((el) => el.classList.remove('selected'));
         st.selection.forEach((id) => {
@@ -533,6 +541,98 @@
       this.closeModal();
     },
 
+    /* ---------- graph tabs (multi-graph package) ---------- */
+    renderTabs() {
+      const el = document.getElementById('graph-tabs');
+      if (!el) return;
+      const st = window.State;
+      if (this._tabRenaming) return; /* don't clobber an inline rename input */
+      el.innerHTML = '';
+      st.package.graphs.forEach((g, i) => {
+        const tab = document.createElement('div');
+        tab.className = 'graph-tab' + (i === st.package.active ? ' active' : '');
+
+        const thumb = document.createElement('canvas');
+        thumb.className = 'gt-thumb';
+        thumb.width = 56; thumb.height = 32;
+        tab.appendChild(thumb);
+
+        const label = document.createElement('span');
+        label.className = 'gt-name';
+        label.textContent = (g.meta && g.meta.name) || 'Untitled';
+        label.title = 'Double-click to rename';
+        tab.appendChild(label);
+
+        if (st.package.graphs.length > 1) {
+          const x = document.createElement('button');
+          x.className = 'gt-close';
+          x.textContent = '×';
+          x.title = 'Close graph';
+          x.addEventListener('click', (e) => { e.stopPropagation(); st.removeGraph(i); });
+          tab.appendChild(x);
+        }
+
+        tab.addEventListener('click', () => { if (st.package.active !== i) st.switchGraph(i); });
+        label.addEventListener('dblclick', () => this.startTabRename(tab, i));
+        el.appendChild(tab);
+      });
+
+      const plus = document.createElement('button');
+      plus.className = 'gt-add';
+      plus.textContent = '+';
+      plus.title = 'New graph in this package';
+      plus.addEventListener('click', () => st.addGraph());
+      el.appendChild(plus);
+
+      this.renderTabThumbs();
+    },
+
+    /* the active tab shows its live final map (the preview's own fragment);
+       other tabs stay dim placeholders — evaluating them would mean
+       temporarily re-pointing the whole evaluator at another graph */
+    renderTabThumbs() {
+      const st = window.State;
+      const el = document.getElementById('graph-tabs');
+      if (!el || !window.Thumbs || !window.Thumbs.gl) return;
+      const outType = st.schemas[st.graph.meta.mode] && st.schemas[st.graph.meta.mode].outputType;
+      const out = outType && st.graph.nodes.find((n) => n.type === outType);
+      const frag = out && window.Preview.fragSrc;
+      const tabs = el.querySelectorAll('.graph-tab');
+      const tab = tabs[st.package.active];
+      if (!tab || !frag) return;
+      const cv = tab.querySelector('.gt-thumb');
+      if (!cv) return;
+      try {
+        const img = window.Thumbs.bakeToImageData(frag, cv.width, cv.height);
+        if (img) cv.getContext('2d').putImageData(img, 0, 0);
+      } catch (e) { /* leave the placeholder */ }
+    },
+
+    startTabRename(tab, i) {
+      const st = window.State;
+      const label = tab.querySelector('.gt-name');
+      if (!label || this._tabRenaming) return;
+      this._tabRenaming = true;
+      const input = document.createElement('input');
+      input.className = 'gt-rename';
+      input.value = (st.package.graphs[i].meta && st.package.graphs[i].meta.name) || '';
+      label.replaceWith(input);
+      input.focus();
+      input.select();
+      const done = (commit) => {
+        if (!this._tabRenaming) return;
+        this._tabRenaming = false;
+        if (commit) st.renameGraph(i, input.value);
+        this.renderTabs();
+      };
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') done(true);
+        else if (e.key === 'Escape') done(false);
+        e.stopPropagation();
+      });
+      input.addEventListener('blur', () => done(true));
+    },
+
     /* ---------- header ---------- */
     /* Null-safe click wiring: a stale cached index.html can miss newer buttons
        and would otherwise crash the whole boot. */
@@ -550,10 +650,11 @@
       this.on('btn-new', () => {
         const st = window.State;
         const outType = st.schema().outputType;
-        st.loadGraph({
+        st.initPackage({
           meta: { mode: st.graph.meta.mode, name: 'Untitled Shader', version: 1 },
           nodes: [{ id: st.nextId(), type: outType, x: 60, y: 80, props: {} }],
-          links: []
+          links: [],
+          variables: []
         });
       });
 

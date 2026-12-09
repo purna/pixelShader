@@ -7,6 +7,10 @@
 
   const State = {
     graph: { meta: { mode: 'blender', name: 'Untitled Shader', version: 1 }, nodes: [], links: [] },
+    /* multi-graph package: `graph` is always the ACTIVE member (same object
+       reference as package.graphs[package.active]) — the package is only a
+       tab layer on top of the single-graph model everything else knows */
+    package: { graphs: [], active: 0 },
     selection: new Set(),
     selectedLink: null,
     schemas: { blender: null, unity: null },
@@ -174,6 +178,29 @@
     },
 
     loadGraph(graph) {
+      /* load INTO the active tab: replace its graph object and adopt it */
+      if (!this.package.graphs.length) this.package.graphs.push(graph);
+      else this.package.graphs[this.package.active] = graph;
+      this._adopt(graph);
+    },
+
+    initPackage(graph) {
+      this.package = { graphs: [graph], active: 0 };
+      this._adopt(graph);
+      this.emit('package:changed');
+    },
+
+    switchGraph(i) {
+      const g = this.package.graphs[i];
+      if (!g || (i === this.package.active && this.graph === g)) return;
+      this.package.active = i;
+      this._adopt(g);
+      this.emit('package:changed');
+    },
+
+    /* shared tail of loadGraph / switchGraph — selection, undo and
+       migrations are per-graph, so adopting a graph resets them */
+    _adopt(graph) {
       this.graph = graph;
       this.migrateGraph(this.graph);
       if (!Array.isArray(this.graph.variables)) this.graph.variables = [];
@@ -183,6 +210,44 @@
       this.emit('graph:reloaded');
       this.emit('variables:changed');
       this.emit('graph:changed');
+    },
+
+    addGraph(meta) {
+      const mode = (meta && meta.mode) || this.graph.meta.mode;
+      const g = {
+        meta: { mode, name: (meta && meta.name) || ('Graph ' + (this.package.graphs.length + 1)), version: 1 },
+        nodes: [{ id: this.nextId(), type: this.schemas[mode].outputType, x: 60, y: 80, props: {} }],
+        links: [],
+        variables: []
+      };
+      this.addGraphFromData(g);
+    },
+
+    /* push an already-built graph and make it active (imports, examples) */
+    addGraphFromData(graph) {
+      this.package.graphs.push(graph);
+      this.package.active = this.package.graphs.length - 1;
+      this._adopt(graph);
+      this.emit('package:changed');
+    },
+
+    removeGraph(i) {
+      if (this.package.graphs.length <= 1) return;
+      const wasActive = i === this.package.active;
+      this.package.graphs.splice(i, 1);
+      if (i < this.package.active) this.package.active--;
+      if (wasActive) {
+        this.package.active = Math.min(this.package.active, this.package.graphs.length - 1);
+        this._adopt(this.package.graphs[this.package.active]);
+      }
+      this.emit('package:changed');
+    },
+
+    renameGraph(i, name) {
+      const g = this.package.graphs[i];
+      if (!g) return;
+      g.meta.name = String(name || '').trim() || g.meta.name;
+      this.emit('package:changed');
     },
 
     /* schema migrations for graphs saved by older versions */
